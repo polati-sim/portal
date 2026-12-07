@@ -211,6 +211,27 @@ table.dt{width:100%;border-collapse:collapse;background:#fff;border:1px solid va
 table.dt th{background:var(--bg);font-size:.8em;color:var(--mute);font-weight:500;padding:7px 10px;text-align:left}
 table.dt td{padding:8px 10px;border-top:1px solid #F0F0F0;cursor:default}
 .modal select,.modal .field input{width:100%;height:40px;border:1px solid var(--line);border-radius:6px;padding:0 10px;background:#fff}
+.dassign{margin-left:auto;border:0;background:var(--sun);color:#fff;font-weight:700;font-size:.8em;padding:0 12px;height:30px;border-radius:6px;cursor:pointer;align-self:center;white-space:nowrap}
+.abox{max-width:760px!important;max-height:90vh;display:flex;flex-direction:column}
+.ahead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.asteps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.astep{display:flex;align-items:center;gap:8px;height:42px;padding:0 10px;border-radius:6px;border:1px solid var(--line);background:#fff;color:var(--mute);font-weight:700;font-size:.85em;cursor:pointer}
+.astep .num{font-size:1.2em}.astep.on{background:var(--steel);border-color:var(--steel);color:#fff}.astep.done{border-color:var(--teal);color:var(--teal)}
+.abody{overflow:auto;flex:1;min-height:240px}.abody h3{display:flex;align-items:center;gap:4px}
+.alist{display:flex;flex-direction:column;gap:6px}
+.aitem{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:6px;padding:9px 12px;cursor:pointer;font-size:.9em}
+.aitem.on{border-color:var(--steel)}.aitem.lvl1{margin-left:24px}
+.aitem input,.acol input[type=checkbox],.arem input{width:17px;height:17px;accent-color:var(--steel)}
+.acols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.acol{border:1px solid var(--line);border-radius:6px;padding:10px;display:flex;flex-direction:column;gap:6px;font-size:.88em;max-height:340px;overflow:auto}
+.acol b{font-size:.8em;text-transform:uppercase}.acol label{display:flex;gap:8px;align-items:center}.acol label span{flex:1}.acol small{color:var(--mute)}
+.acol #aq{height:34px;border:1px solid var(--line);border-radius:6px;padding:0 8px}
+.aform{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;font-size:.88em}
+.aform label{display:flex;flex-direction:column;gap:6px}.aform input,.aform select{height:40px;border:1px solid var(--line);border-radius:6px;padding:0 8px;background:#fff}
+.arem{display:flex;gap:8px;align-items:center;font-size:.88em;margin-top:12px}
+.asum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}.asum div{border-top:1px solid var(--steel);padding-top:8px}
+.asum .num{font-size:1.8em;font-weight:600;display:block}.asum small{color:#5F5F5F}
+.alistsum{font-size:.88em;padding-left:18px;line-height:1.6}
 @media(max-width:560px){.card .title{max-width:78%}.stats{grid-template-columns:1fr}}
 </style>
 </head>
@@ -321,7 +342,9 @@ var KZ = {
 "Доступ к этому курсу закрыт": "Бұл курсқа кіру жабық",
 "Не нашли вас в этой группе. Проверьте ФИО или обратитесь к инструктору": "Сізді бұл топтан таппадық. Аты-жөніңізді тексеріңіз немесе нұсқаушыға хабарласыңыз",
 "Доступ закрыт. Обратитесь к инструктору": "Кіру жабық. Нұсқаушыға хабарласыңыз",
-"Этот тест сейчас недоступен": "Бұл тест қазір қолжетімсіз"
+"Этот тест сейчас недоступен": "Бұл тест қазір қолжетімсіз",
+"срок": "мерзімі",
+"откроется ": "ашылады "
 };
 var UI = 'RU';
 function t(ru) { return UI === 'KZ' && KZ[ru] ? KZ[ru] : ru; }
@@ -330,6 +353,7 @@ function tStatus(s) {
   s = String(s || '');
   if (UI !== 'KZ') return s;
   if (s.indexOf('сначала: ') === 0) return t('сначала: ') + s.slice(9);
+  if (s.indexOf('откроется ') === 0) return t('откроется ') + s.slice(10);
   return s.split(' · ').map(function (x) { return t(x); }).join(' · ');
 }
 
@@ -452,7 +476,7 @@ function bindTop() {
 
 function renderHome(h) {
   var cards = h.tests.map(function (t) {
-    var meta = [t.kind, t.minutes ? t.minutes + ' ' + tr('мин') : '', t.date ? tr('сдан') + ' ' + t.date : ''].filter(Boolean).join(' · ');
+    var meta = [t.kind, t.minutes ? t.minutes + ' ' + tr('мин') : '', t.date ? tr('сдан') + ' ' + t.date : '', t.due && !t.date ? tr('срок') + ' ' + t.due : ''].filter(Boolean).join(' · ');
     var st = t.isNew ? '<span class="new"><i></i>' + tr('новое') + '</span>' : esc(tStatus(t.status));
     if (t.state === 'continue') st = '<span class="new"><i></i>' + esc(tStatus(t.status)) + '</span>';
     return '<button class="card ' + t.state + '" data-id="' + esc(t.id) + '">' +
@@ -612,7 +636,7 @@ function renderAnswerCard(a) {
 
 /* ===== люди и доступы ===== */
 var P = { kind: 's', data: {}, q: '', sort: null, excl: {}, hide: {}, extra: {}, sel: {}, open: null, sub: 'overview', detail: null, pop: '', tip: '', editing: false };
-var P_KINDS = [['s', 'Слушатели', 'все группы'], ['i', 'Инструкторы', 'все центры'], ['c', 'Материалы и курсы', 'курсы, тесты, банки']];
+var P_KINDS = [['s', 'Слушатели', 'все группы'], ['g', 'Группы', 'коды и даты'], ['i', 'Инструкторы', 'все центры'], ['c', 'Материалы и курсы', 'курсы, тесты, банки']];
 var P_TIPS = {
   page: ['Что это за раздел', 'Здесь все люди и материалы портала в одном виде. Сверху выбираете, что смотреть. Список можно искать, сортировать и фильтровать по любой колонке — как в Excel. Нажмите на строку, чтобы раскрыть подробности. Отметьте несколько строк галочками — появится панель действий для всех сразу.'],
   cols: ['Откуда берутся колонки', 'Колонки — это столбцы листа в Google-таблице. Чтобы хранить что-то новое (например, размер спецодежды или объект), допишите столбец в конец листа «Слушатели» или «Инструкторы». Портал увидит его сам — включите его здесь галочкой. Старые столбцы не удаляйте и не переименовывайте.'],
@@ -670,7 +694,7 @@ function renderPeople() {
   var selIds = Object.keys(P.sel).filter(function (k) { return P.sel[k]; });
   var blocks = P_KINDS.map(function (k) {
     var x = P.data[k[0]];
-    return '<button class="pblk' + (P.kind === k[0] ? ' on' : '') + '" data-k="' + k[0] + '"><span class="num">' + (x ? x.rows.length : '…') + '</span><span><b>' + k[1] + '</b><small>' + (h.role === 'admin' ? k[2] : (k[0] === 's' ? 'мои группы' : k[0] === 'i' ? 'коллеги' : k[2])) + '</small></span></button>';
+    return '<button class="pblk' + (P.kind === k[0] ? ' on' : '') + '" data-k="' + k[0] + '"><span class="num">' + (x ? x.rows.length : '…') + '</span><span><b>' + k[1] + '</b><small>' + (h.role === 'admin' ? k[2] : (k[0] === 's' || k[0] === 'g' ? 'мои группы' : k[0] === 'i' ? 'коллеги' : k[2])) + '</small></span></button>';
   }).join('') + '<button class="pblk soon" disabled><span class="num">↗</span><span><b>Задачи</b><small>в разработке</small></span></button>';
 
   var head = cols.map(function (c, i) {
@@ -703,18 +727,19 @@ function renderPeople() {
     d.cols.map(function (c) { return '<label><input type="checkbox" data-hide="' + esc(c[0]) + '"' + ((P.hide[P.kind] || {})[c[0]] ? '' : ' checked') + '> ' + esc(c[1]) + '</label>'; }).join('') +
     d.extra.map(function (k) { return '<label><input type="checkbox" data-extra="' + esc(k) + '"' + ((P.extra[P.kind] || {})[k] ? ' checked' : '') + '> ' + esc(k === '_id' ? 'ID' : k) + ' <small>из таблицы</small></label>'; }).join('') + '</div>' : '';
   var expPop = P.pop === 'exp' ? '<div class="pop exppop"><b>Формат ' + tipBtn('exp') + '</b>' + tipBox('exp') + '<button data-export="xlsx">Файл Excel (.xlsx)</button><button data-export="gsheet">Google-таблица</button></div>' : '';
-  var addLbl = { s: '+ Слушатель', i: '+ Инструктор', c: '' }[P.kind];
+  var addLbl = { s: '+ Слушатель', g: '+ Группа', i: '+ Инструктор', c: '' }[P.kind];
   var acts = {
-    s: [['assign', 'Назначить → (скоро)', 1], ['group', 'Сменить группу'], ['retake', 'Разрешить пересдачу'], ['status', 'Статус'], ['export', 'Выгрузить выбранных']],
-    i: [['perm', 'Выдать / снять право'], ['export', 'Выгрузить выбранных']],
-    c: [['export', 'Выгрузить выбранных']]
+    s: [['assign', 'Назначить →'], ['group', 'Сменить группу'], ['retake', 'Разрешить пересдачу'], ['status', 'Статус'], ['export', 'Выгрузить выбранных']],
+    g: [['assign', 'Назначить →'], ['export', 'Выгрузить выбранных']],
+    i: [['assign', 'Дать доступ к блокам →'], ['perm', 'Выдать / снять право'], ['export', 'Выгрузить выбранных']],
+    c: [['assign', 'Назначить →'], ['export', 'Выгрузить выбранных']]
   }[P.kind];
 
   app.innerHTML = topBar(h.name || '', h.role === 'admin' ? 'Администратор' : 'Инструктор') + staffNav('people', h.pending) +
     '<div class="wrap wide"><h1>Люди <em>и доступы</em> ' + tipBtn('page') + '</h1>' + tipBox('page') +
     '<div class="pblocks">' + blocks + '</div>' +
     '<div class="ptool"><input id="pq" placeholder="Поиск по всем колонкам" value="' + esc(P.q) + '"><span class="muted small">' + rows.length + ' из ' + d.rows.length + '</span>' +
-    '<div class="ptr"><button class="chipb" data-pop="cols">Колонки ⚙</button>' + (addLbl && (P.kind === 's' || d.canEdit) ? '<button class="chipb" id="padd">' + addLbl + '</button>' : '') +
+    '<div class="ptr"><button class="chipb" data-pop="cols">Колонки ⚙</button>' + (addLbl && (P.kind === 's' || P.kind === 'g' || d.canEdit) ? '<button class="chipb" id="padd">' + addLbl + '</button>' : '') +
     (d.canExport ? '<button class="chipb" data-pop="exp">Выгрузить ▾</button>' : '') + colsPop + expPop + '</div></div>' +
     (selIds.length ? '<div class="selbar"><b>Выбрано: <span class="num">' + selIds.length + '</span></b>' + acts.map(function (a, i) {
       return '<button data-act="' + a[0] + '" class="' + (i === 0 ? 'main' : '') + '"' + (a[2] ? ' disabled' : '') + '>' + esc(a[1]) + '</button>';
@@ -725,18 +750,18 @@ function renderPeople() {
 
 function renderDetail(d) {
   var D = P.detail;
-  var subs = P.kind === 'c' ? [['overview', 'Обзор'], ['assigned', 'Назначено'], ['access', 'Кто работает'], ['history', 'История']] : [['overview', 'Обзор'], ['assigned', 'Назначено'], ['access', 'Доступы'], ['history', 'История']];
-  var tabs = '<div class="dtabs">' + subs.map(function (s) { return '<button data-sub="' + s[0] + '" class="' + (P.sub === s[0] ? 'on' : '') + '">' + s[1] + '</button>'; }).join('') + '</div>';
+  var subs = P.kind === 'c' ? [['overview', 'Обзор'], ['assigned', 'Назначено'], ['access', 'Кто работает'], ['history', 'История']] : P.kind === 'g' ? [['overview', 'Обзор'], ['assigned', 'Назначено'], ['access', 'Слушатели'], ['history', 'История']] : [['overview', 'Обзор'], ['assigned', 'Назначено'], ['access', 'Доступы'], ['history', 'История']];
+  var tabs = '<div class="dtabs">' + subs.map(function (s) { return '<button data-sub="' + s[0] + '" class="' + (P.sub === s[0] ? 'on' : '') + '">' + s[1] + '</button>'; }).join('') + (P.kind !== 'c' || !/^bank:/.test(P.open) ? '<button class="dassign" id="dAssign">Назначить →</button>' : '') + '</div>';
   if (!D || D.id !== P.open) return tabs + '<div class="muted small" style="padding:12px">загружаю…</div>';
   var html = '';
   if (P.sub === 'overview') {
-    var canEdit = (P.kind === 's') || (P.kind === 'i' && d.canEdit);
+    var canEdit = (P.kind === 's' || P.kind === 'g') || (P.kind === 'i' && d.canEdit);
     html = '<div class="fgrid">' + D.fields.map(function (f) {
       return '<div><small>' + esc(f.k) + '</small>' + (P.editing && f.edit ? '<input data-edit="' + esc(f.k) + '" value="' + esc(f.v) + '">' : '<span>' + esc(f.v || '—') + '</span>') + '</div>';
     }).join('') + '</div>' +
       (canEdit ? '<div class="drow-acts">' + (P.editing ? '<button class="btn ghost" id="pcancel">Отмена</button><button class="btn" id="psave">Сохранить</button>' : '<button class="chipb" id="pedit">Изменить</button>') + '</div>' : '');
   } else if (P.sub === 'assigned') {
-    html = dTable(['Что', 'Тип', 'Статус', 'Результат'], D.assigned.map(function (a) { return [a.name, a.type, '<span class="badge ' + badgeCls(a.status) + '">' + esc(a.status || '—') + '</span>', a.score === '' ? '—' : esc(a.score + (typeof a.score === 'number' ? '%' : ''))]; }), 'Пока ничего не назначено.');
+    html = dTable(['Что', 'Как', 'Статус', 'Результат', ''], D.assigned.map(function (a) { return [esc(a.name), esc(a.type), '<span class="badge ' + badgeCls(a.status) + '">' + esc(a.status || '—') + '</span>', a.score === '' ? '—' : esc(a.score + (typeof a.score === 'number' ? '%' : '')), a.assignId ? '<button class="linkbtn" data-cancel="' + esc(a.assignId) + '">отменить</button>' : '']; }), 'Пока ничего не назначено.', true);
   } else if (P.sub === 'access') {
     html = '<div class="lbl">Доступы ' + tipBtn('access') + '</div>' + tipBox('access') +
       dTable(['Что', 'Откуда', 'Открыт', ''], D.access.map(function (a, i) {
@@ -797,7 +822,13 @@ function bindPeople(rows) {
   }; });
   app.querySelectorAll('[data-act]').forEach(function (b) { b.onclick = function () { peopleAction(b.dataset.act); }; });
   app.querySelectorAll('[data-export]').forEach(function (b) { b.onclick = function () { P.pop = ''; exportPeople(b.dataset.export, false); }; });
-  var add = $('#padd'); if (add) add.onclick = function () { addPersonForm(); };
+  var add = $('#padd'); if (add) add.onclick = function () { if (P.kind === 'g') addGroupForm(); else addPersonForm(); };
+  var da = $('#dAssign'); if (da) da.onclick = function () { openAssign(preFor([P.open])); };
+  app.querySelectorAll('[data-cancel]').forEach(function (b) { b.onclick = function () {
+    modal('Отменить назначение?', 'Слушатели перестанут видеть этот блок, если он не открыт им по-другому. Уже пройденные результаты останутся.', [['Нет', 'ghost', null], ['Отменить', 'sun', function () {
+      busy(true); call('cancelAssignment', S.token, b.dataset.cancel).then(function () { busy(false); toast('Назначение отменено'); loadDetail(P.open); }).catch(handle);
+    }]]);
+  }; });
 }
 
 function reloadPeopleKeep(id) {
@@ -828,10 +859,18 @@ function peopleAction(act) {
     return call('bulkPeople', S.token, P.kind, ids, action, value).then(function (r) { busy(false); toast(msg + ': ' + r.changed); P.sel = {}; reloadPeople(); });
   };
   if (act === 'export') return exportPeople('ask', true);
+  if (act === 'assign') return openAssign(preFor(ids));
   if (act === 'group') return formModal('Перевести в группу', [{ key: 'g', label: 'Группа', options: d.groups }], function (v) { return run('group', v.g, 'Переведено'); });
   if (act === 'status') return formModal('Сменить статус', [{ key: 's', label: 'Статус', options: ['Учится', 'Завершил', 'Отчислен'] }], function (v) { return run('status', v.s, 'Изменено'); });
   if (act === 'retake') return formModal('Разрешить пересдачу', [{ key: 't', label: 'Какой тест', options: d.tests.map(function (t) { return [t.id, t.name]; }) }], function (v) { return run('retake', v.t, 'Разрешено'); });
   if (act === 'perm') return formModal('Право для выбранных инструкторов', [{ key: 'p', label: 'Право', options: d.perms }, { key: 'on', label: 'Значение', options: [['1', 'Да — выдать'], ['0', 'Нет — снять']] }], function (v) { return run('perm', { perm: v.p, on: v.on === '1' }, 'Обновлено'); });
+}
+
+function preFor(ids) {
+  if (P.kind === 's') return { to: ids.map(function (i) { return 'student:' + i; }) };
+  if (P.kind === 'g') return { to: ids.map(function (i) { return 'group:' + i; }) };
+  if (P.kind === 'i') return { to: ids.map(function (i) { return 'instructor:' + i; }) };
+  return { what: ids.filter(function (i) { return !/^bank:/.test(i); }) };
 }
 
 function addPersonForm() {
@@ -883,6 +922,108 @@ function loadXlsx() {
     document.head.appendChild(s);
   });
   return _xlsx;
+}
+
+/* ===== мастер «Назначить» ===== */
+var A = null;
+var A_TIPS = {
+  what: ['Что такое курс и кубик', 'Кубик — одна единица: тест или материал. Курс — все его кубики сразу. Можно назначить весь курс или только нужные кубики. Инструктор видит здесь только то, что ему разрешено.'],
+  to: ['Кому назначить', 'Группе — получат все в группе, включая тех, кого добавят позже. Слушателю лично — только он (например, пересдача или дополнительный тест). Инструктору — он получит право работать с этим блоком: назначать его своим слушателям и проверять.'],
+  when: ['Сроки и условия', '«Открыть с» — до этой даты тест виден, но закрыт. «Срок» — до какой даты сделать, слушатель видит его на карточке. «Доступ до» — после этой даты тест закроется. «Только после» — откроется, когда сдан указанный тест.']
+};
+function openAssign(pre) {
+  busy(true);
+  call('getAssignOptions', S.token).then(function (o) {
+    busy(false);
+    A = { o: o, step: 1, what: {}, to: {}, q: '', from: '', due: '', until: '', cond: '', remind: true, tip: '' };
+    (pre.what || []).forEach(function (w) { A.what[w] = true; });
+    (pre.to || []).forEach(function (t) { A.to[t] = true; });
+    if (pre.what && pre.what.length) A.step = pre.to && pre.to.length ? 3 : 2;
+    renderAssign();
+  }).catch(handle);
+}
+function aTip(k) { return '<button class="qtip" data-atip="' + k + '" aria-label="Что это?">?</button>' + (A.tip === k ? '<div class="tipbox"><b>' + esc(A_TIPS[k][0]) + '</b>' + esc(A_TIPS[k][1]) + '</div>' : ''); }
+function aCount(m) { return Object.keys(m).filter(function (k) { return m[k]; }).length; }
+
+function renderAssign() {
+  var o = A.o, box = document.getElementById('assignBox');
+  if (!box) { box = document.createElement('div'); box.id = 'assignBox'; box.className = 'modal'; document.body.appendChild(box); }
+  var steps = ['Что', 'Кому', 'Когда', 'Готово'].map(function (l, i) {
+    var n = i + 1, cls = A.step === n ? 'on' : (n < A.step ? 'done' : '');
+    return '<button class="astep ' + cls + '" data-step="' + n + '"><span class="num">' + n + '</span>' + l + '</button>';
+  }).join('');
+  var body = '';
+  if (A.step === 1) {
+    body = '<h3>Что назначаем ' + aTip('what') + '</h3><div class="alist">' + (o.items.map(function (it) {
+      return '<label class="aitem lvl' + it.lvl + (A.what[it.id] ? ' on' : '') + '"><input type="checkbox" data-what="' + esc(it.id) + '"' + (A.what[it.id] ? ' checked' : '') + '><span class="badge ' + (it.type === 'Курс' ? 'b-mute' : 'b-ok') + '">' + esc(it.type) + '</span><span>' + esc(it.name) + '</span></label>';
+    }).join('') || '<div class="empty">Нет доступных курсов и тестов.</div>') + '</div>';
+  } else if (A.step === 2) {
+    var q = norm(A.q);
+    body = '<h3>Кому ' + aTip('to') + '</h3><div class="acols">' +
+      '<div class="acol"><b>Группы</b>' + (o.groups.map(function (g) { var k = 'group:' + g.id; return '<label><input type="checkbox" data-to="' + esc(k) + '"' + (A.to[k] ? ' checked' : '') + '> <span>' + esc(g.id) + '</span><small>' + g.n + ' чел.</small></label>'; }).join('') || '<small class="muted">нет групп</small>') + '</div>' +
+      '<div class="acol"><b>Или отдельные люди</b><input id="aq" placeholder="Найти по ФИО" value="' + esc(A.q) + '">' + o.students.filter(function (x) { return !q || norm(x.name).indexOf(q) >= 0; }).slice(0, 60).map(function (x) { var k = 'student:' + x.id; return '<label><input type="checkbox" data-to="' + esc(k) + '"' + (A.to[k] ? ' checked' : '') + '> <span>' + esc(x.name) + '</span><small>' + esc(x.group) + '</small></label>'; }).join('') + '</div>' +
+      (o.instructors.length ? '<div class="acol"><b>Инструкторам</b>' + o.instructors.map(function (u) { var k = 'instructor:' + u.id; return '<label><input type="checkbox" data-to="' + esc(k) + '"' + (A.to[k] ? ' checked' : '') + '> <span>' + esc(u.name) + '</span><small>' + esc(u.city) + '</small></label>'; }).join('') + '</div>' : '') + '</div>';
+  } else if (A.step === 3) {
+    body = '<h3>Когда и с какими условиями ' + aTip('when') + '</h3><div class="aform">' +
+      '<label>Открыть с<input type="date" data-f="from" value="' + esc(A.from) + '"></label>' +
+      '<label>Срок выполнения<input type="date" data-f="due" value="' + esc(A.due) + '"></label>' +
+      '<label>Доступ до<input type="date" data-f="until" value="' + esc(A.until) + '"></label>' +
+      '<label>Откроется только после<select data-f="cond"><option value="">— без условия —</option>' + o.tests.map(function (t) { return '<option value="' + esc(t.id) + '"' + (A.cond === t.id ? ' selected' : '') + '>сдан «' + esc(t.name) + '»</option>'; }).join('') + '</select></label>' +
+      '</div><label class="arem"><input type="checkbox" data-f="remind"' + (A.remind ? ' checked' : '') + '> Напомнить инструктору в Telegram за день до срока</label><p class="muted small">Все поля можно оставить пустыми — тогда открыто сразу и без срока.</p>';
+  } else {
+    var whatN = aCount(A.what), toN = aCount(A.to);
+    var people = 0; Object.keys(A.to).forEach(function (k) { if (!A.to[k]) return; if (k.indexOf('group:') === 0) { var g = o.groups.filter(function (x) { return 'group:' + x.id === k; })[0]; people += g ? g.n : 0; } else if (k.indexOf('student:') === 0) people++; });
+    body = '<h3>Проверьте и подтвердите</h3><div class="asum"><div><span class="num">' + whatN + '</span><small>что назначается</small></div><div><span class="num">' + toN + '</span><small>кому (≈ ' + people + ' слушателей)</small></div><div><span class="num">' + esc(A.due ? A.due.split('-').reverse().slice(0, 2).join('.') : '—') + '</span><small>срок</small></div></div>' +
+      '<ul class="alistsum">' + Object.keys(A.what).filter(function (k) { return A.what[k]; }).map(function (k) { var it = o.items.filter(function (x) { return x.id === k; })[0]; return '<li>' + esc(it ? it.type + ' · ' + it.name : k) + '</li>'; }).join('') + '</ul>' +
+      '<button class="btn sun" id="aGo"' + (whatN && toN ? '' : ' disabled') + '>Назначить</button>' + (!whatN || !toN ? '<p class="err">Выберите, что и кому назначить.</p>' : '');
+  }
+  box.innerHTML = '<div class="box abox"><div class="ahead"><b>НАЗНАЧИТЬ</b><button class="linkbtn" id="aClose">закрыть ✕</button></div><div class="asteps">' + steps + '</div><div class="abody">' + body + '</div>' +
+    '<div class="btns"><button class="btn ghost" id="aBack"' + (A.step === 1 ? ' disabled' : '') + '>← Назад</button>' + (A.step < 4 ? '<button class="btn" id="aNext">Далее →</button>' : '') + '</div></div>';
+  var Q = function (s) { return box.querySelector(s); };
+  Q('#aClose').onclick = function () { box.remove(); A = null; };
+  Q('#aBack').onclick = function () { A.step--; renderAssign(); };
+  var nx = Q('#aNext'); if (nx) nx.onclick = function () { A.step++; renderAssign(); };
+  box.querySelectorAll('[data-step]').forEach(function (b) { b.onclick = function () { A.step = +b.dataset.step; renderAssign(); }; });
+  box.querySelectorAll('[data-atip]').forEach(function (b) { b.onclick = function () { A.tip = A.tip === b.dataset.atip ? '' : b.dataset.atip; renderAssign(); }; });
+  box.querySelectorAll('[data-what]').forEach(function (c) { c.onchange = function () { A.what[c.dataset.what] = c.checked; renderAssign(); }; });
+  box.querySelectorAll('[data-to]').forEach(function (c) { c.onchange = function () { A.to[c.dataset.to] = c.checked; }; });
+  var aq = Q('#aq'); if (aq) { var t; aq.oninput = function () { var v = aq.value; clearTimeout(t); t = setTimeout(function () { A.q = v; renderAssign(); var e = document.getElementById('aq'); e.focus(); e.setSelectionRange(v.length, v.length); }, 300); }; }
+  box.querySelectorAll('[data-f]').forEach(function (i) { i.onchange = function () { A[i.dataset.f] = i.type === 'checkbox' ? i.checked : i.value; }; });
+  var go = Q('#aGo'); if (go) go.onclick = function () {
+    busy(true);
+    call('assign', S.token, { what: Object.keys(A.what).filter(function (k) { return A.what[k]; }), to: Object.keys(A.to).filter(function (k) { return A.to[k]; }), from: A.from, due: A.due, until: A.until, cond: A.cond, remind: A.remind })
+      .then(function (r) { busy(false); box.remove(); A = null; toast('Назначено: ' + r.created); P.sel = {}; P.data = {}; if (R.home) openPeople(); })
+      .catch(function (e) { busy(false); var p = Q('.abody'); p.insertAdjacentHTML('beforeend', '<p class="err">' + esc(errText(e)) + '</p>'); });
+  };
+}
+
+function addGroupForm() {
+  var d = P.data.g;
+  var m = document.createElement('div'); m.className = 'modal';
+  var today = new Date().toISOString().slice(0, 10);
+  m.innerHTML = '<div class="box"><h3>Новая группа</h3>' +
+    '<label class="field"><span>Курс</span><select name="Курс">' + d.courses.map(function (c) { return '<option value="' + esc(c[0]) + '">' + esc(c[1]) + '</option>'; }).join('') + '</select></label>' +
+    '<label class="field"><span>Учебный центр</span><select name="Учебный центр"><option value="">—</option>' + d.centers.map(function (c) { return '<option value="' + esc(c[0]) + '">' + esc(c[1]) + '</option>'; }).join('') + '</select></label>' +
+    '<label class="field"><span>Дата начала</span><input type="date" name="Дата начала" value="' + today + '"></label>' +
+    '<label class="field"><span>Дата окончания</span><input type="date" name="Дата окончания"></label>' +
+    '<label class="field"><span>Код группы — собирается сам: месяц_год_буквы курса. Можно поменять.</span><input name="ID группы"></label>' +
+    '<label class="field"><span>Код входа для слушателей (пусто — портал придумает сам)</span><input name="Код входа" inputmode="numeric"></label>' +
+    '<div class="err"></div><div class="btns"><button class="btn ghost" data-x>Отмена</button><button class="btn" data-ok>Создать</button></div></div>';
+  document.body.appendChild(m);
+  var idIn = m.querySelector('[name="ID группы"]'), touched = false;
+  idIn.oninput = function () { touched = true; };
+  var sug = function () {
+    if (touched) return;
+    call('suggestGroupCode', S.token, m.querySelector('[name="Курс"]').value, m.querySelector('[name="Дата начала"]').value).then(function (c) { if (!touched) idIn.value = c; }).catch(function () {});
+  };
+  m.querySelector('[name="Курс"]').onchange = sug; m.querySelector('[name="Дата начала"]').onchange = sug; sug();
+  m.querySelector('[data-x]').onclick = function () { m.remove(); };
+  m.querySelector('[data-ok]').onclick = function () {
+    var v = {}; m.querySelectorAll('[name]').forEach(function (i) { v[i.name] = i.value; });
+    busy(true);
+    call('createGroup', S.token, v).then(function (r) { busy(false); m.remove(); modal('Группа создана', 'Группа ' + r.id + '\nКод входа для слушателей: ' + r.code, [['Понятно', '', null]]); reloadPeople(); })
+      .catch(function (e) { busy(false); m.querySelector('.err').textContent = errText(e); });
+  };
 }
 
 /* ===== тест ===== */

@@ -134,6 +134,83 @@ textarea.open:focus{border-color:var(--teal)}
 .loader i{width:34px;height:34px;border:3px solid var(--line);border-top-color:var(--sun);border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--steel);color:#fff;padding:10px 16px;border-radius:6px;font-size:.85em;z-index:40;max-width:90vw}
+.snav{display:flex;gap:4px;overflow-x:auto;background:#fff;border-bottom:1px solid var(--line);padding:6px 12px;}
+.snav button{flex:none;border:0;background:transparent;font-weight:600;font-size:.85em;padding:8px 12px;border-bottom:2px solid transparent;cursor:pointer;color:var(--steel)}
+.snav button.on{border-bottom-color:var(--sun)}
+.snav button.soon{color:#B8B8B8;cursor:default}.snav small{font-size:.7em;font-weight:500}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-bottom:20px}
+.tile{border:1px solid var(--line);background:#fff;border-radius:6px;padding:16px;text-align:left;display:flex;flex-direction:column;gap:4px}
+.tile .num{font-size:2em;font-weight:600;line-height:1}.tile small{color:var(--mute)}
+.tile.hot{background:var(--steel);color:#fff;border-color:var(--steel);cursor:pointer}.tile.hot .num{color:var(--sun)}.tile.hot small{color:#C8C8C8}
+.sh{font-size:.95em;text-transform:uppercase;letter-spacing:.04em;margin:8px 0 10px}
+.glist{display:flex;flex-direction:column;gap:6px}
+.grow{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);background:#fff;border-radius:6px;padding:12px 14px;cursor:pointer;text-align:left}
+.grow .pend{color:var(--sun);font-weight:600;font-size:.85em}.small{font-size:.8em}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.filters select,.filters input{height:40px;border:1px solid var(--line);border-radius:6px;padding:0 10px;background:#fff;font-size:.9em}
+.filters input{flex:1 1 180px}
+.chipb{height:40px;border:1px solid var(--steel);background:#fff;border-radius:6px;padding:0 12px;font-weight:600;font-size:.85em;cursor:pointer}
+.seg2{display:flex}.seg2 button{height:40px;border:1px solid var(--steel);background:#fff;padding:0 12px;font-weight:600;font-size:.85em;cursor:pointer}
+.seg2 button:first-child{border-radius:6px 0 0 6px}.seg2 button:last-child{border-radius:0 6px 6px 0;border-left:0}.seg2 button.on{background:var(--steel);color:#fff}
+.rlist{display:flex;flex-direction:column;gap:8px}
+.rrow{border:1px solid var(--line);background:#fff;border-radius:6px;padding:12px 14px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px}
+.rrow.locked{opacity:.55}.rtop{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.rq{font-size:.85em;color:#5F5F5F}.ra{font-size:.9em}.rmeta{font-size:.8em;color:var(--mute)}.lock{color:var(--sun);font-weight:600}
+.tag.warn{color:var(--sun)}
+.acard{background:#fff;border:1px solid var(--line);border-radius:6px;padding:18px;margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.aname{font-weight:700;font-size:1.1em}.lbl{font-size:.72em;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin-top:8px}
+.etalon{background:#E3F4F3;border-left:2px solid var(--teal);padding:10px 12px;white-space:pre-wrap;font-size:.92em}
+.answer{background:var(--bg);padding:12px;white-space:pre-wrap;border-radius:0 6px 6px 0;border-left:2px solid var(--steel)}
+.scale{display:flex;gap:8px;flex-wrap:wrap}.sbtn{min-width:56px;height:44px;border:1px solid var(--steel);background:#fff;border-radius:6px;font-weight:600;font-size:1.05em;cursor:pointer}
+.sbtn.on{background:var(--steel);color:#fff}
+.wrap.wide{max-width:1200px}
+.qtip{width:20px;height:20px;border-radius:50%;border:1px solid var(--mute);background:#fff;color:#5F5F5F;font-size:12px;font-weight:700;padding:0;vertical-align:middle;cursor:pointer;margin-left:4px}
+.tipbox{border-left:2px solid var(--sun);background:#FFF7F1;padding:10px 12px;font-size:.82em;line-height:1.55;margin:0 0 12px;text-transform:none;letter-spacing:0;font-weight:400;color:var(--steel)}
+.tipbox b{display:block;margin-bottom:4px}
+.pblocks{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.pblk{display:flex;align-items:center;gap:10px;height:52px;padding:0 16px;border-radius:6px;border:1px solid var(--steel);background:#fff;cursor:pointer;text-align:left}
+.pblk .num{font-size:1.5em;font-weight:600}.pblk b{display:block;font-size:.75em;text-transform:uppercase;letter-spacing:.04em}.pblk small{display:block;font-size:.68em;opacity:.75}
+.pblk.on{background:var(--steel);color:#fff}.pblk.soon{border-style:dashed;border-color:var(--mute);color:var(--mute);background:transparent;cursor:default}
+.ptool{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin-bottom:10px}
+.ptool #pq{flex:1 1 220px;height:38px;border:1px solid var(--line);border-radius:6px;padding:0 10px}
+.ptr{margin-left:auto;display:flex;gap:8px;position:relative;flex-wrap:wrap}
+.pop{position:absolute;z-index:8;background:#fff;border:1px solid var(--steel);border-radius:6px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:.82em;text-align:left;font-weight:400;text-transform:none;letter-spacing:0;color:var(--steel);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.pop label{display:flex;gap:8px;align-items:center}.pop small{color:var(--sun);font-size:.85em}.pop hr{border:0;border-top:1px solid var(--line);margin:4px 0;width:100%}
+.pop > button:not(.btn){border:0;background:transparent;text-align:left;padding:6px 0;cursor:pointer;font-size:1em}
+.colpop{right:0;top:44px;width:280px;max-height:420px;overflow:auto}.exppop{right:0;top:44px;width:260px}
+.fpop{left:0;top:34px;width:230px;max-height:360px;overflow:auto}
+.selbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--steel);color:#fff;border-radius:6px;padding:10px 14px;margin-bottom:10px}
+.selbar b{font-size:.85em;margin-right:6px}.selbar button{height:34px;padding:0 12px;border-radius:6px;border:1px solid #fff;background:transparent;color:#fff;font-weight:600;font-size:.8em;cursor:pointer}
+.selbar button.main{background:var(--sun);border-color:var(--sun)}.selbar button:disabled{opacity:.45;cursor:default}
+.selbar .clear{margin-left:auto;border:0;text-decoration:underline;color:#DADADA}
+.ptable{background:#fff;border:1px solid var(--line);border-radius:6px;overflow-x:auto}
+.ptable table{width:100%;border-collapse:collapse;font-size:.85em;min-width:760px}
+.ptable thead tr{border-bottom:1px solid var(--steel)}
+.ptable th{position:relative;text-align:left;padding:6px 4px;white-space:nowrap;font-weight:500}
+.thsort{border:0;background:transparent;font-size:.8em;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#5F5F5F;cursor:pointer;padding:4px}
+.thsort em{font-style:normal;color:var(--sun)}
+.thf{width:18px;height:18px;border:1px solid var(--line);border-radius:3px;background:#fff;color:var(--mute);font-size:9px;padding:0;cursor:pointer;vertical-align:middle}.thf.on{border-color:var(--sun);color:var(--sun)}
+.ptable td{padding:10px 8px;border-top:1px solid #F0F0F0;vertical-align:top;cursor:pointer}
+.ptable td .b{font-weight:700}.ptable td small{display:block;color:var(--mute);font-size:.85em;margin-top:2px}
+.ptable td.num{font-family:'Exo 2',Arial,sans-serif;font-weight:600;font-size:1.05em}
+.ptable td.cb,.ptable th.cb{width:34px;cursor:default}.ptable td.arr{color:var(--mute);width:24px}
+.ptable tr.sel{background:var(--bg)}.ptable tr.open{background:#FAFAFA}
+.ptable input[type=checkbox]{width:17px;height:17px;accent-color:var(--steel)}
+.badge{display:inline-block;font-size:.85em;font-weight:700;padding:2px 8px;border-radius:3px;border:1px solid currentColor;white-space:nowrap}
+.b-ok{color:var(--teal)}.b-warn{color:var(--sun)}.b-mute{color:var(--mute)}
+.drow > td{background:#FAFAFA;border-left:3px solid var(--sun);border-bottom:1px solid var(--steel);cursor:default;padding:12px 16px}
+.dtabs{display:flex;border-bottom:1px solid var(--line);margin-bottom:10px;overflow-x:auto}
+.dtabs button{border:0;background:transparent;font-weight:700;font-size:.9em;padding:8px 14px;border-bottom:2px solid transparent;color:var(--mute);cursor:pointer;white-space:nowrap}
+.dtabs button.on{border-bottom-color:var(--sun);color:var(--steel)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));border:1px solid var(--line);border-radius:6px;background:#fff;overflow:hidden}
+.fgrid > div{padding:9px 12px;border-right:1px solid #F0F0F0;border-bottom:1px solid #F0F0F0}
+.fgrid small{display:block;font-size:.78em;color:var(--mute)}.fgrid span{font-weight:500}
+.fgrid input{width:100%;height:32px;border:1px solid var(--line);border-radius:6px;padding:0 8px;margin-top:3px}
+.drow-acts{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+table.dt{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);font-size:.92em;min-width:0}
+table.dt th{background:var(--bg);font-size:.8em;color:var(--mute);font-weight:500;padding:7px 10px;text-align:left}
+table.dt td{padding:8px 10px;border-top:1px solid #F0F0F0;cursor:default}
+.modal select,.modal .field input{width:100%;height:40px;border:1px solid var(--line);border-radius:6px;padding:0 10px;background:#fff}
 @media(max-width:560px){.card .title{max-width:78%}.stats{grid-template-columns:1fr}}
 </style>
 </head>
@@ -163,7 +240,7 @@ function call(fn) {
     return res.data;
   });
 }
-function errText(e) { return String((e && e.message) || e).replace(/^Error:\s*/, '').replace(/^Exception:\s*/, ''); }
+function errText(e) { return t(String((e && e.message) || e).replace(/^Error:\s*/, '').replace(/^Exception:\s*/, '')); }
 function isSession(e) { return /SESSION/.test(errText(e)); }
 
 var S = { token: null, role: null, home: null, test: null, cur: 0, answers: {}, flags: {}, dirty: false, offset: 0, timerId: null, saveId: null };
@@ -172,6 +249,90 @@ var LS = {
   set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
   del: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
 };
+/* ===== язык интерфейса: RU / KZ. Перевод KZ — черновой, проверить носителем языка ===== */
+var KZ = {
+"Учебный портал": "Оқу порталы",
+"Добро": "Қош",
+"пожаловать": "келдіңіз",
+"Здесь вы проходите тесты курса и видите свои результаты. Ответы сохраняются автоматически — если связь пропадёт, ничего не потеряется.": "Мұнда сіз курс тесттерін тапсырып, нәтижелеріңізді көресіз. Жауаптар автоматты түрде сақталады — байланыс үзілсе де, ештеңе жоғалмайды.",
+"Слушатель": "Тыңдаушы",
+"ФИО и код группы": "аты-жөні және топ коды",
+"Инструктор": "Нұсқаушы",
+"логин и пароль": "логин және құпиясөз",
+"Фамилия Имя Отчество": "Тегі, аты, әкесінің аты",
+"Код группы (выдаёт инструктор)": "Топ коды (нұсқаушы береді)",
+"Язык теста": "Тест тілі",
+"Войти": "Кіру",
+"Логин": "Логин",
+"Пароль": "Құпиясөз",
+"Сеанс истёк — войдите заново": "Сеанс аяқталды — қайта кіріңіз",
+"Крупный шрифт": "Ірі қаріп",
+"Выйти": "Шығу",
+"мин": "мин",
+"сдан": "тапсырылды",
+"новое": "жаңа",
+"Тест": "Тест",
+"Мои": "Менің",
+"тесты": "тесттерім",
+"Тестов пока нет. Инструктор откроет их, когда придёт время.": "Әзірге тесттер жоқ. Уақыты келгенде нұсқаушы ашады.",
+"Сначала пройдите: ": "Алдымен тапсырыңыз: ",
+"Тест на проверке у инструктора": "Тест нұсқаушының тексеруінде",
+"Перед началом": "Бастамас бұрын",
+"Отмена": "Бас тарту",
+"Да, начать": "Иә, бастау",
+"Напишите ответ своими словами": "Жауабыңызды өз сөзіңізбен жазыңыз",
+"● отмечен как непонятный": "● түсініксіз деп белгіленді",
+"? непонятный вопрос": "? түсініксіз сұрақ",
+"Перевода этого вопроса пока нет. Если непонятно — попросите инструктора помочь с переводом.": "Бұл сұрақтың аудармасы әзірге жоқ. Түсініксіз болса — нұсқаушыдан аударуға көмектесуін сұраңыз.",
+"загружаю картинку…": "сурет жүктелуде…",
+"показать оригинал на русском": "орысша түпнұсқасын көрсету",
+"🔊 прочитать вслух": "🔊 дауыстап оқу",
+"← Назад": "← Артқа",
+"Далее →": "Келесі →",
+"Отвечено": "Жауап берілді:",
+"из": "/",
+"Закончить тест": "Тестті аяқтау",
+"Сначала ответьте на этот вопрос": "Алдымен осы сұраққа жауап беріңіз",
+"Время вышло — тест завершён": "Уақыт бітті — тест аяқталды",
+"Время вышло": "Уақыт бітті",
+"Без ответа осталось вопросов: ": "Жауапсыз қалған сұрақтар: ",
+"После завершения изменить ответы будет нельзя.": "Аяқтағаннан кейін жауаптарды өзгерту мүмкін болмайды.",
+"Закончить тест?": "Тестті аяқтайсыз ба?",
+"Вернуться": "Қайту",
+"Закончить": "Аяқтау",
+"Нет связи": "Байланыс жоқ",
+"Ответы сохранены на этом устройстве. Проверьте интернет и нажмите ещё раз.": "Жауаптар осы құрылғыда сақталды. Интернетті тексеріп, қайта басыңыз.",
+"Повторить": "Қайталау",
+"завершён": "аяқталды",
+"отвечено из ": "жауап берілді, барлығы ",
+"развёрнутых ответов проверит инструктор": "толық жауапты нұсқаушы тексереді",
+"Понятно": "Түсінікті",
+"Вариант": "Нұсқа",
+"Ответы сохранены.": "Жауаптар сақталды.",
+"начат — продолжить": "басталды — жалғастыру",
+"на проверке": "тексерілуде",
+"проверен": "тексерілді",
+"закрыт": "жабық",
+"пересдача разрешена": "қайта тапсыруға рұқсат",
+"сначала: ": "алдымен: ",
+"Введите ФИО и код группы": "Аты-жөніңізді және топ кодын енгізіңіз",
+"Напишите фамилию и имя полностью (и отчество, если есть)": "Тегіңіз бен атыңызды толық жазыңыз (әкесінің аты болса, оны да)",
+"Код группы не найден. Уточните его у инструктора": "Топ коды табылмады. Нұсқаушыдан нақтылаңыз",
+"Доступ к этому курсу закрыт": "Бұл курсқа кіру жабық",
+"Не нашли вас в этой группе. Проверьте ФИО или обратитесь к инструктору": "Сізді бұл топтан таппадық. Аты-жөніңізді тексеріңіз немесе нұсқаушыға хабарласыңыз",
+"Доступ закрыт. Обратитесь к инструктору": "Кіру жабық. Нұсқаушыға хабарласыңыз",
+"Этот тест сейчас недоступен": "Бұл тест қазір қолжетімсіз"
+};
+var UI = 'RU';
+function t(ru) { return UI === 'KZ' && KZ[ru] ? KZ[ru] : ru; }
+var tr = t;
+function tStatus(s) {
+  s = String(s || '');
+  if (UI !== 'KZ') return s;
+  if (s.indexOf('сначала: ') === 0) return t('сначала: ') + s.slice(9);
+  return s.split(' · ').map(function (x) { return t(x); }).join(' · ');
+}
+
 var app = document.getElementById('app');
 var IMG = {};
 function $(sel) { return app.querySelector(sel); }
@@ -192,23 +353,24 @@ function showLogin(msg) {
   stopTimers();
   var role = LS.get('lastRole') || 'student';
   var lang = LS.get('lang') || 'RU';
+  UI = lang;
   app.innerHTML =
     '<div class="login"><div class="box">' +
-    '<div class="logo">' + LOGO + '<span>Учебный портал <b>ПРОСТАФ</b></span></div>' +
-    '<h1>Добро <em>пожаловать</em></h1>' +
-    '<p class="about">Здесь вы проходите тесты курса и видите свои результаты. Ответы сохраняются автоматически — если связь пропадёт, ничего не потеряется.</p>' +
+    '<div class="logo">' + LOGO + '<span>' + t('Учебный портал') + ' <b>ПРОСТАФ</b></span></div>' +
+    '<h1>' + t('Добро') + ' <em>' + t('пожаловать') + '</em></h1>' +
+    '<p class="about">' + t('Здесь вы проходите тесты курса и видите свои результаты. Ответы сохраняются автоматически — если связь пропадёт, ничего не потеряется.') + '</p>' +
     '<div class="roles">' +
-    '<button class="role" data-r="student"><span class="ring"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5"/></svg></span><b>Слушатель</b><small>ФИО и код группы</small></button>' +
-    '<button class="role" data-r="staff"><span class="ring"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="7" r="3"/><path d="M3 21v-5a5 5 0 0110 0M13 4h8v8h-6"/></svg></span><b>Инструктор</b><small>логин и пароль</small></button></div>' +
+    '<button class="role" data-r="student"><span class="ring"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5"/></svg></span><b>' + t('Слушатель') + '</b><small>' + t('ФИО и код группы') + '</small></button>' +
+    '<button class="role" data-r="staff"><span class="ring"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="7" r="3"/><path d="M3 21v-5a5 5 0 0110 0M13 4h8v8h-6"/></svg></span><b>' + t('Инструктор') + '</b><small>' + t('логин и пароль') + '</small></button></div>' +
     '<form id="fStudent">' +
-    '<label class="field"><span>Фамилия Имя Отчество</span><input name="fio" autocomplete="name" placeholder="Иванов Иван Иванович"></label>' +
-    '<label class="field"><span>Код группы (выдаёт инструктор)</span><input name="code" inputmode="numeric" autocomplete="off"></label>' +
-    '<div class="field"><span>Язык теста</span><div class="seg"><button type="button" data-l="RU">Русский</button><button type="button" data-l="KZ">Қазақша</button></div></div>' +
-    '<div class="err"></div><button class="btn" style="width:100%">Войти</button></form>' +
+    '<label class="field"><span>' + t('Фамилия Имя Отчество') + '</span><input name="fio" autocomplete="name" placeholder="Иванов Иван Иванович"></label>' +
+    '<label class="field"><span>' + t('Код группы (выдаёт инструктор)') + '</span><input name="code" inputmode="numeric" autocomplete="off"></label>' +
+    '<div class="field"><span>' + t('Язык теста') + '</span><div class="seg"><button type="button" data-l="RU">Русский</button><button type="button" data-l="KZ">Қазақша</button></div></div>' +
+    '<div class="err"></div><button class="btn" style="width:100%">' + t('Войти') + '</button></form>' +
     '<form id="fStaff" class="hidden">' +
-    '<label class="field"><span>Логин</span><input name="login" autocomplete="username"></label>' +
-    '<label class="field"><span>Пароль</span><input name="pass" type="password" autocomplete="current-password"></label>' +
-    '<div class="err"></div><button class="btn" style="width:100%">Войти</button></form>' +
+    '<label class="field"><span>' + t('Логин') + '</span><input name="login" autocomplete="username"></label>' +
+    '<label class="field"><span>' + t('Пароль') + '</span><input name="pass" type="password" autocomplete="current-password"></label>' +
+    '<div class="err"></div><button class="btn" style="width:100%">' + t('Войти') + '</button></form>' +
     '</div></div>';
 
   function pickRole(r) {
@@ -218,6 +380,12 @@ function showLogin(msg) {
     $('#fStaff').classList.toggle('hidden', r !== 'staff');
   }
   function pickLang(l) {
+    if (l !== lang) {
+      var f = $('#fStudent'), keep = { fio: f.fio.value, code: f.code.value };
+      LS.set('lang', l); showLogin(msg);
+      var g = $('#fStudent'); g.fio.value = keep.fio; g.code.value = keep.code;
+      return;
+    }
     lang = l; LS.set('lang', l);
     app.querySelectorAll('[data-l]').forEach(function (b) { b.classList.toggle('on', b.dataset.l === l); });
   }
@@ -254,7 +422,7 @@ function logoutNow() {
 
 function handle(e) {
   busy(false);
-  if (isSession(e)) { LS.del('token'); showLogin('Сеанс истёк — войдите заново'); return; }
+  if (isSession(e)) { LS.del('token'); showLogin(t('Сеанс истёк — войдите заново')); return; }
   toast(errText(e));
 }
 
@@ -263,15 +431,15 @@ function loadHome() {
   stopTimers();
   busy(true);
   return call('getHome', S.token).then(function (h) {
-    busy(false); S.home = h;
+    busy(false); S.home = h; UI = h.role === 'student' ? (h.lang || 'RU') : 'RU';
     if (h.role === 'student') renderHome(h); else renderStaff(h);
   }).catch(handle);
 }
 
 function topBar(name, sub) {
   return '<div class="top"><div class="who"><b>' + esc(name) + '</b><span class="muted">' + esc(sub) + '</span></div>' +
-    '<div class="acts"><button class="icon-btn' + (document.body.classList.contains('large') ? ' on' : '') + '" id="bigA" title="Крупный шрифт">A+</button>' +
-    '<button class="icon-btn" id="out" title="Выйти">Выйти</button></div></div>';
+    '<div class="acts"><button class="icon-btn' + (document.body.classList.contains('large') ? ' on' : '') + '" id="bigA" title="' + t('Крупный шрифт') + '">A+</button>' +
+    '<button class="icon-btn" id="out" title="' + t('Выйти') + '">' + t('Выйти') + '</button></div></div>';
 }
 function bindTop() {
   $('#out').onclick = logoutNow;
@@ -284,26 +452,26 @@ function bindTop() {
 
 function renderHome(h) {
   var cards = h.tests.map(function (t) {
-    var meta = [t.kind, t.minutes ? t.minutes + ' мин' : '', t.date ? 'сдан ' + t.date : ''].filter(Boolean).join(' · ');
-    var st = t.isNew ? '<span class="new"><i></i>новое</span>' : esc(t.status || '');
-    if (t.state === 'continue') st = '<span class="new"><i></i>' + esc(t.status) + '</span>';
+    var meta = [t.kind, t.minutes ? t.minutes + ' ' + tr('мин') : '', t.date ? tr('сдан') + ' ' + t.date : ''].filter(Boolean).join(' · ');
+    var st = t.isNew ? '<span class="new"><i></i>' + tr('новое') + '</span>' : esc(tStatus(t.status));
+    if (t.state === 'continue') st = '<span class="new"><i></i>' + esc(tStatus(t.status)) + '</span>';
     return '<button class="card ' + t.state + '" data-id="' + esc(t.id) + '">' +
-      '<span><span class="tag' + (t.state === 'checked' ? '' : '') + '">Тест</span></span>' +
+      '<span><span class="tag' + (t.state === 'checked' ? '' : '') + '">' + tr('Тест') + '</span></span>' +
       '<div class="title">' + esc(t.title) + '</div><div class="meta">' + esc(meta) + '</div>' +
       '<div class="status">' + st + '</div>' +
       (h.iconData ? '<img alt="" src="' + h.iconData + '">' : '') + '</button>';
   }).join('');
   app.innerHTML = topBar(h.name, [h.group, h.courseTitle].filter(Boolean).join(' · ')) +
-    '<div class="wrap"><h1>Мои <em>тесты</em></h1>' +
-    (cards ? '<div class="grid">' + cards + '</div>' : '<div class="empty">Тестов пока нет. Инструктор откроет их, когда придёт время.</div>') +
+    '<div class="wrap"><h1>' + t('Мои') + ' <em>' + t('тесты') + '</em></h1>' +
+    (cards ? '<div class="grid">' + cards + '</div>' : '<div class="empty">' + t('Тестов пока нет. Инструктор откроет их, когда придёт время.') + '</div>') +
     '</div>';
   bindTop();
   app.querySelectorAll('.card').forEach(function (c) {
     c.onclick = function () {
       var t = h.tests.filter(function (x) { return x.id === c.dataset.id; })[0];
       if (t.state === 'available' || t.state === 'continue') openTest(t.id);
-      else if (t.state === 'locked') toast('Сначала пройдите: ' + t.status.replace('сначала: ', ''));
-      else if (t.state === 'review') toast('Тест на проверке у инструктора');
+      else if (t.state === 'locked') toast(tr('Сначала пройдите: ') + t.status.replace('сначала: ', ''));
+      else if (t.state === 'review') toast(tr('Тест на проверке у инструктора'));
     };
   });
   if (h.icon && !h.iconData) {
@@ -317,12 +485,404 @@ function renderHome(h) {
   }
 }
 
+/* ===== кабинет инструктора / администратора ===== */
+var R = { tab: 'home', filters: { group: '', q: '', newFirst: false, done: false }, list: [], cur: null };
+
+function staffNav(active, pending) {
+  var items = [['home', 'Обзор'], ['review', 'Проверка' + (pending ? ' · ' + pending : '')], ['people', 'Люди и доступы'], ['analytics', 'Аналитика', 1]];
+  return '<div class="snav">' + items.map(function (i) {
+    return '<button class="' + (i[2] ? 'soon' : (active === i[0] ? 'on' : '')) + '" data-tab="' + i[0] + '"' + (i[2] ? ' disabled title="скоро"' : '') + '>' + esc(i[1]) + (i[2] ? ' <small>скоро</small>' : '') + '</button>';
+  }).join('') + '</div>';
+}
+function bindNav() {
+  app.querySelectorAll('.snav button[data-tab]').forEach(function (b) {
+    if (b.disabled) return;
+    b.onclick = function () { if (b.dataset.tab === 'home') loadHome(); else if (b.dataset.tab === 'people') openPeople(); else openReview(); };
+  });
+}
+
 function renderStaff(h) {
-  app.innerHTML = topBar(h.name, h.role === 'admin' ? 'Администратор' : 'Инструктор') +
-    '<div class="wrap"><h1>Кабинет <em>инструктора</em></h1>' +
-    '<div class="q"><p style="margin-top:0">Развёрнутых ответов ждут проверки: <b class="num" style="font-size:1.4em;color:var(--sun)">' + h.pending + '</b></p>' +
-    '<p class="muted" style="margin-bottom:0">Экран проверки, журнал и настройки появятся на следующем этапе. Пока ответы видны в таблице «Портал_данные», лист «Ответы».</p></div></div>';
+  R.home = h;
+  var groups = (h.groups || []).map(function (g) {
+    return '<button class="grow" data-g="' + esc(g.id) + '"><b>' + esc(g.id) + '</b><span class="' + (g.pending ? 'pend' : 'muted') + '">' + (g.pending ? g.pending + ' ждут проверки' : 'всё проверено') + '</span></button>';
+  }).join('') || '<div class="empty">Групп пока нет. Добавьте их в лист «Группы» и впишите в колонку «Группы» у инструктора.</div>';
+  app.innerHTML = topBar(h.name, h.role === 'admin' ? 'Администратор' : 'Инструктор') + staffNav('home', h.pending) +
+    '<div class="wrap"><h1>Кабинет <em>' + (h.role === 'admin' ? 'администратора' : 'инструктора') + '</em></h1>' +
+    '<div class="tiles">' +
+    '<button class="tile hot" id="goReview"><span class="num">' + h.pending + '</span><b>ответов ждут проверки</b><small>' + (h.oldest ? 'с ' + esc(h.oldest) : 'новых нет') + '</small></button>' +
+    '<div class="tile"><span class="num">' + h.live + '</span><b>тестов идёт сейчас</b><small>в ваших группах</small></div>' +
+    '</div>' +
+    '<h2 class="sh">Группы</h2><div class="glist">' + groups + '</div></div>';
+  bindTop(); bindNav();
+  $('#goReview').onclick = function () { openReview(); };
+  app.querySelectorAll('.grow').forEach(function (b) { b.onclick = function () { R.filters.group = b.dataset.g; openReview(); }; });
+}
+
+function openReview() {
+  if (R.home && !R.home.canReview) { toast('Нет права «Проверка теории» — включите его в листе «Инструкторы»'); return; }
+  busy(true);
+  call('getReviewQueue', S.token, R.filters).then(function (res) {
+    busy(false); R.list = res.items; renderReview(res);
+  }).catch(handle);
+}
+
+function renderReview(res) {
+  var f = R.filters, h = R.home || { groups: [] };
+  var opts = '<option value="">Все группы</option>' + (h.groups || []).map(function (g) {
+    return '<option value="' + esc(g.id) + '"' + (f.group === g.id ? ' selected' : '') + '>' + esc(g.id) + '</option>';
+  }).join('');
+  var rows = res.items.map(function (it, i) {
+    return '<button class="rrow' + (it.lockedBy ? ' locked' : '') + '" data-i="' + i + '">' +
+      '<div class="rtop"><b>' + esc(it.student) + '</b><span class="muted">' + esc(it.group) + ' · ' + esc(it.test) + '</span>' +
+      (it.lang === 'KZ' ? '<span class="tag">KZ</span>' : '') + (it.flagged ? '<span class="tag warn">непонятный</span>' : '') + '</div>' +
+      '<div class="rq">' + esc(it.question) + '</div><div class="ra">«' + esc(it.answer) + '»</div>' +
+      '<div class="rmeta">' + (it.lockedBy ? '<span class="lock">● проверяет ' + esc(it.lockedBy) + '</span>' : (it.score !== '' ? '<span class="num">' + it.score + ' / ' + it.max + '</span>' : '<span>ждёт с ' + esc(it.since) + '</span>')) + '</div></button>';
+  }).join('') || '<div class="empty">' + (f.done ? 'Проверенных ответов пока нет.' : 'Всё проверено. Новые ответы появятся здесь сами.') + '</div>';
+  app.innerHTML = topBar(h.name || '', h.role === 'admin' ? 'Администратор' : 'Инструктор') + staffNav('review', f.done ? 0 : res.total) +
+    '<div class="wrap"><h1>Проверка <em>ответов</em></h1>' +
+    '<div class="filters"><select id="fGroup" aria-label="Группа">' + opts + '</select>' +
+    '<input id="fQ" placeholder="Поиск по ФИО" value="' + esc(f.q) + '">' +
+    '<button id="fSort" class="chipb">' + (f.newFirst ? 'Новые первыми' : 'Старые первыми') + '</button>' +
+    '<div class="seg2"><button data-d="0" class="' + (!f.done ? 'on' : '') + '">Ждут</button><button data-d="1" class="' + (f.done ? 'on' : '') + '">Проверенные</button></div></div>' +
+    '<p class="muted small">' + res.total + (f.done ? ' проверено' : ' ждут проверки') + '. Ответы, которые сейчас проверяет коллега, — внизу списка.</p>' +
+    '<div class="rlist">' + rows + '</div></div>';
+  bindTop(); bindNav();
+  $('#fGroup').onchange = function () { f.group = this.value; openReview(); };
+  var qt; $('#fQ').oninput = function () { var v = this.value; clearTimeout(qt); qt = setTimeout(function () { f.q = v; openReview(); }, 500); };
+  $('#fSort').onclick = function () { f.newFirst = !f.newFirst; openReview(); };
+  app.querySelectorAll('.seg2 button').forEach(function (b) { b.onclick = function () { f.done = b.dataset.d === '1'; openReview(); }; });
+  app.querySelectorAll('.rrow').forEach(function (b) { b.onclick = function () { openAnswerCard(+b.dataset.i); }; });
+}
+
+function openAnswerCard(i) {
+  var it = R.list[i]; if (!it) return;
+  busy(true);
+  call('openAnswer', S.token, it.id).then(function (a) {
+    busy(false);
+    if (a.lockedBy) { toast('Этот ответ сейчас проверяет ' + a.lockedBy); return; }
+    R.cur = a; R.curIndex = i; renderAnswerCard(a);
+  }).catch(handle);
+}
+
+function renderAnswerCard(a) {
+  var graded = a.score !== '' && a.score !== null && a.score !== undefined;
+  var scale = a.scale.map(function (v) {
+    return '<button class="sbtn' + (graded && String(a.score) === String(v) ? ' on' : '') + '" data-v="' + v + '">' + String(v).replace('.', ',') + '</button>';
+  }).join('');
+  app.innerHTML = topBar((R.home || {}).name || '', 'Проверка') +
+    '<div class="wrap"><button class="linkbtn" id="backList">← к списку</button>' +
+    '<div class="acard">' +
+    '<div class="muted small">' + esc(a.group) + ' · ' + esc(a.test) + '</div>' +
+    '<div class="aname">' + esc(a.student) + (a.lang === 'KZ' ? ' <span class="tag">KZ</span>' : '') + '</div>' +
+    (a.flagged ? '<div class="note">Слушатель отметил вопрос как непонятный.</div>' : '') +
+    '<div class="lbl">Вопрос</div><div class="qtext">' + esc(a.question) + '</div>' +
+    (a.etalon ? '<div class="lbl">Эталон / критерии</div><div class="etalon">' + esc(a.etalon) + '</div>' : '<div class="muted small">Эталона нет — оценивайте по шкале.</div>') +
+    '<div class="lbl">Ответ слушателя</div><div class="answer">' + esc(a.answer) + '</div>' +
+    '<div id="trBox">' + (a.translation ? '<div class="lbl">Перевод на русский (машинный)</div><div class="orig">' + esc(a.translation) + '</div>' : '<button class="linkbtn" id="trBtn">Перевести на русский</button>') + '</div>' +
+    (a.photo ? '<p><a href="' + esc(a.photo) + '" target="_blank" rel="noopener">Фото ответа ↗</a></p>' : '') +
+    '<div class="lbl">Балл</div><div class="scale">' + scale + '</div>' +
+    (graded ? '<div class="muted small">Уже проверено: ' + esc(a.checkedBy) + (a.canRegrade ? '. Можно изменить — попадёт в журнал перепроверок.' : '. Менять оценку может только тот, у кого есть право.') + '</div>' : '') +
+    '<div class="lbl">Комментарий (необязательно)</div><textarea class="open" id="cmt" style="min-height:80px">' + esc(a.comment) + '</textarea>' +
+    '<div class="navrow"><button class="btn ghost" id="release">Отложить</button><button class="btn sun" id="save" disabled>Сохранить и дальше →</button></div>' +
+    '</div></div>';
   bindTop();
+  var pick = graded ? String(a.score) : null;
+  app.querySelectorAll('.sbtn').forEach(function (b) {
+    b.onclick = function () { pick = b.dataset.v; app.querySelectorAll('.sbtn').forEach(function (x) { x.classList.toggle('on', x === b); }); $('#save').disabled = false; };
+  });
+  var tb = $('#trBtn');
+  if (tb) tb.onclick = function () {
+    tb.textContent = 'перевожу…';
+    call('translateAnswer', S.token, a.id).then(function (t) {
+      $('#trBox').innerHTML = '<div class="lbl">Перевод на русский (машинный)</div><div class="orig">' + esc(t) + '</div>';
+    }).catch(function (e) { tb.textContent = 'Перевести на русский'; handle(e); });
+  };
+  var back = function () { call('releaseAnswer', S.token, a.id).catch(function () {}); openReview(); };
+  $('#backList').onclick = back; $('#release').onclick = back;
+  $('#save').onclick = function () {
+    if (pick === null) return;
+    busy(true);
+    call('gradeAnswer', S.token, a.id, pick, $('#cmt').value).then(function () {
+      busy(false); toast('Сохранено');
+      var next = R.list.filter(function (x, k) { return k > R.curIndex && !x.lockedBy && x.score === ''; })[0];
+      if (next && !R.filters.done) { var idx = R.list.indexOf(next); openAnswerCard(idx); } else openReview();
+    }).catch(handle);
+  };
+}
+
+/* ===== люди и доступы ===== */
+var P = { kind: 's', data: {}, q: '', sort: null, excl: {}, hide: {}, extra: {}, sel: {}, open: null, sub: 'overview', detail: null, pop: '', tip: '', editing: false };
+var P_KINDS = [['s', 'Слушатели', 'все группы'], ['i', 'Инструкторы', 'все центры'], ['c', 'Материалы и курсы', 'курсы, тесты, банки']];
+var P_TIPS = {
+  page: ['Что это за раздел', 'Здесь все люди и материалы портала в одном виде. Сверху выбираете, что смотреть. Список можно искать, сортировать и фильтровать по любой колонке — как в Excel. Нажмите на строку, чтобы раскрыть подробности. Отметьте несколько строк галочками — появится панель действий для всех сразу.'],
+  cols: ['Откуда берутся колонки', 'Колонки — это столбцы листа в Google-таблице. Чтобы хранить что-то новое (например, размер спецодежды или объект), допишите столбец в конец листа «Слушатели» или «Инструкторы». Портал увидит его сам — включите его здесь галочкой. Старые столбцы не удаляйте и не переименовывайте.'],
+  exp: ['Что попадёт в выгрузку', 'Выгружается ровно то, что вы сейчас видите: с поиском, фильтрами, сортировкой и включёнными колонками. Если отмечены строки галочками — только они. Excel скачается файлом. Google-таблица создастся в папке «Портал › Выгрузки».'],
+  access: ['Откуда доступ', 'У слушателя тесты открываются через его группу и курс. «Разрешить пересдачу» даёт ещё одну попытку только этому человеку. У инструктора здесь его права — галочки из листа «Инструкторы».']
+};
+function tipBtn(k) { return '<button class="qtip" data-tip="' + k + '" aria-label="Что это?">?</button>'; }
+function tipBox(k) { return P.tip === k ? '<div class="tipbox"><b>' + esc(P_TIPS[k][0]) + '</b>' + esc(P_TIPS[k][1]) + '</div>' : ''; }
+
+function openPeople(kind) {
+  if (kind) { if (kind !== P.kind) { P.open = null; P.sel = {}; P.q = ''; P.pop = ''; } P.kind = kind; }
+  if (P.data[P.kind]) { renderPeople(); return; }
+  busy(true);
+  call('getPeople', S.token, P.kind).then(function (d) {
+    busy(false); P.data[d.kind] = d; renderPeople();
+    P_KINDS.forEach(function (k) {
+      if (!P.data[k[0]]) call('getPeople', S.token, k[0]).then(function (x) { P.data[x.kind] = x; var b = app.querySelector('.pblk[data-k="' + x.kind + '"] .num'); if (b) b.textContent = x.rows.length; }).catch(function () {});
+    });
+  }).catch(handle);
+}
+function reloadPeople() { delete P.data[P.kind]; P.detail = null; openPeople(); }
+
+function pCols(d) {
+  var hid = P.hide[P.kind] || {}, ext = P.extra[P.kind] || {};
+  return d.cols.filter(function (c) { return !hid[c[0]]; }).concat(d.extra.filter(function (k) { return ext[k]; }).map(function (k) { return [k, k === '_id' ? 'ID' : k]; }));
+}
+function pVal(r, key) { var v = r.v[key]; return v === undefined || v === null ? '' : v; }
+function pNum(v) { var n = parseFloat(String(v).replace('%', '').replace(',', '.')); return isNaN(n) ? null : n; }
+function pRows(d, cols) {
+  var q = norm(P.q), ex = P.excl[P.kind] || {};
+  var rows = d.rows.filter(function (r) {
+    if (q && norm(JSON.stringify(r.v) + ' ' + r.sub).indexOf(q) < 0) return false;
+    return Object.keys(ex).every(function (k) { var m = ex[k]; return !m || !m[String(pVal(r, k))]; });
+  });
+  if (P.sort && P.sort.kind === P.kind) {
+    var k = P.sort.col, dir = P.sort.dir;
+    rows = rows.slice().sort(function (a, b) {
+      var A = pVal(a, k), B = pVal(b, k), nA = pNum(A), nB = pNum(B);
+      return dir * ((nA !== null && nB !== null) ? nA - nB : String(A).localeCompare(String(B), 'ru'));
+    });
+  }
+  return rows;
+}
+function norm(s) { return String(s || '').toLowerCase().replace(/ё/g, 'е'); }
+function badgeCls(v) {
+  v = norm(v);
+  if (/учится|идёт|идет|активен|опубликован|подключ|проверен|доступен/.test(v)) return 'b-ok';
+  if (/отстаёт|черновик|командиров|нет ссылки|на проверке/.test(v)) return 'b-warn';
+  return 'b-mute';
+}
+
+function renderPeople() {
+  var d = P.data[P.kind], h = R.home || {};
+  var cols = pCols(d), rows = pRows(d, cols), ex = P.excl[P.kind] || {};
+  var selIds = Object.keys(P.sel).filter(function (k) { return P.sel[k]; });
+  var blocks = P_KINDS.map(function (k) {
+    var x = P.data[k[0]];
+    return '<button class="pblk' + (P.kind === k[0] ? ' on' : '') + '" data-k="' + k[0] + '"><span class="num">' + (x ? x.rows.length : '…') + '</span><span><b>' + k[1] + '</b><small>' + (h.role === 'admin' ? k[2] : (k[0] === 's' ? 'мои группы' : k[0] === 'i' ? 'коллеги' : k[2])) + '</small></span></button>';
+  }).join('') + '<button class="pblk soon" disabled><span class="num">↗</span><span><b>Задачи</b><small>в разработке</small></span></button>';
+
+  var head = cols.map(function (c, i) {
+    var arrow = P.sort && P.sort.kind === P.kind && P.sort.col === c[0] ? (P.sort.dir > 0 ? ' ↑' : ' ↓') : '';
+    var active = ex[c[0]] && Object.keys(ex[c[0]]).some(function (v) { return ex[c[0]][v]; });
+    var pop = '';
+    if (P.pop === 'f:' + c[0]) {
+      var vals = []; d.rows.forEach(function (r) { var v = String(pVal(r, c[0])); if (vals.indexOf(v) < 0) vals.push(v); });
+      vals.sort(function (a, b) { var x = pNum(a), y = pNum(b); return x !== null && y !== null ? x - y : a.localeCompare(b, 'ru'); });
+      pop = '<div class="pop fpop"><button data-sort="1" data-col="' + esc(c[0]) + '">↑ От меньшего к большему</button><button data-sort="-1" data-col="' + esc(c[0]) + '">↓ От большего к меньшему</button><hr>' +
+        vals.slice(0, 40).map(function (v) { return '<label><input type="checkbox" data-fcol="' + esc(c[0]) + '" data-fval="' + esc(v) + '"' + (ex[c[0]] && ex[c[0]][v] ? '' : ' checked') + '> ' + esc(v || '(пусто)') + '</label>'; }).join('') +
+        '<button class="btn" data-closepop="1">Готово</button></div>';
+    }
+    return '<th><button class="thsort" data-col="' + esc(c[0]) + '">' + esc(c[1]) + '<em>' + arrow + '</em></button><button class="thf' + (active ? ' on' : '') + '" data-pop="f:' + esc(c[0]) + '" aria-label="Фильтр">▾</button>' + pop + '</th>';
+  }).join('');
+
+  var body = rows.map(function (r) {
+    var isOpen = P.open === r.id;
+    var tds = cols.map(function (c, i) {
+      var v = pVal(r, c[0]);
+      var isSt = c[1] === 'Статус' || c[0] === '_status' || c[0] === '_tg';
+      var num = /^[\d.,]+%?$/.test(String(v));
+      return '<td data-open="' + esc(r.id) + '" class="' + (num ? 'num' : '') + '">' + (isSt ? '<span class="badge ' + badgeCls(v) + '">' + esc(v || '—') + '</span>' : '<div class="' + (i === 0 ? 'b' : '') + '">' + esc(v) + '</div>' + (i === 0 && r.sub ? '<small>' + esc(r.sub) + '</small>' : '')) + '</td>';
+    }).join('');
+    return '<tr class="' + (P.sel[r.id] ? 'sel' : '') + (isOpen ? ' open' : '') + '"><td class="cb"><input type="checkbox" data-sel="' + esc(r.id) + '"' + (P.sel[r.id] ? ' checked' : '') + ' aria-label="Выбрать"></td>' + tds + '<td data-open="' + esc(r.id) + '" class="arr">' + (isOpen ? '▴' : '▾') + '</td></tr>' +
+      (isOpen ? '<tr class="drow"><td colspan="' + (cols.length + 2) + '">' + renderDetail(d) + '</td></tr>' : '');
+  }).join('') || '<tr><td colspan="' + (cols.length + 2) + '"><div class="empty">Ничего не найдено. Проверьте поиск и фильтры.</div></td></tr>';
+
+  var colsPop = P.pop === 'cols' ? '<div class="pop colpop"><b>Какие колонки показывать ' + tipBtn('cols') + '</b>' + tipBox('cols') +
+    d.cols.map(function (c) { return '<label><input type="checkbox" data-hide="' + esc(c[0]) + '"' + ((P.hide[P.kind] || {})[c[0]] ? '' : ' checked') + '> ' + esc(c[1]) + '</label>'; }).join('') +
+    d.extra.map(function (k) { return '<label><input type="checkbox" data-extra="' + esc(k) + '"' + ((P.extra[P.kind] || {})[k] ? ' checked' : '') + '> ' + esc(k === '_id' ? 'ID' : k) + ' <small>из таблицы</small></label>'; }).join('') + '</div>' : '';
+  var expPop = P.pop === 'exp' ? '<div class="pop exppop"><b>Формат ' + tipBtn('exp') + '</b>' + tipBox('exp') + '<button data-export="xlsx">Файл Excel (.xlsx)</button><button data-export="gsheet">Google-таблица</button></div>' : '';
+  var addLbl = { s: '+ Слушатель', i: '+ Инструктор', c: '' }[P.kind];
+  var acts = {
+    s: [['assign', 'Назначить → (скоро)', 1], ['group', 'Сменить группу'], ['retake', 'Разрешить пересдачу'], ['status', 'Статус'], ['export', 'Выгрузить выбранных']],
+    i: [['perm', 'Выдать / снять право'], ['export', 'Выгрузить выбранных']],
+    c: [['export', 'Выгрузить выбранных']]
+  }[P.kind];
+
+  app.innerHTML = topBar(h.name || '', h.role === 'admin' ? 'Администратор' : 'Инструктор') + staffNav('people', h.pending) +
+    '<div class="wrap wide"><h1>Люди <em>и доступы</em> ' + tipBtn('page') + '</h1>' + tipBox('page') +
+    '<div class="pblocks">' + blocks + '</div>' +
+    '<div class="ptool"><input id="pq" placeholder="Поиск по всем колонкам" value="' + esc(P.q) + '"><span class="muted small">' + rows.length + ' из ' + d.rows.length + '</span>' +
+    '<div class="ptr"><button class="chipb" data-pop="cols">Колонки ⚙</button>' + (addLbl && (P.kind === 's' || d.canEdit) ? '<button class="chipb" id="padd">' + addLbl + '</button>' : '') +
+    (d.canExport ? '<button class="chipb" data-pop="exp">Выгрузить ▾</button>' : '') + colsPop + expPop + '</div></div>' +
+    (selIds.length ? '<div class="selbar"><b>Выбрано: <span class="num">' + selIds.length + '</span></b>' + acts.map(function (a, i) {
+      return '<button data-act="' + a[0] + '" class="' + (i === 0 ? 'main' : '') + '"' + (a[2] ? ' disabled' : '') + '>' + esc(a[1]) + '</button>';
+    }).join('') + '<button class="clear" id="pclear">снять выделение</button></div>' : '') +
+    '<div class="ptable"><table><thead><tr><th class="cb"><input type="checkbox" id="pall" aria-label="Выбрать всех"' + (rows.length && rows.every(function (r) { return P.sel[r.id]; }) ? ' checked' : '') + '></th>' + head + '<th></th></tr></thead><tbody>' + body + '</tbody></table></div></div>';
+  bindTop(); bindNav(); bindPeople(rows);
+}
+
+function renderDetail(d) {
+  var D = P.detail;
+  var subs = P.kind === 'c' ? [['overview', 'Обзор'], ['assigned', 'Назначено'], ['access', 'Кто работает'], ['history', 'История']] : [['overview', 'Обзор'], ['assigned', 'Назначено'], ['access', 'Доступы'], ['history', 'История']];
+  var tabs = '<div class="dtabs">' + subs.map(function (s) { return '<button data-sub="' + s[0] + '" class="' + (P.sub === s[0] ? 'on' : '') + '">' + s[1] + '</button>'; }).join('') + '</div>';
+  if (!D || D.id !== P.open) return tabs + '<div class="muted small" style="padding:12px">загружаю…</div>';
+  var html = '';
+  if (P.sub === 'overview') {
+    var canEdit = (P.kind === 's') || (P.kind === 'i' && d.canEdit);
+    html = '<div class="fgrid">' + D.fields.map(function (f) {
+      return '<div><small>' + esc(f.k) + '</small>' + (P.editing && f.edit ? '<input data-edit="' + esc(f.k) + '" value="' + esc(f.v) + '">' : '<span>' + esc(f.v || '—') + '</span>') + '</div>';
+    }).join('') + '</div>' +
+      (canEdit ? '<div class="drow-acts">' + (P.editing ? '<button class="btn ghost" id="pcancel">Отмена</button><button class="btn" id="psave">Сохранить</button>' : '<button class="chipb" id="pedit">Изменить</button>') + '</div>' : '');
+  } else if (P.sub === 'assigned') {
+    html = dTable(['Что', 'Тип', 'Статус', 'Результат'], D.assigned.map(function (a) { return [a.name, a.type, '<span class="badge ' + badgeCls(a.status) + '">' + esc(a.status || '—') + '</span>', a.score === '' ? '—' : esc(a.score + (typeof a.score === 'number' ? '%' : ''))]; }), 'Пока ничего не назначено.');
+  } else if (P.sub === 'access') {
+    html = '<div class="lbl">Доступы ' + tipBtn('access') + '</div>' + tipBox('access') +
+      dTable(['Что', 'Откуда', 'Открыт', ''], D.access.map(function (a, i) {
+        var ctl = a.perm ? '<input type="checkbox" data-perm="' + esc(a.name) + '"' + (a.open ? ' checked' : '') + (a.editable ? '' : ' disabled') + '>'
+          : (a.open ? '<span class="badge b-ok">открыт</span>' : '<span class="badge b-mute">' + esc(a.state === 'locked' ? 'по условию' : a.state === 'checked' ? 'сдан' : a.state === 'review' ? 'на проверке' : 'закрыт') + '</span>');
+        return [esc(a.name), esc(a.from), ctl, a.canRetake ? '<button class="linkbtn" data-retake="' + esc(a.testId) + '">разрешить пересдачу</button>' : ''];
+      }), 'Нет данных.', true);
+  } else {
+    html = dTable(['Что', 'Где', 'Когда', 'Итог'], D.history.map(function (x) { return [x.what, x.where, x.when, x.who]; }), 'Истории пока нет.');
+  }
+  return tabs + '<div class="dbody">' + html + '</div>';
+}
+function dTable(head, rows, empty, raw) {
+  if (!rows.length) return '<div class="muted small" style="padding:10px 0">' + empty + '</div>';
+  return '<table class="dt"><thead><tr>' + head.map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr></thead><tbody>' +
+    rows.map(function (r) { return '<tr>' + r.map(function (c, i) { return '<td>' + (raw || /^<span|^<input|^<button/.test(String(c)) ? c : esc(c)) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+}
+
+function loadDetail(id) {
+  P.detail = null;
+  call('getPersonDetail', S.token, P.kind, id).then(function (D) { if (P.open === id) { P.detail = D; renderPeople(); } }).catch(handle);
+}
+
+function bindPeople(rows) {
+  var d = P.data[P.kind];
+  app.querySelectorAll('.pblk[data-k]').forEach(function (b) { b.onclick = function () { openPeople(b.dataset.k); }; });
+  app.querySelectorAll('.qtip').forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); P.tip = P.tip === b.dataset.tip ? '' : b.dataset.tip; renderPeople(); }; });
+  var qt; $('#pq').oninput = function () { var v = this.value; clearTimeout(qt); qt = setTimeout(function () { P.q = v; renderPeople(); var el = $('#pq'); el.focus(); el.setSelectionRange(v.length, v.length); }, 300); };
+  app.querySelectorAll('[data-pop]').forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); P.pop = P.pop === b.dataset.pop ? '' : b.dataset.pop; renderPeople(); }; });
+  app.querySelectorAll('[data-closepop]').forEach(function (b) { b.onclick = function () { P.pop = ''; renderPeople(); }; });
+  app.querySelectorAll('.thsort').forEach(function (b) { b.onclick = function () { var c = b.dataset.col; P.sort = { kind: P.kind, col: c, dir: P.sort && P.sort.col === c && P.sort.kind === P.kind ? -P.sort.dir : 1 }; renderPeople(); }; });
+  app.querySelectorAll('[data-sort]').forEach(function (b) { b.onclick = function () { P.sort = { kind: P.kind, col: b.dataset.col, dir: +b.dataset.sort }; P.pop = ''; renderPeople(); }; });
+  app.querySelectorAll('[data-fcol]').forEach(function (c) { c.onchange = function () { var ex = P.excl[P.kind] = P.excl[P.kind] || {}; var m = ex[c.dataset.fcol] = ex[c.dataset.fcol] || {}; m[c.dataset.fval] = !c.checked; renderPeople(); }; });
+  app.querySelectorAll('[data-hide]').forEach(function (c) { c.onchange = function () { var m = P.hide[P.kind] = P.hide[P.kind] || {}; m[c.dataset.hide] = !c.checked; renderPeople(); }; });
+  app.querySelectorAll('[data-extra]').forEach(function (c) { c.onchange = function () { var m = P.extra[P.kind] = P.extra[P.kind] || {}; m[c.dataset.extra] = c.checked; renderPeople(); }; });
+  app.querySelectorAll('[data-sel]').forEach(function (c) { c.onchange = function () { P.sel[c.dataset.sel] = c.checked; renderPeople(); }; });
+  $('#pall').onchange = function () { var on = this.checked; rows.forEach(function (r) { P.sel[r.id] = on; }); renderPeople(); };
+  var cl = $('#pclear'); if (cl) cl.onclick = function () { P.sel = {}; renderPeople(); };
+  app.querySelectorAll('[data-open]').forEach(function (td) { td.onclick = function () {
+    var id = td.dataset.open; P.editing = false;
+    if (P.open === id) { P.open = null; renderPeople(); return; }
+    P.open = id; P.sub = 'overview'; renderPeople(); loadDetail(id);
+  }; });
+  app.querySelectorAll('[data-sub]').forEach(function (b) { b.onclick = function () { P.sub = b.dataset.sub; P.editing = false; renderPeople(); }; });
+  var ed = $('#pedit'); if (ed) ed.onclick = function () { P.editing = true; renderPeople(); };
+  var cc = $('#pcancel'); if (cc) cc.onclick = function () { P.editing = false; renderPeople(); };
+  var sv = $('#psave'); if (sv) sv.onclick = function () {
+    var ch = {}; app.querySelectorAll('[data-edit]').forEach(function (i) { var f = P.detail.fields.filter(function (x) { return x.k === i.dataset.edit; })[0]; if (f && f.v !== i.value) ch[i.dataset.edit] = i.value; });
+    if (!Object.keys(ch).length) { P.editing = false; renderPeople(); return; }
+    busy(true);
+    call('savePerson', S.token, P.kind, P.open, ch).then(function () { busy(false); toast('Сохранено'); P.editing = false; var id = P.open; reloadPeopleKeep(id); }).catch(handle);
+  };
+  app.querySelectorAll('[data-perm]').forEach(function (c) { c.onchange = function () {
+    busy(true); call('bulkPeople', S.token, 'i', [P.open], 'perm', { perm: c.dataset.perm, on: c.checked }).then(function () { busy(false); toast('Право обновлено'); }).catch(handle);
+  }; });
+  app.querySelectorAll('[data-retake]').forEach(function (b) { b.onclick = function () {
+    busy(true); call('bulkPeople', S.token, 's', [P.open], 'retake', b.dataset.retake).then(function (r) { busy(false); toast(r.changed ? 'Пересдача разрешена' : 'Нечего разрешать'); loadDetail(P.open); }).catch(handle);
+  }; });
+  app.querySelectorAll('[data-act]').forEach(function (b) { b.onclick = function () { peopleAction(b.dataset.act); }; });
+  app.querySelectorAll('[data-export]').forEach(function (b) { b.onclick = function () { P.pop = ''; exportPeople(b.dataset.export, false); }; });
+  var add = $('#padd'); if (add) add.onclick = function () { addPersonForm(); };
+}
+
+function reloadPeopleKeep(id) {
+  busy(true);
+  call('getPeople', S.token, P.kind).then(function (d) { busy(false); P.data[d.kind] = d; P.open = id; renderPeople(); loadDetail(id); }).catch(handle);
+}
+
+function formModal(title, fields, onOk) {
+  var m = document.createElement('div'); m.className = 'modal';
+  m.innerHTML = '<div class="box"><h3>' + esc(title) + '</h3>' + fields.map(function (f) {
+    var inp = f.options ? '<select name="' + esc(f.key) + '">' + f.options.map(function (o) { var v = Array.isArray(o) ? o[0] : o, l = Array.isArray(o) ? o[1] : o; return '<option value="' + esc(v) + '">' + esc(l) + '</option>'; }).join('') + '</select>'
+      : '<input name="' + esc(f.key) + '"' + (f.type ? ' type="' + f.type + '"' : '') + ' placeholder="' + esc(f.ph || '') + '">';
+    return '<label class="field"><span>' + esc(f.label) + '</span>' + inp + '</label>';
+  }).join('') + '<div class="err"></div><div class="btns"><button class="btn ghost" data-x>Отмена</button><button class="btn" data-ok>Готово</button></div></div>';
+  document.body.appendChild(m);
+  m.querySelector('[data-x]').onclick = function () { m.remove(); };
+  m.querySelector('[data-ok]').onclick = function () {
+    var v = {}; m.querySelectorAll('[name]').forEach(function (i) { v[i.name] = i.value; });
+    var er = m.querySelector('.err'); er.textContent = '';
+    Promise.resolve(onOk(v)).then(function () { m.remove(); }).catch(function (e) { busy(false); er.textContent = errText(e); });
+  };
+}
+
+function peopleAction(act) {
+  var d = P.data[P.kind], ids = Object.keys(P.sel).filter(function (k) { return P.sel[k]; });
+  var run = function (action, value, msg) {
+    busy(true);
+    return call('bulkPeople', S.token, P.kind, ids, action, value).then(function (r) { busy(false); toast(msg + ': ' + r.changed); P.sel = {}; reloadPeople(); });
+  };
+  if (act === 'export') return exportPeople('ask', true);
+  if (act === 'group') return formModal('Перевести в группу', [{ key: 'g', label: 'Группа', options: d.groups }], function (v) { return run('group', v.g, 'Переведено'); });
+  if (act === 'status') return formModal('Сменить статус', [{ key: 's', label: 'Статус', options: ['Учится', 'Завершил', 'Отчислен'] }], function (v) { return run('status', v.s, 'Изменено'); });
+  if (act === 'retake') return formModal('Разрешить пересдачу', [{ key: 't', label: 'Какой тест', options: d.tests.map(function (t) { return [t.id, t.name]; }) }], function (v) { return run('retake', v.t, 'Разрешено'); });
+  if (act === 'perm') return formModal('Право для выбранных инструкторов', [{ key: 'p', label: 'Право', options: d.perms }, { key: 'on', label: 'Значение', options: [['1', 'Да — выдать'], ['0', 'Нет — снять']] }], function (v) { return run('perm', { perm: v.p, on: v.on === '1' }, 'Обновлено'); });
+}
+
+function addPersonForm() {
+  var d = P.data[P.kind];
+  if (P.kind === 's') {
+    formModal('Новый слушатель', [
+      { key: 'ФИО', label: 'Фамилия Имя Отчество', ph: 'Иванов Иван Иванович' },
+      { key: 'Группа', label: 'Группа', options: d.groups },
+      { key: 'Телефон', label: 'Телефон (необязательно)' },
+      { key: 'Язык теста', label: 'Язык теста', options: ['RU', 'KZ'] },
+      { key: 'ID (табельный)', label: 'Табельный номер (если пусто — портал присвоит сам)' }
+    ], function (v) { busy(true); return call('addPerson', S.token, 's', v).then(function () { busy(false); toast('Слушатель добавлен'); reloadPeople(); }); });
+  } else if (P.kind === 'i') {
+    formModal('Новый инструктор', [
+      { key: 'ФИО', label: 'ФИО' }, { key: 'Логин', label: 'Логин (латиницей)' }, { key: 'Пароль', label: 'Пароль' },
+      { key: 'Группы', label: 'Группы (через запятую, можно позже)' }
+    ], function (v) { busy(true); return call('addPerson', S.token, 'i', v).then(function () { busy(false); toast('Инструктор добавлен. Права — во вкладке «Доступы»'); reloadPeople(); }); });
+  }
+}
+
+function exportPeople(fmt, onlySel) {
+  if (fmt === 'ask') return formModal('Выгрузить выбранных', [{ key: 'f', label: 'Формат', options: [['xlsx', 'Файл Excel (.xlsx)'], ['gsheet', 'Google-таблица']] }], function (v) { exportPeople(v.f, true); });
+  var d = P.data[P.kind], cols = pCols(d), rows = pRows(d, cols);
+  var ids = Object.keys(P.sel).filter(function (k) { return P.sel[k]; });
+  if (onlySel || ids.length) rows = rows.filter(function (r) { return P.sel[r.id]; });
+  var header = cols.map(function (c) { return c[1]; });
+  var data = rows.map(function (r) { return cols.map(function (c) { return pVal(r, c[0]); }); });
+  var title = P_KINDS.filter(function (k) { return k[0] === P.kind; })[0][1];
+  if (fmt === 'gsheet') {
+    busy(true);
+    return call('exportToSheet', S.token, title, header, data).then(function (url) {
+      busy(false);
+      modal('Готово', 'Google-таблица создана в папке «Портал › Выгрузки».', [['Открыть', 'sun', function () { window.open(url, '_blank'); }], ['Закрыть', 'ghost', null]]);
+    }).catch(handle);
+  }
+  loadXlsx().then(function (XLSX) {
+    var ws = XLSX.utils.aoa_to_sheet([header].concat(data));
+    var wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, title.slice(0, 30));
+    XLSX.writeFile(wb, title + '.xlsx');
+  }).catch(function () { toast('Не удалось загрузить модуль Excel. Попробуйте «Google-таблица».'); });
+}
+var _xlsx = null;
+function loadXlsx() {
+  if (window.XLSX) return Promise.resolve(window.XLSX);
+  if (_xlsx) return _xlsx;
+  _xlsx = new Promise(function (ok, fail) {
+    var s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
+    s.onload = function () { ok(window.XLSX); }; s.onerror = function () { _xlsx = null; fail(); };
+    document.head.appendChild(s);
+  });
+  return _xlsx;
 }
 
 /* ===== тест ===== */
@@ -331,7 +891,7 @@ function openTest(id) {
   call('startTest', S.token, id).then(function (t) {
     busy(false);
     if (t.confirmText && !t.questions.some(function (q) { return q.answer !== ''; })) {
-      modal('Перед началом', t.confirmText, [['Отмена', 'ghost', loadHome], ['Да, начать', '', function () { beginTest(t); }]]);
+      modal(tr('Перед началом'), t.confirmText, [[tr('Отмена'), 'ghost', loadHome], [tr('Да, начать'), '', function () { beginTest(t); }]]);
     } else beginTest(t);
   }).catch(handle);
 }
@@ -377,7 +937,7 @@ function renderTest() {
   }).join('');
   var body;
   if (q.type === 'Б') {
-    body = '<textarea class="open" id="openAns" placeholder="Напишите ответ своими словами">' + esc(ans) + '</textarea>';
+    body = '<textarea class="open" id="openAns" placeholder="' + tr('Напишите ответ своими словами') + '">' + esc(ans) + '</textarea>';
   } else {
     body = q.options.map(function (o) {
       return '<button class="opt' + (String(o.n) === String(ans) ? ' on' : '') + '" data-n="' + o.n + '"><span class="dot"></span><span>' + esc(o.t) + '</span></button>';
@@ -391,18 +951,18 @@ function renderTest() {
     '<div class="wrap">' +
     '<div class="chips">' + chips + '</div>' +
     '<div class="q"><div class="qhead">' +
-    '<button class="flagbtn' + (S.flags[q.slot] ? ' on' : '') + '" id="flag">' + (S.flags[q.slot] ? '● отмечен как непонятный' : '? непонятный вопрос') + '</button>' +
+    '<button class="flagbtn' + (S.flags[q.slot] ? ' on' : '') + '" id="flag">' + (S.flags[q.slot] ? tr('● отмечен как непонятный') : tr('? непонятный вопрос')) + '</button>' +
     '<span class="n num">' + (S.cur + 1) + ' / ' + N + '</span></div>' +
-    (q.noTranslation ? '<div class="note">Перевода этого вопроса пока нет. Если непонятно — попросите инструктора помочь с переводом.</div>' : '') +
+    (q.noTranslation ? '<div class="note">' + tr('Перевода этого вопроса пока нет. Если непонятно — попросите инструктора помочь с переводом.') + '</div>' : '') +
     '<p class="qtext">' + esc(q.text) + '</p>' +
-    (q.img ? '<div class="qimg" id="qimg">' + (IMG[q.img] ? '<img alt="" src="' + IMG[q.img] + '">' : '<span class="muted">загружаю картинку…</span>') + '</div>' : '') +
-    (kz && !q.noTranslation ? '<p style="margin:-8px 0 14px"><button class="linkbtn" id="showRu">показать оригинал на русском</button></p><div class="orig hidden" id="ru">' + esc(q.ru) + (q.options.length ? '\n\n' + q.options.map(function (o, i) { return (i + 1) + ') ' + o.ru; }).join('\n') : '') + '</div>' : '') +
-    (ttsOk(t.lang) ? '<p style="margin:-6px 0 14px"><button class="tts" id="tts">🔊 прочитать вслух</button></p>' : '') +
+    (q.img ? '<div class="qimg" id="qimg">' + (IMG[q.img] ? '<img alt="" src="' + IMG[q.img] + '">' : '<span class="muted">' + tr('загружаю картинку…') + '</span>') + '</div>' : '') +
+    (kz && !q.noTranslation ? '<p style="margin:-8px 0 14px"><button class="linkbtn" id="showRu">' + tr('показать оригинал на русском') + '</button></p><div class="orig hidden" id="ru">' + esc(q.ru) + (q.options.length ? '\n\n' + q.options.map(function (o, i) { return (i + 1) + ') ' + o.ru; }).join('\n') : '') + '</div>' : '') +
+    (ttsOk(t.lang) ? '<p style="margin:-6px 0 14px"><button class="tts" id="tts">' + tr('🔊 прочитать вслух') + '</button></p>' : '') +
     body +
-    '<div class="navrow"><button class="btn ghost" id="prev"' + (S.cur === 0 || t.navigation === 'seq' ? ' disabled' : '') + '>← Назад</button>' +
-    (S.cur < N - 1 ? '<button class="btn" id="next">Далее →</button>' : '') + '</div></div></div>' +
-    '<div class="finishbar"><div class="row"><span>Отвечено <b class="num">' + answeredCount() + '</b> из <span class="num">' + N + '</span></span>' +
-    '<button class="btn sun" id="finish">Закончить тест</button></div></div>';
+    '<div class="navrow"><button class="btn ghost" id="prev"' + (S.cur === 0 || t.navigation === 'seq' ? ' disabled' : '') + '>' + tr('← Назад') + '</button>' +
+    (S.cur < N - 1 ? '<button class="btn" id="next">' + tr('Далее →') + '</button>' : '') + '</div></div></div>' +
+    '<div class="finishbar"><div class="row"><span>' + tr('Отвечено') + ' <b class="num">' + answeredCount() + '</b> ' + tr('из') + ' <span class="num">' + N + '</span></span>' +
+    '<button class="btn sun" id="finish">' + tr('Закончить тест') + '</button></div></div>';
 
   tick(); setConn(S.dirty ? 'saving' : 'ok');
   if (q.img && !IMG[q.img]) {
@@ -427,7 +987,7 @@ function renderTest() {
   var tb = $('#tts'); if (tb) tb.onclick = function () { speak(q, t.lang); };
   $('#prev').onclick = function () { go(S.cur - 1); };
   var nx = $('#next'); if (nx) nx.onclick = function () {
-    if (t.navigation === 'seq' && !String(S.answers[q.slot] || '').trim()) { toast('Сначала ответьте на этот вопрос'); return; }
+    if (t.navigation === 'seq' && !String(S.answers[q.slot] || '').trim()) { toast(tr('Сначала ответьте на этот вопрос')); return; }
     go(S.cur + 1);
   };
   $('#finish').onclick = confirmFinish;
@@ -470,7 +1030,7 @@ function save() {
       S.dirty = false; LS.del('att_' + S.test.attemptId);
     }
     setConn(S.dirty ? 'saving' : 'ok');
-    if (r && r.closed) { toast('Время вышло — тест завершён'); doFinish(); }
+    if (r && r.closed) { toast(tr('Время вышло — тест завершён')); doFinish(); }
   }).catch(function (e) {
     saving = null;
     if (isSession(e)) return handle(e);
@@ -487,13 +1047,13 @@ function tick() {
   var left = Math.max(0, S.test.endsAt - (Date.now() + S.offset));
   var m = Math.floor(left / 60000), s = Math.floor(left / 1000) % 60;
   if (el) el.textContent = m + ':' + (s < 10 ? '0' : '') + s;
-  if (left <= 0 && S.timerId) { clearInterval(S.timerId); S.timerId = null; toast('Время вышло'); doFinish(); }
+  if (left <= 0 && S.timerId) { clearInterval(S.timerId); S.timerId = null; toast(tr('Время вышло')); doFinish(); }
 }
 
 function confirmFinish() {
   var N = S.test.questions.length, a = answeredCount();
-  var txt = a < N ? 'Без ответа осталось вопросов: ' + (N - a) + '.\nПосле завершения изменить ответы будет нельзя.' : 'После завершения изменить ответы будет нельзя.';
-  modal('Закончить тест?', txt, [['Вернуться', 'ghost', null], ['Закончить', 'sun', doFinish]]);
+  var txt = a < N ? tr('Без ответа осталось вопросов: ') + (N - a) + '.\n' + tr('После завершения изменить ответы будет нельзя.') : tr('После завершения изменить ответы будет нельзя.');
+  modal(tr('Закончить тест?'), txt, [[tr('Вернуться'), 'ghost', null], [tr('Закончить'), 'sun', doFinish]]);
 }
 
 var finishing = false;
@@ -512,19 +1072,19 @@ function doFinish() {
   }).catch(function (e) {
     finishing = false; busy(false);
     if (isSession(e)) return handle(e);
-    modal('Нет связи', 'Ответы сохранены на этом устройстве. Проверьте интернет и нажмите ещё раз.', [['Повторить', 'sun', doFinish]]);
+    modal(tr('Нет связи'), tr('Ответы сохранены на этом устройстве. Проверьте интернет и нажмите ещё раз.'), [[tr('Повторить'), 'sun', doFinish]]);
   });
 }
 
 function renderFinish(r, t) {
   app.innerHTML = '<div class="wrap"><div class="fin">' +
     '<div class="logo" style="justify-content:center">' + LOGO + '</div>' +
-    '<h1>Тест <em>завершён</em></h1><p class="muted">' + esc(t.title) + '</p>' +
+    '<h1>' + tr('Тест') + ' <em>' + tr('завершён') + '</em></h1><p class="muted">' + esc(t.title) + '</p>' +
     (r.score != null ? '<div class="score num">' + r.score + '%</div>' : '') +
-    '<div class="stats"><div class="stat ok"><div class="v num">✓ ' + r.answered + '</div><small>отвечено из ' + r.total + '</small></div>' +
-    '<div class="stat wait"><div class="v num">' + r.pending + '</div><small>развёрнутых ответов проверит инструктор</small></div></div>' +
-    '<p style="line-height:1.5;white-space:pre-wrap">' + esc(r.text) + '</p>' +
-    '<button class="btn" id="back" style="margin-top:10px">Понятно</button></div></div>';
+    '<div class="stats"><div class="stat ok"><div class="v num">✓ ' + r.answered + '</div><small>' + tr('отвечено из ') + r.total + '</small></div>' +
+    '<div class="stat wait"><div class="v num">' + r.pending + '</div><small>' + tr('развёрнутых ответов проверит инструктор') + '</small></div></div>' +
+    '<p style="line-height:1.5;white-space:pre-wrap">' + esc(tr(r.text)) + '</p>' +
+    '<button class="btn" id="back" style="margin-top:10px">' + tr('Понятно') + '</button></div></div>';
   $('#back').onclick = loadHome;
 }
 
@@ -538,7 +1098,7 @@ function ttsOk(lang) { return !!voiceFor(lang); }
 if (window.speechSynthesis) speechSynthesis.onvoiceschanged = function () { if (S.test && !$('#tts')) renderTest(); };
 function speak(q, lang) {
   speechSynthesis.cancel();
-  var text = q.text + (q.options.length ? '. ' + q.options.map(function (o, i) { return 'Вариант ' + (i + 1) + '. ' + o.t; }).join('. ') : '');
+  var text = q.text + (q.options.length ? '. ' + q.options.map(function (o, i) { return tr('Вариант') + ' ' + (i + 1) + '. ' + o.t; }).join('. ') : '');
   var u = new SpeechSynthesisUtterance(text);
   u.voice = voiceFor(lang); u.lang = u.voice.lang; u.rate = 0.95;
   speechSynthesis.speak(u);

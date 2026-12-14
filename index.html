@@ -42,6 +42,10 @@ h1 em{font-style:normal;color:var(--sun)}
 /* ---------- вход ---------- */
 .login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
 .login .box{width:100%;max-width:420px}
+.lhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:26px}.lhead .logo{margin-bottom:0}
+.langsw{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;flex:none;background:#fff}
+.langsw button{border:0;background:transparent;padding:5px 10px;font-size:.75em;font-weight:700;letter-spacing:.06em;color:var(--mute);cursor:pointer}
+.langsw button.on{background:var(--steel);color:#fff}
 .logo{display:flex;align-items:center;gap:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;font-size:.85em;margin-bottom:26px}
 .logo img{width:32px;height:29px}
 .logo b{font-weight:800;color:var(--steel)}
@@ -279,6 +283,58 @@ table.dt td{padding:8px 10px;border-top:1px solid #F0F0F0;cursor:default}
 .warnbox{border-left:2px solid var(--sun);background:#FFF7F1;padding:10px 12px;font-size:.85em;margin:8px 0;border-radius:0 6px 6px 0}
 .timer small{font-size:.6em;color:var(--mute);font-weight:500;margin-left:4px}
 .timer.ok{color:var(--steel)}
+.pic{width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.pic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pic svg .o{stroke:var(--sun)}.pblk.on .pic svg .o{stroke:#FFB27F}
+.pblk .cnt{font-family:var(--fnum);color:var(--mute);font-size:.72em;opacity:1}.pblk.on .cnt{color:#C8C8C8}
+.pic.big{width:52px;height:52px;border:1px solid var(--line);border-radius:6px;background:#fff}.pic.big svg{width:34px;height:34px}
+.ihead{display:flex;align-items:center;gap:14px;margin:10px 0 14px;flex-wrap:wrap}.ihead .it{flex:1;min-width:220px}
+.ihead .it small{font-size:.72em;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-weight:700}.ihead h1{margin:2px 0 4px;font-size:1.35em}
+.iact{display:flex;gap:8px;flex-wrap:wrap}.iact .btn{padding:10px 16px}
+.warnbox.fix{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.fixrow{display:flex;gap:8px;margin-left:auto}
+.fixrow input{height:36px;border:1px solid var(--line);border-radius:6px;padding:0 10px;width:140px;text-transform:uppercase}.fixrow .btn{padding:8px 14px}
+.dbody{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+.dtabs{margin-top:4px}
+.multi input{width:17px!important;height:17px!important;margin:0!important;flex:none;accent-color:var(--steel)}
+.citem .linkbtn{width:auto;height:auto;border:0;padding:0 8px;font-weight:600}
+.ctext .tag,.chead .tag{align-self:flex-start;color:var(--steel)}
+.sh em{font-style:normal;color:var(--sun)}
+@media(max-width:560px){.snav button{padding:8px 9px;font-size:.8em}.ccourse{flex-direction:column;align-items:stretch}.cimg{width:100%;height:120px}}
+.multi{display:flex;flex-direction:column;gap:4px;margin-top:4px;max-height:180px;overflow:auto}.multi label{display:flex;gap:8px;align-items:center;font-size:.9em}
+.fgrid > div.wide2{grid-column:span 2}
+.citem .idx{width:22px;color:var(--mute);text-align:right}
+.rmain{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:6px 0}.rmain select{height:38px;border:1px solid var(--line);border-radius:6px;padding:0 8px;background:#fff;margin-left:6px}
+.rtable{width:100%;border-collapse:collapse;font-size:.88em;min-width:720px}.rtable th{background:var(--bg);font-size:.8em;color:var(--mute);font-weight:500;padding:7px 8px;text-align:left}
+.rtable td{padding:6px 8px;border-top:1px solid #F0F0F0}.rtable select,.rtable input{height:34px;border:1px solid var(--line);border-radius:6px;padding:0 6px;background:#fff;max-width:200px}
+.rtable td.short{color:var(--sun);font-weight:700}.rtable td.okc{color:#00706B}
+.rsum{margin:10px 0 4px}
+.chipb.add{background:var(--steel);color:#fff}
+.tiles.t4{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}.tile{cursor:default}button.tile{cursor:pointer;font:inherit;color:inherit}
+.tile b{font-size:.92em}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin:-6px 0 20px}
+.dash{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px}
+@media(max-width:860px){.dash{grid-template-columns:1fr}}
+.gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.gcard{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 16px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px;font:inherit;color:inherit}
+.gcard:hover{border-color:var(--steel)}.gtop{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.gtop b{font-family:var(--fnum);font-size:1.1em}
+.gcard .pend{color:var(--sun);font-weight:700;font-size:.8em}.gcourse{font-weight:600}
+.feed{display:flex;flex-direction:column;gap:8px;font-size:.88em;background:#fff;border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+.attn{margin:0 0 22px}.arow{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;background:#FFF7F1;border:0;border-left:2px solid var(--sun);padding:9px 12px;margin-bottom:6px;border-radius:0 6px 6px 0;cursor:pointer;font:inherit;color:inherit;font-size:.88em}
+.arow b{color:var(--sun);white-space:nowrap}
+.st-ic{display:inline-flex;width:20px;height:20px;border-radius:50%;background:var(--steel);color:#fff;align-items:center;justify-content:center;margin-right:6px;vertical-align:-5px}
+.card.review .st-ic{background:#fff;color:var(--steel)}
+.grid.one{grid-template-columns:minmax(0,1fr);margin-bottom:12px}@media(min-width:700px){.grid.one{grid-template-columns:minmax(0,520px)}}
+.ccourse{display:flex;gap:16px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:6px;padding:16px;cursor:pointer;font:inherit;color:inherit;margin-bottom:22px;align-items:center}
+.ccourse:hover{border-color:var(--steel)}.cimg{width:110px;height:110px;flex:none;display:flex;align-items:center;justify-content:center;color:var(--line)}
+.cimg img{max-width:100%;max-height:100%}.cimg .wm{width:90px;position:static;opacity:1;color:var(--line)}
+.ctext{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}.ctext b{font-size:1.15em}.ctext small{color:var(--mute)}.ctext .go{color:var(--sun);font-weight:700;font-size:.85em;margin-top:4px}
+.chead{display:flex;gap:16px;align-items:center;margin:10px 0 10px}.chead h1{margin:6px 0 4px}.chead > div{flex:1}
+.tlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.mrow{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin-bottom:8px;text-decoration:none;color:var(--steel)}
+.mrow > span:nth-child(2){flex:1;display:flex;flex-direction:column}.mrow small{font-size:.72em;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-weight:700}
+.mrow .go{color:var(--sun);font-weight:700;font-size:.85em;white-space:nowrap}
+.mic{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center}.mic img{max-width:100%;max-height:100%}.mic svg{width:30px;height:30px;fill:none;stroke:var(--steel);stroke-width:1.5}.mic svg .o{stroke:var(--sun)}
+.cacts{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:6px}.mapbtn{border:1px solid var(--steel);border-radius:6px;padding:5px 10px;text-decoration:none;font-size:.85em}
 @media(max-width:560px){.card .title{max-width:78%}.stats{grid-template-columns:1fr}}
 </style>
 </head>
@@ -368,7 +424,9 @@ var KZ = {
   'Где вы сейчас учитесь?': 'Қазір қай жерде оқып жүрсіз?', 'Учебный центр': 'Оқу орталығы', 'Инструктор (сейчас)': 'Нұсқаушы (қазір)', 'Сохранить': 'Сақтау', 'Пропустить': 'Өткізіп жіберу',
   'Телефон': 'Телефон', 'Группа': 'Топ', 'Курс': 'Курс', 'ФИО': 'Аты-жөні', 'Сохранено': 'Сақталды', 'пройдено': 'өтілді', 'Материалов пока нет.': 'Әзірге материалдар жоқ.',
   'Контактов пока нет. Спросите у инструктора.': 'Әзірге байланыстар жоқ. Нұсқаушыдан сұраңыз.', 'Открыть': 'Ашу', 'Общежитие': 'Жатақхана', 'Ответственный': 'Жауапты',
-  '— не выбран —': '— таңдалмаған —', 'Мой': 'Менің', 'прогресс': 'үлгерімім', 'материалы': 'материалдарым', 'контакты': 'байланыстарым', 'профиль': 'профилім',
+  '— не выбран —': '— таңдалмаған —', 'Моё обучение': 'Менің оқуым', 'Оценки': 'Бағалар', 'Моё': 'Менің', 'обучение': 'оқуым', 'Сейчас нужно': 'Қазір', 'сделать': 'орындау керек',
+  'Открыть курс': 'Курсты ашу', 'Кто': 'Кім', 'ведёт': 'жүргізеді', 'Ведёт': 'Жүргізеді', 'Содержание': 'Курс', 'курса': 'мазмұны', 'оценки': 'бағаларым',
+  'Открыть на карте': 'Картадан ашу', 'В курсе пока ничего нет.': 'Курста әзірге ештеңе жоқ.', 'Всё сдано или ещё не открыто. Все тесты — на странице курса.': 'Барлығы тапсырылды немесе әлі ашылмаған. Барлық тесттер — курс бетінде.', 'Мой': 'Менің', 'прогресс': 'үлгерімім', 'материалы': 'материалдарым', 'контакты': 'байланыстарым', 'профиль': 'профилім',
   'можно проходить': 'тапсыруға болады', 'Материал': 'Материал', 'Это нужно, чтобы показать вам контакты вашего учебного центра и инструктора.': 'Бұл сізге оқу орталығы мен нұсқаушының байланыстарын көрсету үшін қажет.', 'Изменить могу сам': 'Өзім өзгерте аламын', 'Только посмотреть': 'Тек қарау', 'Осталось 5 минут': '5 минут қалды', 'сдан': 'тапсырылды', 'Сохраняю…': 'Сақталуда…', 'Нет связи — данные сохранятся, когда интернет вернётся': 'Байланыс жоқ — интернет қайтқанда деректер сақталады',
 "Учебный портал": "Оқу порталы",
 "Добро": "Қош",
@@ -487,7 +545,8 @@ function showLogin(msg) {
   UI = lang;
   app.innerHTML =
     '<div class="login wmbg"><div class="box">' +
-    '<div class="logo">' + LOGO + '<span>' + t('Учебный портал') + ' <b>ПРОСТАФ</b></span></div>' +
+    '<div class="lhead"><div class="logo">' + LOGO + '<span>' + t('Учебный портал') + ' <b>ПРОСТАФ</b></span></div>' +
+    '<div class="langsw" role="group" aria-label="Язык"><button type="button" data-l="RU">RU</button><button type="button" data-l="KZ">KZ</button></div></div>' +
     '<h1>' + t('Добро') + ' <em>' + t('пожаловать') + '</em></h1>' +
     '<p class="about">' + t('Здесь вы проходите тесты курса и видите свои результаты. Ответы сохраняются автоматически — если связь пропадёт, ничего не потеряется.') + '</p>' +
     '<div class="roles">' +
@@ -496,7 +555,6 @@ function showLogin(msg) {
     '<form id="fStudent">' +
     '<label class="field"><span>' + t('Фамилия Имя Отчество') + '</span><input name="fio" autocomplete="name" placeholder="Иванов Иван Иванович"></label>' +
     '<label class="field"><span>' + t('Код группы (выдаёт инструктор)') + '</span><input name="code" inputmode="numeric" autocomplete="off"></label>' +
-    '<div class="field"><span>' + t('Язык теста') + '</span><div class="seg"><button type="button" data-l="RU">Русский</button><button type="button" data-l="KZ">Қазақша</button></div></div>' +
     '<div class="err"></div><button class="btn" style="width:100%">' + t('Войти') + '</button></form>' +
     '<form id="fStaff" class="hidden">' +
     '<label class="field"><span>' + t('Логин') + '</span><input name="login" autocomplete="username"></label>' +
@@ -580,19 +638,19 @@ function bindTop() {
   };
 }
 
-/* ===== кабинет слушателя: Мои тесты · Прогресс · Материалы · Контакты · Профиль ===== */
-var CHECK_IC = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-var CLOCK_IC = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg>';
+/* ===== кабинет слушателя: Моё обучение · Оценки · Контакты · Профиль ===== */
+var CHECK_IC = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+var CLOCK_IC = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg>';
 function stuNav(active) {
-  var items = [['tests', 'Мои тесты'], ['progress', 'Прогресс'], ['mats', 'Материалы'], ['contacts', 'Контакты'], ['profile', 'Профиль']];
-  return '<div class="snav">' + items.map(function (i) { return '<button class="' + (active === i[0] ? 'on' : '') + '" data-stab="' + i[0] + '">' + esc(tr(i[1])) + '</button>'; }).join('') + '</div>';
+  var items = [['home', 'Моё обучение'], ['grades', 'Оценки'], ['contacts', 'Контакты'], ['profile', 'Профиль']];
+  return '<div class="snav">' + items.map(function (i) { return '<button class="' + (active === i[0] || (active === 'course' && i[0] === 'home') ? 'on' : '') + '" data-stab="' + i[0] + '">' + esc(tr(i[1])) + '</button>'; }).join('') + '</div>';
 }
 function bindStuNav() {
   app.querySelectorAll('[data-stab]').forEach(function (b) { b.onclick = function () { openStuTab(b.dataset.stab); }; });
 }
 function openStuTab(tab) {
   S.stab = tab;
-  if (tab === 'tests') return renderHome(S.home);
+  if (tab === 'home') return renderHome(S.home);
   if (S.cab) return renderStuTab();
   busy(true);
   call('getStudentCabinet', S.token).then(function (c) { busy(false); S.cab = c; renderStuTab(); }).catch(handle);
@@ -601,48 +659,64 @@ function cardImgHtml(h, src) {
   var sz = h.iconSize || 150, out = h.iconOut || 30;
   return '<img alt="" src="' + src + '" style="width:' + sz + 'px;right:-' + out + 'px;bottom:-' + out + 'px">';
 }
-function renderHome(h) {
-  S.stab = 'tests';
-  var cards = h.tests.map(function (t) {
-    var meta = [t.kind, t.minutes ? t.minutes + ' ' + tr('мин') : '', t.due && !t.date ? tr('срок') + ' ' + t.due : ''].filter(Boolean).join(' · ');
-    var st = t.isNew ? '<span class="new"><i></i>' + tr('новое') + '</span>' : esc(tStatus(t.status));
-    if (t.state === 'continue') st = '<span class="new"><i></i>' + esc(tStatus(t.status)) + '</span>';
-    if (t.state === 'checked') st = esc(tr('сдан') + (t.date ? ' ' + t.date : '') + (t.score !== '' && t.score != null && !t.hideScore ? ' · ' + Math.round(t.score) + '%' : ''));
-    if (t.state === 'review') st = esc(tr('на проверке') + (t.date ? ' · ' + t.date : ''));
-    var ic = t.state === 'checked' ? '<span class="done-ic" title="' + tr('проверен') + '">' + CHECK_IC + '</span>' : t.state === 'review' ? '<span class="done-ic" title="' + tr('на проверке') + '">' + CLOCK_IC + '</span>' : '';
-    var pic = t.img || h.icon;
-    return '<button class="card ' + t.state + '" data-id="' + esc(t.id) + '">' + ic +
-      '<span><span class="tag">' + tr('Тест') + '</span></span>' +
-      '<div class="title">' + esc(t.title) + '</div><div class="meta">' + esc(meta) + '</div>' +
-      '<div class="status">' + st + '</div>' +
-      (pic && IMG[pic] ? cardImgHtml(h, IMG[pic]) : (pic ? '' : TRI('wm'))) + '</button>';
-  }).join('');
-  app.innerHTML = topBar(h.name, [h.group, h.courseTitle].filter(Boolean).join(' · ')) + stuNav('tests') +
-    '<div class="wrap"><h1>' + t('Мои') + ' <em>' + t('тесты') + '</em></h1>' +
-    (cards ? '<div class="grid">' + cards + '</div>' : '<div class="empty wmbg"><span>' + t('Тестов пока нет. Инструктор откроет их, когда придёт время.') + '</span></div>') +
-    '</div>';
-  bindTop(); bindStuNav();
-  app.querySelectorAll('.card').forEach(function (c) {
+/* карточка теста — одна и та же на главной и на странице курса */
+function testCard(h, t) {
+  var meta = [t.kind, t.minutes ? t.minutes + ' ' + tr('мин') : '', t.due && !t.date ? tr('срок') + ' ' + t.due : ''].filter(Boolean).join(' · ');
+  var st = t.isNew ? '<span class="new"><i></i>' + tr('новое') + '</span>' : esc(tStatus(t.status));
+  if (t.state === 'continue') st = '<span class="new"><i></i>' + esc(tStatus(t.status)) + '</span>';
+  if (t.state === 'checked') st = '<span class="st-ic">' + CHECK_IC + '</span>' + esc(tr('сдан') + (t.date ? ' ' + t.date : '') + (t.score !== '' && t.score != null && !t.hideScore ? ' · ' + Math.round(t.score) + '%' : ''));
+  if (t.state === 'review') st = '<span class="st-ic">' + CLOCK_IC + '</span>' + esc(tr('на проверке') + (t.date ? ' · ' + t.date : ''));
+  var pic = t.img || h.icon;
+  return '<button class="card ' + t.state + '" data-id="' + esc(t.id) + '">' +
+    '<span><span class="tag">' + tr('Тест') + '</span></span>' +
+    '<div class="title">' + esc(t.title) + '</div><div class="meta">' + esc(meta) + '</div>' +
+    '<div class="status">' + st + '</div>' +
+    (pic && IMG[pic] ? cardImgHtml(h, IMG[pic]) : (pic ? '' : TRI('wm'))) + '</button>';
+}
+function bindCards(h) {
+  app.querySelectorAll('.card[data-id]').forEach(function (c) {
     c.onclick = function () {
-      var t = h.tests.filter(function (x) { return x.id === c.dataset.id; })[0];
+      var t = h.tests.filter(function (x) { return x.id === c.dataset.id; })[0]; if (!t) return;
       if (t.state === 'available' || t.state === 'continue') openTest(t.id);
       else if (t.state === 'locked') toast(tr('Сначала пройдите: ') + t.status.replace('сначала: ', ''));
       else if (t.state === 'review') toast(tr('Тест на проверке у инструктора'));
     };
   });
-  // картинки карточек: у каждого теста своя (или курса); грузим каждую один раз
+  // картинки: у каждого теста своя (или курса, или по виду); грузим каждую один раз
   var need = {}; h.tests.forEach(function (t) { var p = t.img || h.icon; if (p && IMG[p] === undefined) need[p] = true; });
+  if (h.course && h.course.img && IMG[h.course.img] === undefined) need[h.course.img] = true;
   Object.keys(need).forEach(function (p) {
     IMG[p] = null;
     call('getImage', p).then(function (d) {
       IMG[p] = d || '';
-      if (S.home !== h || S.stab !== 'tests') return;
-      app.querySelectorAll('.card').forEach(function (c) {
+      if (S.home !== h) return;
+      app.querySelectorAll('.card[data-id]').forEach(function (c) {
         var t = h.tests.filter(function (x) { return x.id === c.dataset.id; })[0];
-        if (t && (t.img || h.icon) === p) { if (d) c.insertAdjacentHTML('beforeend', cardImgHtml(h, d)); else c.insertAdjacentHTML('beforeend', TRI('wm')); }
+        if (t && (t.img || h.icon) === p) c.insertAdjacentHTML('beforeend', d ? cardImgHtml(h, d) : TRI('wm'));
       });
+      app.querySelectorAll('[data-cimg="' + p + '"]').forEach(function (el) { if (d) el.innerHTML = '<img alt="" src="' + d + '">'; });
     }).catch(function () { IMG[p] = ''; });
   });
+}
+function courseCardHtml(h) {
+  var c = h.course || {}, pct = c.total ? Math.round(c.done / c.total * 100) : 0;
+  return '<button class="ccourse" id="openCourse"><span class="cimg" data-cimg="' + esc(c.img || '') + '">' + (c.img && IMG[c.img] ? '<img alt="" src="' + IMG[c.img] + '">' : TRI('wm')) + '</span>' +
+    '<span class="ctext"><span class="tag">' + tr('Курс') + '</span><b>' + esc(c.title || h.courseTitle || '') + '</b>' +
+    '<small>' + esc([h.group, c.from && c.to ? c.from + '–' + c.to : ''].filter(Boolean).join(' · ')) + '</small>' +
+    '<span class="pbar"><i style="width:' + pct + '%"></i></span><small>' + tr('пройдено') + ' ' + (c.done || 0) + ' ' + tr('из') + ' ' + (c.total || 0) + '</small>' +
+    '<span class="go">' + tr('Открыть курс') + ' →</span></span></button>';
+}
+function renderHome(h) {
+  S.stab = 'home';
+  var now = h.tests.filter(function (t) { return t.state === 'continue' || t.state === 'available'; }).slice(0, 3);
+  app.innerHTML = topBar(h.name, [h.group, h.courseTitle].filter(Boolean).join(' · ')) + stuNav('home') +
+    '<div class="wrap"><h1>' + tr('Моё') + ' <em>' + tr('обучение') + '</em></h1>' + courseCardHtml(h) +
+    '<h2 class="sh">' + tr('Сейчас нужно') + ' <em>' + tr('сделать') + '</em></h2>' +
+    (now.length ? '<div class="grid">' + now.map(function (t) { return testCard(h, t); }).join('') + '</div>'
+      : '<div class="empty wmbg"><span>' + (h.tests.length ? tr('Всё сдано или ещё не открыто. Все тесты — на странице курса.') : t('Тестов пока нет. Инструктор откроет их, когда придёт время.')) + '</span></div>') +
+    '</div>';
+  bindTop(); bindStuNav(); bindCards(h);
+  $('#openCourse').onclick = function () { openStuTab('course'); };
   if (h.survey && !LS.get('survey_' + h.id)) showSurvey(h.survey);
 }
 
@@ -666,24 +740,37 @@ function showSurvey(sv) {
 
 function renderStuTab() {
   var h = S.home, c = S.cab, tab = S.stab, body = '';
-  if (tab === 'progress') {
-    var p = c.progress, pct = p.total ? Math.round(p.done / p.total * 100) : 0;
-    body = '<h1>' + tr('Мой') + ' <em>' + tr('прогресс') + '</em></h1>' +
-      '<div class="ccard" style="border-left-color:var(--teal)"><span class="bignum">' + p.done + '</span> <span class="muted">/ ' + p.total + ' ' + tr('пройдено') + '</span><div class="pbar"><i style="width:' + pct + '%"></i></div></div>' +
+  if (tab === 'course') {
+    var C = c.course, byId = {}; (c.tests || h.tests).forEach(function (t) { byId[t.id] = t; });
+    var pct = C.total ? Math.round(C.done / C.total * 100) : 0, mod = null;
+    body = '<button class="linkbtn" id="toHome">← ' + tr('Моё обучение') + '</button>' +
+      '<div class="chead"><span class="cimg" data-cimg="' + esc(C.img || h.course.img || '') + '">' + ((C.img || h.course.img) && IMG[C.img || h.course.img] ? '<img alt="" src="' + IMG[C.img || h.course.img] + '">' : TRI('wm')) + '</span>' +
+      '<div><span class="tag">' + tr('Курс') + '</span><h1>' + esc(C.title) + '</h1><div class="muted">' + esc([C.group, C.from && C.to ? C.from + '–' + C.to : '', C.center].filter(Boolean).join(' · ')) + '</div>' +
+      '<div class="pbar"><i style="width:' + pct + '%"></i></div><small class="muted">' + tr('пройдено') + ' ' + C.done + ' ' + tr('из') + ' ' + C.total + '</small></div></div>' +
+      (C.instructors.length ? '<h2 class="sh">' + tr('Кто') + ' <em>' + tr('ведёт') + '</em></h2><div class="tlist">' + C.instructors.map(function (i) {
+        return '<div class="ccard"><div class="n">' + esc(i.name) + '</div>' + (i.blocks.length ? '<div class="muted small">' + tr('Ведёт') + ': ' + esc(i.blocks.join(', ')) + '</div>' : '') + (i.phone ? '<a href="tel:' + esc(i.phone.replace(/[^\d+]/g, '')) + '">' + esc(i.phone) + '</a>' : '') + '</div>';
+      }).join('') + '</div>' : '') +
+      '<h2 class="sh">' + tr('Содержание') + ' <em>' + tr('курса') + '</em></h2>' +
+      (C.items.length ? C.items.map(function (it) {
+        var head = it.module && it.module !== mod ? '<div class="lbl">' + esc(it.module) + '</div>' : ''; mod = it.module || mod;
+        if (it.kind === 'test') { var t = byId[it.id]; return t ? head + '<div class="grid one">' + testCard(h, t) + '</div>' : ''; }
+        return head + '<a class="mrow" href="' + esc(it.url) + '" target="_blank" rel="noopener"><span class="mic" data-cimg="' + esc(it.img || '') + '">' + (it.img && IMG[it.img] ? '<img alt="" src="' + IMG[it.img] + '">' : IC.m) + '</span><span><small>' + esc(it.type || tr('Материал')) + '</small><b>' + esc(it.title) + '</b></span><span class="go">' + tr('Открыть') + ' ↗</span></a>';
+      }).join('') : '<div class="empty wmbg"><span>' + tr('В курсе пока ничего нет.') + '</span></div>');
+  } else if (tab === 'grades') {
+    var p = c.progress, pc = p.total ? Math.round(p.done / p.total * 100) : 0;
+    body = '<h1>' + tr('Мои') + ' <em>' + tr('оценки') + '</em></h1>' +
+      '<div class="ccard" style="border-left-color:var(--teal)"><span class="bignum">' + p.done + '</span> <span class="muted">/ ' + p.total + ' ' + tr('пройдено') + '</span><div class="pbar"><i style="width:' + pc + '%"></i></div></div>' +
       p.tests.map(function (x) {
         var right = x.state === 'checked' ? (x.score !== '' && x.score != null ? Math.round(x.score) + '%' : '✓') : x.state === 'review' ? tr('на проверке') : x.due ? tr('срок') + ' ' + x.due : '';
         var sub = x.state === 'checked' || x.state === 'review' ? tr('сдан') + ' ' + x.date : tStatus(x.status) || (x.state === 'available' ? tr('можно проходить') : '');
         return '<div class="prow"><div><div class="t">' + esc(x.title) + '</div><small>' + esc(sub) + '</small></div><div class="r">' + esc(right) + '</div></div>';
       }).join('');
-  } else if (tab === 'mats') {
-    body = '<h1>' + tr('Мои') + ' <em>' + tr('материалы') + '</em></h1>' + (c.materials.length ? '<div class="mats">' + c.materials.map(function (m) {
-      return '<a class="mat" href="' + esc(m.url) + '" target="_blank" rel="noopener"><span class="ty">' + esc(m.type || tr('Материал')) + '</span><b>' + esc(m.title) + '</b><span class="go">' + tr('Открыть') + ' ↗</span>' + TRI('wm') + '</a>';
-    }).join('') + '</div>' : '<div class="empty wmbg"><span>' + tr('Материалов пока нет.') + '</span></div>');
   } else if (tab === 'contacts') {
     body = '<h1>' + tr('Мои') + ' <em>' + tr('контакты') + '</em></h1>' + (c.contacts.length ? c.contacts.map(function (x) {
       return '<div class="ccard"><div class="k">' + esc(tr(x.kind)) + '</div><div class="n">' + esc(x.name) + '</div>' +
         (x.addr ? '<div>' + esc(x.addr) + '</div>' : '') + (x.who ? '<div class="muted small">' + tr('Ответственный') + ': ' + esc(x.who) + '</div>' : '') +
-        (x.phone ? '<div style="margin-top:6px"><a href="tel:' + esc(x.phone.replace(/[^\d+]/g, '')) + '">' + esc(x.phone) + '</a></div>' : '') + '</div>';
+        '<div class="cacts">' + (x.phone ? '<a href="tel:' + esc(x.phone.replace(/[^\d+]/g, '')) + '">' + esc(x.phone) + '</a>' : '') +
+        (x.map ? '<a class="mapbtn" href="' + esc(x.map) + '" target="_blank" rel="noopener">' + tr('Открыть на карте') + ' ↗</a>' : '') + '</div></div>';
     }).join('') : '<div class="empty wmbg"><span>' + tr('Контактов пока нет. Спросите у инструктора.') + '</span></div>');
   } else {
     var pr = c.profile;
@@ -691,7 +778,7 @@ function renderStuTab() {
     body = '<h1>' + tr('Мой') + ' <em>' + tr('профиль') + '</em></h1><div class="pform" style="max-width:520px">' +
       '<p class="lbl">' + tr('Только посмотреть') + '</p>' +
       '<label><span>' + tr('ФИО') + '</span><div class="ro">' + esc(pr.fio) + '</div></label>' +
-      '<label><span>' + tr('Группа') + ' · ' + tr('Курс') + '</span><div class="ro">' + esc([pr.group, pr.course].filter(Boolean).join(' · ')) + '</div></label>' +
+      '<label><span>' + tr('Группа') + ' · ' + tr('Курс') + '</span><div class="ro">' + esc(pr.group) + ' · <button class="linkbtn" id="prCourse">' + esc(pr.course) + ' →</button></div></label>' +
       '<p class="lbl">' + tr('Изменить могу сам') + '</p>' +
       '<label><span>' + tr('Телефон') + '</span><input id="prPhone" inputmode="tel" value="' + esc(pr.phone) + '"></label>' +
       '<label><span>' + tr('Язык теста') + '</span><select id="prLang"><option value="RU"' + (pr.lang !== 'KZ' ? ' selected' : '') + '>Русский</option><option value="KZ"' + (pr.lang === 'KZ' ? ' selected' : '') + '>Қазақша</option></select></label>' +
@@ -701,6 +788,10 @@ function renderStuTab() {
   }
   app.innerHTML = topBar(h.name, [h.group, h.courseTitle].filter(Boolean).join(' · ')) + stuNav(tab) + '<div class="wrap">' + body + '</div>';
   bindTop(); bindStuNav();
+  if (tab === 'course') { bindCards(h); $('#toHome').onclick = function () { openStuTab('home'); };
+    c.course.items.forEach(function (it) { if (it.img && IMG[it.img] === undefined) { IMG[it.img] = null; call('getImage', it.img).then(function (d) { IMG[it.img] = d || ''; app.querySelectorAll('[data-cimg="' + it.img + '"]').forEach(function (el) { if (d) el.innerHTML = '<img alt="" src="' + d + '">'; }); }).catch(function () {}); } });
+  }
+  var pc2 = $('#prCourse'); if (pc2) pc2.onclick = function () { openStuTab('course'); };
   var sv = $('#prSave');
   if (sv) sv.onclick = function () {
     var ch = { 'Телефон': $('#prPhone').value, 'Язык теста': $('#prLang').value };
@@ -709,9 +800,8 @@ function renderStuTab() {
     busy(true);
     call('saveStudentProfile', S.token, ch).then(function (r) {
       busy(false); toast(tr('Сохранено'));
-      var langChanged = r.lang && r.lang !== UI;
       S.cab = null; LS.set('lang', r.lang);
-      if (langChanged) { UI = r.lang; S.home.lang = r.lang; }
+      if (r.lang && r.lang !== UI) { UI = r.lang; S.home.lang = r.lang; }
       openStuTab('profile');
     }).catch(handle);
   };
@@ -721,7 +811,7 @@ function renderStuTab() {
 var R = { tab: 'home', filters: { group: '', q: '', newFirst: false, done: false }, list: [], cur: null };
 
 function staffNav(active, pending) {
-  var items = [['home', 'Обзор'], ['review', 'Проверка' + (pending ? ' · ' + pending : '')], ['people', 'Люди и доступы'], ['analytics', 'Аналитика', 1]];
+  var items = [['home', 'Обзор'], ['review', 'Проверка' + (pending ? ' · ' + pending : '')], ['people', 'Люди'], ['courses', 'Курсы'], ['analytics', 'Аналитика', 1]];
   return '<div class="snav">' + items.map(function (i) {
     return '<button class="' + (i[2] ? 'soon' : (active === i[0] ? 'on' : '')) + '" data-tab="' + i[0] + '"' + (i[2] ? ' disabled title="скоро"' : '') + '>' + esc(i[1]) + (i[2] ? ' <small>скоро</small>' : '') + '</button>';
   }).join('') + '</div>';
@@ -729,25 +819,55 @@ function staffNav(active, pending) {
 function bindNav() {
   app.querySelectorAll('.snav button[data-tab]').forEach(function (b) {
     if (b.disabled) return;
-    b.onclick = function () { if (b.dataset.tab === 'home') loadHome(); else if (b.dataset.tab === 'people') openPeople(); else openReview(); };
+    b.onclick = function () {
+      var t = b.dataset.tab;
+      if (t === 'home') loadHome();
+      else if (t === 'people' || t === 'courses') { P.open = null; P.detail = null; openPeople(P.last[t]); }
+      else openReview();
+    };
   });
 }
 
+/* ===== обзор: сделать сейчас · мои группы · сроки · лента · требует внимания ===== */
 function renderStaff(h) {
   R.home = h;
-  var groups = (h.groups || []).map(function (g) {
-    return '<button class="grow" data-g="' + esc(g.id) + '"><b>' + esc(g.id) + '</b><span class="' + (g.pending ? 'pend' : 'muted') + '">' + (g.pending ? g.pending + ' ждут проверки' : 'всё проверено') + '</span></button>';
-  }).join('') || '<div class="empty">Групп пока нет. Добавьте их в лист «Группы» и впишите в колонку «Группы» у инструктора.</div>';
-  app.innerHTML = topBar(h.name, h.role === 'admin' ? 'Администратор' : 'Инструктор') + staffNav('home', h.pending) +
-    '<div class="wrap"><h1>Кабинет <em>' + (h.role === 'admin' ? 'администратора' : 'инструктора') + '</em></h1>' +
-    '<div class="tiles">' +
-    '<button class="tile hot" id="goReview"><span class="num">' + h.pending + '</span><b>ответов ждут проверки</b><small>' + (h.oldest ? 'с ' + esc(h.oldest) : 'новых нет') + '</small></button>' +
-    '<div class="tile"><span class="num">' + h.live + '</span><b>тестов идёт сейчас</b><small>в ваших группах</small></div>' +
-    '</div>' +
-    '<h2 class="sh">Группы</h2><div class="glist">' + groups + '</div></div>';
+  var admin = h.role === 'admin';
+  var tiles = '<div class="tiles t4">' +
+    '<button class="tile hot" id="goReview"><span class="num">' + (h.pending || 0) + '</span><b>ждут проверки</b><small>' + (h.oldest ? 'самый старый с ' + esc(h.oldest) : 'новых нет') + '</small></button>' +
+    '<button class="tile" id="goFlag"><span class="num">' + (h.flagged || 0) + '</span><b>«непонятный вопрос»</b><small>' + (h.flagged ? 'посмотреть, какие вопросы' : 'отметок нет') + '</small></button>' +
+    '<div class="tile"><span class="num">' + ((h.due || []).length) + '</span><b>сроки на неделе</b><small>' + ((h.due || [])[0] ? esc(h.due[0].what) + ' · ' + esc(h.due[0].due) : 'ближайших нет') + '</small></div>' +
+    '<div class="tile"><span class="num">' + (h.live || 0) + '</span><b>проходят сейчас</b><small>тесты в ваших группах</small></div></div>';
+  var quick = '<div class="quick">' + (h.canCreateGroup ? '<button class="chipb" data-q="group">+ Группа</button>' : '') + '<button class="chipb" data-q="student">+ Слушатель</button><button class="chipb" data-q="assign">Назначить →</button><button class="chipb" data-q="review">Проверить ответы</button></div>';
+  var gc = (h.groupCards || []).map(function (g) {
+    return '<button class="gcard" data-g="' + esc(g.id) + '"><div class="gtop"><b>' + esc(g.id) + '</b>' + (g.pending ? '<span class="pend">' + g.pending + ' ждут проверки</span>' : '') + '</div>' +
+      '<div class="gcourse">' + esc(g.course) + '</div><div class="muted small">' + esc([g.dates, g.n + ' чел.', g.status].filter(Boolean).join(' · ')) + '</div>' +
+      '<div class="muted small">' + (g.inst ? 'Ведут: ' + esc(g.inst) : '<span class="lock">нет инструктора</span>') + '</div>' +
+      '<div class="pbar"><i style="width:' + g.progress + '%"></i></div><small class="muted">пройдено ' + g.progress + '%</small></button>';
+  }).join('') || '<div class="empty wmbg"><span>Групп пока нет.' + (h.canCreateGroup ? ' Создайте первую: «+ Группа».' : '') + '</span></div>';
+  var due = (h.due || []).length ? '<ul class="tri">' + h.due.map(function (x) { return '<li><b class="num">' + esc(x.due) + '</b> · ' + esc(x.what) + ' <span class="muted">— ' + esc(x.to) + '</span></li>'; }).join('') + '</ul>' : '<div class="muted small">На ближайшую неделю сроков нет.</div>';
+  var feed = (h.feed || []).length ? '<div class="feed">' + h.feed.map(function (f) { return '<div><span class="muted small num">' + esc(f.when) + '</span> ' + esc(f.text) + '</div>'; }).join('') + '</div>' : '<div class="muted small">Пока тихо.</div>';
+  var att = admin && (h.attention || []).length ? '<div class="attn"><h2 class="sh">Требует <em>внимания</em></h2>' + h.attention.map(function (a, i) { return '<button class="arow" data-att="' + i + '"><span>' + esc(a.text) + '</span>' + (a.kind ? '<b>исправить ›</b>' : '') + '</button>'; }).join('') + '</div>' : '';
+  app.innerHTML = topBar(h.name, admin ? 'Администратор' : 'Инструктор') + staffNav('home', h.pending) +
+    '<div class="wrap wide"><h1>Кабинет <em>' + (admin ? 'администратора' : 'инструктора') + '</em></h1>' +
+    '<h2 class="sh">Сделать <em>сейчас</em></h2>' + tiles + quick + att +
+    '<div class="dash"><div><h2 class="sh">Мои <em>группы</em></h2><div class="gcards">' + gc + '</div></div>' +
+    '<div><h2 class="sh">Сроки на <em>неделе</em></h2>' + due + '<h2 class="sh" style="margin-top:22px">Лента <em>событий</em></h2>' + feed + '</div></div></div>';
   bindTop(); bindNav();
-  $('#goReview').onclick = function () { openReview(); };
-  app.querySelectorAll('.grow').forEach(function (b) { b.onclick = function () { R.filters.group = b.dataset.g; openReview(); }; });
+  $('#goReview').onclick = function () { R.filters.group = ''; openReview(); };
+  $('#goFlag').onclick = function () {
+    var l = h.flaggedList || [];
+    modal('Вопросы, отмеченные «непонятный»', l.length ? l.map(function (q) { return q.n + ' × ' + q.id + ' — ' + q.text; }).join('\n\n') + '\n\nЭто сигнал поправить формулировку в банке вопросов.' : 'Отметок пока нет.', [['Понятно', '', null]]);
+  };
+  app.querySelectorAll('.gcard').forEach(function (b) { b.onclick = function () { openItem('g', b.dataset.g); }; });
+  app.querySelectorAll('[data-att]').forEach(function (b) { b.onclick = function () { var a = h.attention[+b.dataset.att]; if (a.kind) openItem(a.kind, a.id); }; });
+  app.querySelectorAll('[data-q]').forEach(function (b) { b.onclick = function () {
+    var q = b.dataset.q;
+    if (q === 'review') return openReview();
+    if (q === 'assign') return openAssign({});
+    var k = q === 'group' ? 'g' : 's';
+    busy(true); P.kind = k; P.open = null;
+    call('getPeople', S.token, k).then(function (d) { busy(false); P.data[k] = d; renderPeople(); if (k === 'g') addGroupForm(); else addPersonForm(); }).catch(handle);
+  }; });
 }
 
 function openReview() {
@@ -766,7 +886,7 @@ function renderReview(res) {
   var rows = res.items.map(function (it, i) {
     return '<button class="rrow' + (it.lockedBy ? ' locked' : '') + '" data-i="' + i + '">' +
       '<div class="rtop"><b>' + esc(it.student) + '</b><span class="muted">' + esc(it.group) + ' · ' + esc(it.test) + '</span>' +
-      (it.lang === 'KZ' ? '<span class="tag">KZ</span>' : '') + (it.flagged ? '<span class="tag warn">непонятный</span>' : '') + '</div>' +
+      (it.lang === 'KZ' ? '<span class="tag">KZ</span>' : '') + (it.flagged ? '<span class="tag warn">непонятный</span>' : '') + (it.forMe ? '<span class="tag fill">ведёте вы</span>' : it.lead ? '<span class="tag">ведёт ' + esc(it.lead.name.split(' ')[0]) + '</span>' : '') + '</div>' +
       '<div class="rq">' + esc(it.question) + '</div><div class="ra">«' + esc(it.answer) + '»</div>' +
       '<div class="rmeta">' + (it.lockedBy ? '<span class="lock">● проверяет ' + esc(it.lockedBy) + '</span>' : (it.score !== '' ? '<span class="num">' + it.score + ' / ' + it.max + '</span>' : '<span>ждёт с ' + esc(it.since) + '</span>')) + '</div></button>';
   }).join('') || '<div class="empty">' + (f.done ? 'Проверенных ответов пока нет.' : 'Всё проверено. Новые ответы появятся здесь сами.') + '</div>';
@@ -842,35 +962,56 @@ function renderAnswerCard(a) {
   };
 }
 
-/* ===== люди и доступы ===== */
-var P = { kind: 's', data: {}, q: '', sort: null, excl: {}, hide: {}, extra: {}, sel: {}, open: null, sub: 'overview', detail: null, pop: '', tip: '', editing: false };
-var P_KINDS = [['s', 'Слушатели', 'все группы'], ['g', 'Группы', 'коды и даты'], ['i', 'Инструкторы', 'все центры'], ['k', 'Курсы', 'состав и статус'], ['m', 'Материалы', 'тесты, файлы, банки']];
+/* ===== разделы «Люди» и «Курсы» ===== */
+var P = { kind: 's', data: {}, q: '', sort: null, excl: {}, hide: {}, extra: {}, sel: {}, open: null, sub: 'overview', detail: null, pop: '', tip: '', editing: false, last: { people: 's', courses: 'k' } };
+/* иконки разделов — тонкие линии, один оранжевый штрих */
+var IC = {
+  s: '<svg viewBox="0 0 24 24"><path d="M2 8l10-4 10 4-10 4z"/><path class="o" d="M6 10v4.5c3 2 9 2 12 0V10"/><path d="M22 8v5"/></svg>',
+  g: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><circle class="o" cx="5.5" cy="10" r="2.2"/><circle class="o" cx="18.5" cy="10" r="2.2"/><path d="M6.5 20a5.5 5.5 0 0111 0"/><path d="M1.5 19a4 4 0 015-3.6M22.5 19a4 4 0 00-5-3.6"/></svg>',
+  i: '<svg viewBox="0 0 24 24"><circle cx="7" cy="7" r="3"/><path d="M2 21v-4a5 5 0 0110 0"/><path class="o" d="M12 4h10v9h-7"/><path d="M14 9l3-2"/></svg>',
+  k: '<svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.5 6-1.5 9 .5v14c-3-2-6-2-9-.5z"/><path d="M21 5.5c-3-1.5-6-1.5-9 .5v14c3-2 6-2 9-.5z"/><path class="o" d="M15 9.5c1.2-.5 2.4-.5 3.5 0"/></svg>',
+  t: '<svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path class="o" d="M8.5 11l2 2 4-4.5"/><path d="M8.5 17h7"/></svg>',
+  b: '<svg viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M6 6h12M8 3h8"/><path class="o" d="M9 14.5h6"/></svg>',
+  m: '<svg viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/><path class="o" d="M9 13h7M9 17h5"/></svg>'
+};
+var P_KINDS = [['s', 'Слушатели', 'people'], ['g', 'Группы', 'people'], ['i', 'Инструкторы', 'people'], ['k', 'Курсы', 'courses'], ['t', 'Тесты', 'courses'], ['b', 'Банки вопросов', 'courses'], ['m', 'Материалы', 'courses']];
+var SECTION = { people: ['Люди', ' в портале'], courses: ['Курсы', ' и материалы'] };
 var P_TIPS = {
-  page: ['Что это за раздел', 'Здесь все люди и материалы портала в одном виде. Сверху выбираете, что смотреть. Список можно искать, сортировать и фильтровать по любой колонке — как в Excel. Нажмите на строку, чтобы раскрыть подробности. Отметьте несколько строк галочками — появится панель действий для всех сразу.'],
-  cols: ['Откуда берутся колонки', 'Колонки — это столбцы листа в Google-таблице. Чтобы хранить что-то новое (например, размер спецодежды или объект), допишите столбец в конец листа «Слушатели» или «Инструкторы». Портал увидит его сам — включите его здесь галочкой. Старые столбцы не удаляйте и не переименовывайте.'],
+  page: ['Что это за раздел', 'Сверху выбираете, что смотреть. Список можно искать, сортировать и фильтровать по любой колонке — как в Excel. Нажмите на строку — откроется её страница со всеми настройками. Отметьте несколько строк галочками — появится панель действий для всех сразу.'],
+  courses: ['Курсы, тесты, банки, материалы — в чём разница', 'Банк вопросов — склад вопросов по теме (отдельная Google-таблица). Тест — то, что получит слушатель: название, время, попытки; вопросы для него берутся из банка по «рецепту». Курс — набор элементов (тестов и материалов) в нужном порядке. Материал — PDF, видео или ссылка.'],
+  cols: ['Откуда берутся колонки', 'Колонки — это столбцы листа в Google-таблице. Чтобы хранить что-то новое, допишите столбец в конец листа. Портал увидит его сам — включите его здесь галочкой. Старые столбцы не удаляйте и не переименовывайте.'],
   exp: ['Что попадёт в выгрузку', 'Выгружается ровно то, что вы сейчас видите: с поиском, фильтрами, сортировкой и включёнными колонками. Если отмечены строки галочками — только они. Excel скачается файлом. Google-таблица создастся в папке «Портал › Выгрузки».'],
-  access: ['Откуда доступ', 'У слушателя тесты открываются через его группу и курс. «Разрешить пересдачу» даёт ещё одну попытку только этому человеку. У инструктора здесь его права — галочки из листа «Инструкторы».']
+  access: ['Откуда доступ', 'У слушателя тесты открываются через его группу и курс. «Разрешить пересдачу» даёт ещё одну попытку только этому человеку. У инструктора здесь его права — галочки из листа «Инструкторы».'],
+  items: ['Состав курса', 'Порядок здесь = порядок, в котором слушатель видит тесты и материалы. Двигайте стрелками ↑↓. Тест или материал из другого курса добавляется кнопкой «+ Добавить элемент» — один элемент может стоять в нескольких курсах. «+ Новый тест» создаст тест сразу в этом курсе.'],
+  leads: ['Кто ведёт', 'Напротив каждого элемента выберите инструктора. Ответы по этому тесту попадут на проверку ему первому, а слушатели увидят его в контактах. В курсе задаётся «по умолчанию»; в группе можно заменить. Пусто — ведут все инструкторы группы.'],
+  recipe: ['Рецепт теста', 'Рецепт — какие и сколько вопросов взять из банка. Каждая строка добавляет вопросы: тип (А — выбор ответа, Б — развёрнутый), тема, компетенция, сколько. Справа живой счётчик: сколько подходящих вопросов готово в банке. Если готово меньше, чем нужно, — оранжевым. Строк с Б нет — в тесте не будет Б.'],
+  assign: ['Назначить', 'Назначают группе или человеку. Назначенное группе получат и те, кого добавят позже. Если курс в черновике — слушатели не увидят, сначала опубликуйте.'],
+  code: ['Код курса', 'Буквы для кода группы: ВЫС → 01_27_ВЫС. После создания групп лучше не менять.'],
+  status: ['Статус курса', 'Черновик — слушатели не видят, даже если назначен. Опубликован — видят. Архив — скрыт отовсюду.']
 };
 function tipBtn(k) { return '<button class="qtip" data-tip="' + k + '" aria-label="Что это?">?</button>'; }
-function tipBox(k) { return P.tip === k ? '<div class="tipbox"><b>' + esc(P_TIPS[k][0]) + '</b>' + esc(P_TIPS[k][1]) + '</div>' : ''; }
+function tipBox(k) { return P.tip === k && P_TIPS[k] ? '<div class="tipbox"><b>' + esc(P_TIPS[k][0]) + '</b>' + esc(P_TIPS[k][1]) + '</div>' : ''; }
+function secOf(kind) { return (P_KINDS.filter(function (k) { return k[0] === kind; })[0] || [0, 0, 'people'])[2]; }
 
 function openPeople(kind) {
   if (kind) { if (kind !== P.kind) { P.open = null; P.sel = {}; P.q = ''; P.pop = ''; } P.kind = kind; }
+  P.last[secOf(P.kind)] = P.kind;
   if (P.data[P.kind]) { renderPeople(); return; }
   busy(true);
   call('getPeople', S.token, P.kind).then(function (d) {
     busy(false); P.data[d.kind] = d; renderPeople();
     P_KINDS.forEach(function (k) {
-      if (!P.data[k[0]]) call('getPeople', S.token, k[0]).then(function (x) { P.data[x.kind] = x; var b = app.querySelector('.pblk[data-k="' + x.kind + '"] .num'); if (b) b.textContent = x.rows.length; }).catch(function () {});
+      if (!P.data[k[0]]) call('getPeople', S.token, k[0]).then(function (x) { P.data[x.kind] = x; var b = app.querySelector('.pblk[data-k="' + x.kind + '"] .cnt'); if (b) b.textContent = x.rows.length; }).catch(function () {});
     });
   }).catch(handle);
 }
+function openItem(kind, id) { P.kind = kind; P.open = id; P.sub = 'overview'; P.editing = false; P.items = null; P.recipe = null; P.leads = null; P.detail = null; openPeople(); loadDetail(id); }
 function reloadPeople() { P.data = {}; P.detail = null; openPeople(); }
 function refreshStaffHome() { call('getHome', S.token).then(function (x) { if (x.role !== 'student') R.home = x; }).catch(function () {}); }
 
 function pCols(d) {
   var hid = P.hide[P.kind] || {}, ext = P.extra[P.kind] || {};
-  return d.cols.filter(function (c) { return !hid[c[0]]; }).concat(d.extra.filter(function (k) { return ext[k]; }).map(function (k) { return [k, k === '_id' ? 'ID' : k]; }));
+  return d.cols.filter(function (c) { return !hid[c[0]]; }).concat(d.extra.filter(function (k) { return ext[k]; }).map(function (k) { return [k, { _id: 'ID', _min: 'Время, мин', _city: 'Город' }[k] || k]; }));
 }
 function pVal(r, key) { var v = r.v[key]; return v === undefined || v === null ? '' : v; }
 function pNum(v) { var n = parseFloat(String(v).replace('%', '').replace(',', '.')); return isNaN(n) ? null : n; }
@@ -892,21 +1033,23 @@ function pRows(d, cols) {
 function norm(s) { return String(s || '').toLowerCase().replace(/ё/g, 'е'); }
 function badgeCls(v) {
   v = norm(v);
-  if (/учится|идёт|идет|активен|опубликован|подключ|проверен|доступен/.test(v)) return 'b-ok';
-  if (/отстаёт|черновик|командиров|нет ссылки|на проверке|нет кода|нет id/.test(v)) return 'b-warn';
+  if (/учится|идёт|идет|активен|опубликован|подключ|проверен|доступен|готов/.test(v)) return 'b-ok';
+  if (/отстаёт|черновик|командиров|нет ссылки|на проверке|нет кода|нет id|нет банка|нет рецепта|нет инструктора/.test(v)) return 'b-warn';
   return 'b-mute';
+}
+function blocksHtml(sec) {
+  return P_KINDS.filter(function (k) { return k[2] === sec; }).map(function (k) {
+    var x = P.data[k[0]];
+    return '<button class="pblk' + (P.kind === k[0] ? ' on' : '') + '" data-k="' + k[0] + '"><span class="pic">' + IC[k[0]] + '</span><span><b>' + k[1] + '</b><small class="cnt">' + (x ? x.rows.length : '…') + '</small></span></button>';
+  }).join('') + (sec === 'people' ? '<button class="pblk soon" disabled><span class="pic">↗</span><span><b>Задачи</b><small>в разработке</small></span></button>' : '');
 }
 
 function renderPeople() {
-  var d = P.data[P.kind], h = R.home || {};
+  if (P.open) return renderItemPage();
+  var d = P.data[P.kind], h = R.home || {}, sec = secOf(P.kind);
   var cols = pCols(d), rows = pRows(d, cols), ex = P.excl[P.kind] || {};
   var selIds = Object.keys(P.sel).filter(function (k) { return P.sel[k]; });
-  var blocks = P_KINDS.map(function (k) {
-    var x = P.data[k[0]];
-    return '<button class="pblk' + (P.kind === k[0] ? ' on' : '') + '" data-k="' + k[0] + '"><span class="num">' + (x ? x.rows.length : '…') + '</span><span><b>' + k[1] + '</b><small>' + (h.role === 'admin' ? k[2] : (k[0] === 's' || k[0] === 'g' ? 'мои группы' : k[0] === 'i' ? 'коллеги' : k[2])) + '</small></span></button>';
-  }).join('') + '<button class="pblk soon" disabled><span class="num">↗</span><span><b>Задачи</b><small>в разработке</small></span></button>';
-
-  var head = cols.map(function (c, i) {
+  var head = cols.map(function (c) {
     var arrow = P.sort && P.sort.kind === P.kind && P.sort.col === c[0] ? (P.sort.dir > 0 ? ' ↑' : ' ↓') : '';
     var active = ex[c[0]] && Object.keys(ex[c[0]]).some(function (v) { return ex[c[0]][v]; });
     var pop = '';
@@ -919,74 +1062,109 @@ function renderPeople() {
     }
     return '<th><button class="thsort" data-col="' + esc(c[0]) + '">' + esc(c[1]) + '<em>' + arrow + '</em></button><button class="thf' + (active ? ' on' : '') + '" data-pop="f:' + esc(c[0]) + '" aria-label="Фильтр">▾</button>' + pop + '</th>';
   }).join('');
-
   var body = rows.map(function (r) {
-    var isOpen = P.open === r.id;
     var tds = cols.map(function (c, i) {
       var v = pVal(r, c[0]);
-      var isSt = c[1] === 'Статус' || c[0] === '_status' || c[0] === '_tg' || (c[0] === '_code' && v === 'нет кода');
+      var isSt = c[1] === 'Статус' || c[0] === '_status' || c[0] === '_tg' || (c[0] === '_code' && v === 'нет кода') || (c[0] === '_inst' && v === 'нет инструктора');
       var num = /^[\d.,]+%?$/.test(String(v));
       return '<td data-open="' + esc(r.id) + '" class="' + (num ? 'num' : '') + '">' + (isSt ? '<span class="badge ' + badgeCls(v) + '">' + esc(v || '—') + '</span>' : '<div class="' + (i === 0 ? 'b' : '') + '">' + esc(v) + '</div>' + (i === 0 && r.sub ? '<small>' + esc(r.sub) + '</small>' : '')) + '</td>';
     }).join('');
-    return '<tr class="' + (P.sel[r.id] ? 'sel' : '') + (isOpen ? ' open' : '') + '"><td class="cb"><input type="checkbox" data-sel="' + esc(r.id) + '"' + (P.sel[r.id] ? ' checked' : '') + ' aria-label="Выбрать"></td>' + tds + '<td data-open="' + esc(r.id) + '" class="arr">' + (isOpen ? '▴' : '▾') + '</td></tr>' +
-      (isOpen ? '<tr class="drow"><td colspan="' + (cols.length + 2) + '">' + renderDetail(d) + '</td></tr>' : '');
+    return '<tr class="' + (P.sel[r.id] ? 'sel' : '') + '"><td class="cb"><input type="checkbox" data-sel="' + esc(r.id) + '"' + (P.sel[r.id] ? ' checked' : '') + ' aria-label="Выбрать"></td>' + tds + '<td data-open="' + esc(r.id) + '" class="arr">›</td></tr>';
   }).join('') || '<tr><td colspan="' + (cols.length + 2) + '"><div class="empty">Ничего не найдено. Проверьте поиск и фильтры.</div></td></tr>';
-
   var colsPop = P.pop === 'cols' ? '<div class="pop colpop"><b>Какие колонки показывать ' + tipBtn('cols') + '</b>' + tipBox('cols') +
     d.cols.map(function (c) { return '<label><input type="checkbox" data-hide="' + esc(c[0]) + '"' + ((P.hide[P.kind] || {})[c[0]] ? '' : ' checked') + '> ' + esc(c[1]) + '</label>'; }).join('') +
-    d.extra.map(function (k) { return '<label><input type="checkbox" data-extra="' + esc(k) + '"' + ((P.extra[P.kind] || {})[k] ? ' checked' : '') + '> ' + esc(k === '_id' ? 'ID' : k) + ' <small>из таблицы</small></label>'; }).join('') + '</div>' : '';
+    d.extra.map(function (k) { return '<label><input type="checkbox" data-extra="' + esc(k) + '"' + ((P.extra[P.kind] || {})[k] ? ' checked' : '') + '> ' + esc({ _id: 'ID', _min: 'Время, мин', _city: 'Город' }[k] || k) + ' <small>из таблицы</small></label>'; }).join('') + '</div>' : '';
   var expPop = P.pop === 'exp' ? '<div class="pop exppop"><b>Формат ' + tipBtn('exp') + '</b>' + tipBox('exp') + '<button data-export="xlsx">Файл Excel (.xlsx)</button><button data-export="gsheet">Google-таблица</button></div>' : '';
-  var addLbl = { s: '+ Слушатель', g: d.canCreateGroup ? '+ Группа' : '', i: '+ Инструктор', k: '', m: '' }[P.kind];
+  var canC = d.canCourse;
+  var addLbl = { s: '+ Слушатель', g: d.canCreateGroup ? '+ Группа' : '', i: d.canEdit ? '+ Инструктор' : '', k: canC ? '+ Курс' : '', t: canC ? '+ Тест' : '', m: canC ? '+ Материал' : '', b: canC ? '+ Банк' : '' }[P.kind];
   var acts = {
     s: [['assign', 'Назначить →'], ['group', 'Сменить группу'], ['retake', 'Разрешить пересдачу'], ['status', 'Статус'], ['export', 'Выгрузить выбранных']],
     g: [['assign', 'Назначить →'], ['export', 'Выгрузить выбранных']],
     i: [['assign', 'Дать доступ к блокам →'], ['perm', 'Выдать / снять право'], ['export', 'Выгрузить выбранных']],
-    k: [['assign', 'Назначить →'], ['export', 'Выгрузить выбранных']],
-    m: [['assign', 'Назначить →'], ['export', 'Выгрузить выбранных']]
+    k: [['assign', 'Назначить →'], ['export', 'Выгрузить выбранных']], t: [['assign', 'Назначить →'], ['export', 'Выгрузить выбранных']],
+    m: [['assign', 'Назначить →'], ['export', 'Выгрузить выбранных']], b: [['export', 'Выгрузить выбранных']]
   }[P.kind];
-  if (h.role === 'admin' && P.kind !== 'k' && P.kind !== 'm') acts = acts.concat([['del', 'Удалить…']]);
-
-  app.innerHTML = topBar(h.name || '', h.role === 'admin' ? 'Администратор' : 'Инструктор') + staffNav('people', h.pending) +
-    '<div class="wrap wide"><h1>Люди <em>и доступы</em> ' + tipBtn('page') + '</h1>' + tipBox('page') +
-    '<div class="pblocks">' + blocks + '</div>' +
+  if (h.role === 'admin' && sec === 'people') acts = acts.concat([['del', 'Удалить…']]);
+  var tipKey = sec === 'courses' ? 'courses' : 'page';
+  app.innerHTML = topBar(h.name || '', h.role === 'admin' ? 'Администратор' : 'Инструктор') + staffNav(sec, h.pending) +
+    '<div class="wrap wide"><h1>' + SECTION[sec][0] + ' <em>' + SECTION[sec][1] + '</em> ' + tipBtn(tipKey) + '</h1>' + tipBox(tipKey) +
+    '<div class="pblocks">' + blocksHtml(sec) + '</div>' +
     '<div class="ptool"><input id="pq" placeholder="Поиск по всем колонкам" value="' + esc(P.q) + '"><span class="muted small">' + rows.length + ' из ' + d.rows.length + '</span>' +
-    '<div class="ptr"><button class="chipb" data-pop="cols">Колонки ⚙</button>' + (addLbl && (P.kind === 's' || P.kind === 'g' || d.canEdit) ? '<button class="chipb" id="padd">' + addLbl + '</button>' : '') +
+    '<div class="ptr"><button class="chipb" data-pop="cols">Колонки ⚙</button>' + (addLbl ? '<button class="chipb add" id="padd">' + addLbl + '</button>' : '') +
     (d.canExport ? '<button class="chipb" data-pop="exp">Выгрузить ▾</button>' : '') + colsPop + expPop + '</div></div>' +
     (selIds.length ? '<div class="selbar"><b>Выбрано: <span class="num">' + selIds.length + '</span></b>' + acts.map(function (a, i) {
-      return '<button data-act="' + a[0] + '" class="' + (i === 0 ? 'main' : '') + '"' + (a[2] ? ' disabled' : '') + '>' + esc(a[1]) + '</button>';
+      return '<button data-act="' + a[0] + '" class="' + (i === 0 ? 'main' : '') + '">' + esc(a[1]) + '</button>';
     }).join('') + '<button class="clear" id="pclear">снять выделение</button></div>' : '') +
     '<div class="ptable"><table><thead><tr><th class="cb"><input type="checkbox" id="pall" aria-label="Выбрать всех"' + (rows.length && rows.every(function (r) { return P.sel[r.id]; }) ? ' checked' : '') + '></th>' + head + '<th></th></tr></thead><tbody>' + body + '</tbody></table></div></div>';
   bindTop(); bindNav(); bindPeople(rows);
 }
 
-function renderDetail(d) {
-  var D = P.detail;
-  var subs = P.kind === 'k' ? [['overview', 'Обзор'], ['items', 'Состав'], ['assigned', 'Назначено'], ['access', 'Кто работает'], ['history', 'История']]
-    : P.kind === 'm' ? [['overview', 'Обзор'], ['assigned', 'Назначено'], ['access', 'Кто работает'], ['history', 'История']]
-    : P.kind === 'g' ? [['overview', 'Обзор'], ['assigned', 'Назначено'], ['access', 'Слушатели'], ['history', 'История']] : [['overview', 'Обзор'], ['assigned', 'Назначено'], ['access', 'Доступы'], ['history', 'История']];
-  var tabs = '<div class="dtabs">' + subs.map(function (s) { return '<button data-sub="' + s[0] + '" class="' + (P.sub === s[0] ? 'on' : '') + '">' + s[1] + '</button>'; }).join('') + (!/^bank:/.test(P.open) && P.open !== 'course:' ? '<button class="dassign" id="dAssign">Назначить →</button>' : '') + '</div>';
-  if (!D || D.id !== P.open) return tabs + '<div class="muted small" style="padding:12px">загружаю…</div>';
+/* ---------- страница элемента: курс, тест, группа, человек ---------- */
+function itemTitle() {
+  var d = P.data[P.kind], r = d && d.rows.filter(function (x) { return x.id === P.open; })[0];
+  if (r) return { title: String(r.v._name || r.v['ФИО'] || r.v['ID группы'] || r.id), sub: r.sub, status: r.v._status || r.v['Статус'] || '' };
+  return { title: P.open, sub: '', status: '' };
+}
+function itemTabs() {
+  return {
+    k: [['overview', 'Обзор'], ['items', 'Состав'], ['leads', 'Кто ведёт'], ['assigned', 'Назначено'], ['access', 'Кто работает'], ['history', 'История']],
+    t: [['overview', 'Настройки'], ['recipe', 'Рецепт'], ['assigned', 'Назначено'], ['history', 'Кто проходил']],
+    m: [['overview', 'Настройки'], ['assigned', 'Назначено'], ['access', 'Кто работает']],
+    b: [['overview', 'Обзор']],
+    g: [['overview', 'Обзор'], ['leads', 'Кто ведёт'], ['assigned', 'Назначено'], ['access', 'Слушатели'], ['history', 'История']],
+    s: [['overview', 'Обзор'], ['assigned', 'Назначено'], ['access', 'Доступы'], ['history', 'История']],
+    i: [['overview', 'Обзор'], ['assigned', 'Группы'], ['access', 'Права'], ['history', 'История']]
+  }[P.kind];
+}
+function renderItemPage() {
+  var d = P.data[P.kind] || {}, h = R.home || {}, D = P.detail, sec = secOf(P.kind), T = itemTitle();
+  var kindName = { s: 'Слушатель', g: 'Группа', i: 'Инструктор', k: 'Курс', t: 'Тест', b: 'Банк вопросов', m: 'Материал' }[P.kind];
+  var canEdit = D && D.fields.some(function (f) { return f.edit; });
+  var actions = (canEdit && !P.editing ? '<button class="btn ghost" id="pedit">Изменить настройки</button>' : '') +
+    (P.kind !== 'b' && P.open !== 'course:' ? '<button class="btn sun" id="dAssign">Назначить →</button>' : '');
+  var warn = '';
+  if (D && D.id === P.open) {
+    if (P.kind === 'k' && D.noCode) warn += '<div class="warnbox fix">У курса нет кода — группу по нему создать нельзя. ' + tipBtn('code') + '<span class="fixrow"><input id="fixCode" placeholder="например ВЫС" maxlength="8"><button class="btn" id="fixCodeGo">Сохранить код</button></span></div>' + tipBox('code');
+    if (P.kind === 'k' && D.draft) warn += '<div class="warnbox fix">Курс в черновике — слушатели его не видят, даже если он назначен. ' + tipBtn('status') + '<span class="fixrow"><button class="btn" id="fixPublish">Опубликовать</button></span></div>' + tipBox('status');
+    if (P.kind === 'g' && D.noInstructor) warn += '<div class="warnbox fix">У группы нет инструктора — слушатели не увидят его в контактах.<span class="fixrow"><button class="btn" id="fixInst">Прикрепить инструктора</button></span></div>';
+  }
+  var tabs = '<div class="dtabs">' + itemTabs().map(function (s) { return '<button data-sub="' + s[0] + '" class="' + (P.sub === s[0] ? 'on' : '') + '">' + s[1] + '</button>'; }).join('') + '</div>';
+  var body = !D || D.id !== P.open ? '<div class="muted small" style="padding:16px 0">загружаю…</div>' : renderDetail(D, d);
+  app.innerHTML = topBar(h.name || '', h.role === 'admin' ? 'Администратор' : 'Инструктор') + staffNav(sec, h.pending) +
+    '<div class="wrap wide"><button class="linkbtn" id="pback">← ' + P_KINDS.filter(function (k) { return k[0] === P.kind; })[0][1] + '</button>' +
+    '<div class="ihead"><span class="pic big">' + IC[P.kind] + '</span><div class="it"><small>' + kindName + '</small><h1>' + esc(T.title) + '</h1>' +
+    '<div class="muted small">' + esc(T.sub || '') + (T.status ? ' <span class="badge ' + badgeCls(T.status) + '">' + esc(T.status) + '</span>' : '') + '</div></div>' +
+    '<div class="iact">' + actions + '</div></div>' + warn + tabs + '<div class="dbody">' + body + '</div></div>';
+  bindTop(); bindNav(); bindPeople([]);
+}
+
+function renderDetail(D, d) {
   var html = '';
-  var warn = P.kind === 'k' ? (D.draft ? '<div class="warnbox">Курс в черновике — слушатели его не видят, даже если он назначен. Чтобы опубликовать: лист «Курсы» → «Статус» → Опубликован.</div>' : '') +
-    (D.noCode ? '<div class="warnbox">У курса нет кода — группу по нему создать нельзя. Впишите буквы в лист «Курсы» → «Код курса» (например ВЫС).</div>' : '') : '';
   if (P.sub === 'overview') {
-    var canEdit = (P.kind === 's' || P.kind === 'g') || (P.kind === 'i' && d.canEdit);
-    html = warn + '<div class="fgrid">' + D.fields.map(function (f) {
+    html = '<div class="fgrid">' + D.fields.map(function (f) {
       var ctl;
-      if (P.editing && f.edit && f.opts) ctl = '<select data-edit="' + esc(f.k) + '">' + f.opts.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (o[0] === f.v ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select>';
+      if (P.editing && f.edit && f.multi) {
+        var cur = String(f.v || '').split(/\s*[,;]\s*/).filter(String);
+        var self = P.open.split(':').slice(1).join(':');
+        ctl = '<div class="multi" data-multi="' + esc(f.k) + '">' + (f.opts.length ? f.opts.filter(function (o) { return o[0] !== self || P.kind !== 't'; }).map(function (o) { return '<label><input type="checkbox" value="' + esc(o[0]) + '"' + (cur.indexOf(o[0]) >= 0 ? ' checked' : '') + '> ' + esc(o[1]) + '</label>'; }).join('') : '<small>нет вариантов</small>') + '</div>';
+      } else if (P.editing && f.edit && f.opts) ctl = '<select data-edit="' + esc(f.k) + '">' + f.opts.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (o[0] === f.v ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select>';
       else if (P.editing && f.edit && f.date) ctl = '<input type="date" data-edit="' + esc(f.k) + '" data-orig="' + esc(toIso(f.v)) + '" value="' + esc(toIso(f.v)) + '">';
       else if (P.editing && f.edit) ctl = '<input data-edit="' + esc(f.k) + '" value="' + esc(f.v) + '">';
-      else ctl = '<span>' + esc(f.v || '—') + '</span>';
-      return '<div><small>' + esc(f.k) + '</small>' + ctl + '</div>';
+      else ctl = '<span>' + esc(f.shown !== undefined ? (f.shown || '—') : (f.v || '—')) + '</span>';
+      return '<div' + (f.multi && P.editing ? ' class="wide2"' : '') + '><small>' + esc(f.k) + '</small>' + ctl + '</div>';
     }).join('') + '</div>' +
-      (canEdit ? '<div class="drow-acts">' + (P.editing ? '<button class="btn ghost" id="pcancel">Отмена</button><button class="btn" id="psave">Сохранить</button>' : '<button class="chipb" id="pedit">Изменить</button>') + '</div>' : '');
+      (P.editing ? '<div class="drow-acts"><button class="btn ghost" id="pcancel">Отмена</button><button class="btn" id="psave">Сохранить</button></div>' : '');
   } else if (P.sub === 'items') {
-    html = warn + renderItems(D, d);
+    html = renderItems(D, d);
+  } else if (P.sub === 'leads') {
+    html = renderLeads(D);
+  } else if (P.sub === 'recipe') {
+    html = renderRecipe();
   } else if (P.sub === 'assigned') {
     html = dTable(['Что', 'Как', 'Статус', 'Результат', ''], D.assigned.map(function (a) { return [esc(a.name), esc(a.type), '<span class="badge ' + badgeCls(a.status) + '">' + esc(a.status || '—') + '</span>', a.score === '' ? '—' : esc(a.score + (typeof a.score === 'number' ? '%' : '')), a.assignId ? '<button class="linkbtn" data-cancel="' + esc(a.assignId) + '">отменить</button>' : '']; }), 'Пока ничего не назначено.', true);
   } else if (P.sub === 'access') {
-    html = '<div class="lbl">Доступы ' + tipBtn('access') + '</div>' + tipBox('access') +
-      dTable(['Что', 'Откуда', 'Открыт', ''], D.access.map(function (a, i) {
+    html = (P.kind === 's' || P.kind === 'i' ? '<div class="lbl">Доступы ' + tipBtn('access') + '</div>' + tipBox('access') : '') +
+      dTable(['Что', 'Откуда', 'Открыт', ''], D.access.map(function (a) {
         var ctl = a.perm ? '<input type="checkbox" data-perm="' + esc(a.name) + '"' + (a.open ? ' checked' : '') + (a.editable ? '' : ' disabled') + '>'
           : (a.open ? '<span class="badge b-ok">открыт</span>' : '<span class="badge b-mute">' + esc(a.state === 'locked' ? 'по условию' : a.state === 'checked' ? 'сдан' : a.state === 'review' ? 'на проверке' : 'закрыт') + '</span>');
         return [esc(a.name), esc(a.from), ctl, a.canRetake ? '<button class="linkbtn" data-retake="' + esc(a.testId) + '">разрешить пересдачу</button>' : ''];
@@ -994,22 +1172,23 @@ function renderDetail(d) {
   } else {
     html = dTable(['Что', 'Где', 'Когда', 'Итог'], D.history.map(function (x) { return [x.what, x.where, x.when, x.who]; }), 'Истории пока нет.');
   }
-  return tabs + '<div class="dbody">' + html + '</div>';
+  return html;
 }
 /* дата из таблицы (14.12.2026) → для календарика (2026-12-14) */
 function toIso(v) { var m = String(v || '').match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/); return m ? m[3] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[1]).slice(-2) : ''; }
 
-/* состав курса: кубики по порядку, ↑↓, убрать, добавить */
+/* состав курса: элементы по порядку, ↑↓, убрать, добавить */
 function renderItems(D, d) {
   var can = d.canCourse;
   if (!P.items || P.items.id !== D.id || (P.items.src !== D && !P.items.dirty)) P.items = { id: D.id, src: D, list: D.items.slice(), dirty: false, adding: false, q: '' };
   var L = P.items.list;
   var rows = L.map(function (x, i) {
-    return '<div class="citem"><span class="badge ' + (x.type === 'Материал' ? 'b-mute' : 'b-ok') + '">' + esc(x.type) + '</span><span class="nm">' + esc(x.name) +
-      (x.course && x.own ? '' : x.course ? ' <small>· из курса «' + esc(x.course) + '»</small>' : '') + (x.own ? ' <small>· свой тест курса</small>' : '') + '</span>' +
+    return '<div class="citem"><span class="num idx">' + (i + 1) + '</span><span class="badge ' + (x.type === 'Материал' ? 'b-mute' : 'b-ok') + '">' + esc(x.type) + '</span><span class="nm">' + esc(x.name) +
+      (x.course && !x.own ? ' <small>· из курса «' + esc(x.course) + '»</small>' : '') + (x.own ? ' <small>· свой тест курса</small>' : '') + '</span>' +
+      (x.key.indexOf('test:') === 0 ? '<button class="linkbtn" data-goitem="' + esc(x.key) + '">настроить</button>' : '') +
       (can ? '<button data-mv="' + i + ':-1"' + (i ? '' : ' disabled') + ' aria-label="Выше">↑</button><button data-mv="' + i + ':1"' + (i < L.length - 1 ? '' : ' disabled') + ' aria-label="Ниже">↓</button>' +
         '<button data-rm="' + i + '"' + (x.own ? ' disabled title="Этот тест привязан к курсу в листе «Тесты» → «Курс». Чтобы убрать — поменяйте там курс."' : '') + ' aria-label="Убрать">✕</button>' : '') + '</div>';
-  }).join('') || '<div class="muted small" style="padding:8px 0">В курсе пока нет кубиков.</div>';
+  }).join('') || '<div class="muted small" style="padding:8px 0">В курсе пока нет элементов.</div>';
   var add = '';
   if (can && P.items.adding) {
     var have = {}; L.forEach(function (x) { have[x.key] = 1; });
@@ -1019,27 +1198,91 @@ function renderItems(D, d) {
         return '<label><input type="checkbox" data-cadd="' + esc(c.key) + '"> <span>' + esc(c.name) + '</span><small>' + esc(c.type + (c.course ? ' · ' + c.course : '')) + '</small></label>';
       }).join('') + '</div>';
   }
-  return '<div class="muted small" style="margin-bottom:8px">Порядок здесь = порядок у слушателя. Один тест или материал может стоять в нескольких курсах.</div>' + rows + add +
-    (can ? '<div class="drow-acts">' + (P.items.adding ? '' : '<button class="chipb" id="ciAdd">+ Добавить кубик</button>') + (P.items.dirty ? '<button class="btn ghost" id="ciCancel">Отмена</button><button class="btn" id="ciSave">Сохранить состав</button>' : '') + '</div>'
+  return '<div class="lbl">Состав курса ' + tipBtn('items') + '</div>' + tipBox('items') + rows + add +
+    (can ? '<div class="drow-acts">' + (P.items.adding ? '' : '<button class="chipb" id="ciAdd">+ Добавить элемент</button><button class="chipb" id="ciNewTest">+ Новый тест</button><button class="chipb" id="ciNewMat">+ Новый материал</button>') + (P.items.dirty ? '<button class="btn ghost" id="ciCancel">Отмена</button><button class="btn" id="ciSave">Сохранить состав</button>' : '') + '</div>'
       : '<div class="muted small">Менять состав может администратор или инструктор с правом «Настройки тестов».</div>');
+}
+
+/* кто ведёт: курс — по умолчанию, группа — может заменить */
+function renderLeads(D) {
+  var L = D.leads;
+  if (!L) return '<div class="muted small" style="padding:10px 0">У группы не выбран курс.</div>';
+  if (!P.leads || P.leads.id !== D.id) { P.leads = { id: D.id, map: {}, dirty: false }; L.items.forEach(function (x) { P.leads.map[x.key] = P.kind === 'g' ? x.over : x.def; }); }
+  var isG = P.kind === 'g', nameOf = {}; L.all.forEach(function (o) { nameOf[o[0]] = o[1]; });
+  var opts = isG ? L.opts : L.all;
+  var rows = L.items.map(function (x) {
+    var cur = P.leads.map[x.key] || '';
+    return '<tr><td>' + esc(x.name) + ' <small class="muted">' + esc(x.type) + '</small></td>' + (isG ? '<td class="muted small">' + esc(x.def ? nameOf[x.def] || x.def : 'все инструкторы') + '</td>' : '') +
+      '<td><select data-lead="' + esc(x.key) + '"><option value="">' + (isG ? '— как в курсе —' : '— все инструкторы группы —') + '</option>' + opts.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (o[0] === cur ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select></td></tr>';
+  }).join('');
+  return '<div class="lbl">Кто ведёт ' + tipBtn('leads') + '</div>' + tipBox('leads') +
+    (L.items.length ? '<table class="dt"><thead><tr><th>Элемент курса</th>' + (isG ? '<th>В курсе по умолчанию</th><th>В этой группе</th>' : '<th>Ведёт</th>') + '</tr></thead><tbody>' + rows + '</tbody></table>' : '<div class="muted small">В курсе пока нет элементов.</div>') +
+    (isG && !L.opts.length ? '<div class="warnbox">К группе не прикреплён ни один инструктор — сначала «Изменить настройки» → Инструкторы.</div>' : '') +
+    (P.leads.dirty ? '<div class="drow-acts"><button class="btn ghost" id="ldCancel">Отмена</button><button class="btn" id="ldSave">Сохранить</button></div>' : '');
+}
+
+/* рецепт теста: какие и сколько вопросов взять из банка */
+function renderRecipe() {
+  var R0 = P.recipe;
+  if (!R0 || R0.id !== P.open.replace(/^test:/, '')) {
+    if (!P.recipeLoading) {
+      P.recipeLoading = true;
+      call('getTestRecipe', S.token, P.open.replace(/^test:/, '')).then(function (r) { P.recipeLoading = false; r.dirty = false; P.recipe = r; if (P.sub === 'recipe') renderPeople(); }).catch(function (e) { P.recipeLoading = false; handle(e); });
+    }
+    return '<div class="muted small" style="padding:12px 0">загружаю рецепт и банк…</div>';
+  }
+  var can = R0.canSet, total = 0, short = false;
+  var bankOpts = function (cur, withDef) { return (withDef ? '<option value="">банк теста' + (R0.bank ? ' (' + esc(R0.bank) + ')' : '') + '</option>' : '<option value="">— выберите банк —</option>') + R0.banks.map(function (b) { return '<option value="' + esc(b[0]) + '"' + (b[0] === cur ? ' selected' : '') + '>' + esc(b[0] + ' — ' + b[1]) + '</option>'; }).join(''); };
+  var rows = R0.rules.map(function (r, i) {
+    var code = r.bank || R0.bank, st = R0.stats[code];
+    var themes = st ? st.themes : [], comps = st ? st.comps : [];
+    var have = 0;
+    if (st) st.q.forEach(function (q) {
+      var okT = q[0] === r.type, okB = !r.block || norm(r.block) === 'все' || q[1] === r.block || norm(q[2]) === norm(r.block), okC = !r.comp || norm(r.comp) === 'все' || q[3] === r.comp;
+      if (okT && okB && okC) have += +q[4];
+    });
+    total += +r.n || 0; if (st && have < (+r.n || 0)) short = true;
+    var dis = can ? '' : ' disabled';
+    return '<tr><td><select data-rr="' + i + ':bank"' + dis + '>' + bankOpts(r.bank, true) + '</select></td>' +
+      '<td><select data-rr="' + i + ':type"' + dis + '><option value="А"' + (r.type !== 'Б' ? ' selected' : '') + '>А — выбор ответа</option><option value="Б"' + (r.type === 'Б' ? ' selected' : '') + '>Б — развёрнутый</option></select></td>' +
+      '<td><select data-rr="' + i + ':block"' + dis + '><option value="">все темы</option>' + themes.map(function (t) { return '<option value="' + esc(t[0]) + '"' + (t[0] === r.block || norm(t[1]) === norm(r.block) ? ' selected' : '') + '>' + esc(t[0] + '. ' + t[1]) + '</option>'; }).join('') + '</select></td>' +
+      '<td><select data-rr="' + i + ':comp"' + dis + '><option value="">все</option>' + comps.map(function (c) { return '<option' + (c === r.comp ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') + '</select></td>' +
+      '<td><input type="number" min="0" data-rr="' + i + ':n" value="' + (+r.n || 0) + '" style="width:70px"' + dis + '></td>' +
+      '<td class="num ' + (!st ? '' : have < (+r.n || 0) ? 'short' : 'okc') + '">' + (!st ? '…' : st.ok ? 'готово ' + have : 'банк не открылся') + '</td>' +
+      '<td>' + (can ? '<button class="linkbtn" data-rdel="' + i + '">✕</button>' : '') + '</td></tr>';
+  }).join('');
+  var mainSt = R0.stats[R0.bank];
+  return '<div class="lbl">Рецепт: какие вопросы взять из банка ' + tipBtn('recipe') + '</div>' + tipBox('recipe') +
+    '<div class="rmain"><label>Банк теста <select id="rMain"' + (can ? '' : ' disabled') + '>' + bankOpts(R0.bank, false) + '</select></label>' +
+    (mainSt ? '<span class="muted small">' + (mainSt.ok ? 'в банке готово к тестам: <b>' + mainSt.total + '</b> вопросов' : esc(mainSt.error)) + '</span>' : '') + '</div>' +
+    (R0.rules.length ? '<div class="ptable" style="margin-top:8px"><table class="rtable"><thead><tr><th>Банк</th><th>Тип</th><th>Тема</th><th>Компетенция</th><th>Сколько</th><th>В банке</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div>'
+      : '<div class="warnbox">Рецепта пока нет — тест не соберётся. Нажмите «+ строка» и укажите, сколько вопросов взять.</div>') +
+    '<div class="rsum"><b>Всего в тесте: <span class="num">' + total + '</span> вопросов</b>' + (R0.minutes ? ' · время ' + esc(R0.minutes) + ' мин' : ' · без лимита времени') +
+    (short ? ' · <span class="lock">где-то вопросов в банке меньше, чем нужно — тест возьмёт сколько есть</span>' : '') + '</div>' +
+    (can ? '<div class="drow-acts" style="justify-content:space-between"><span><button class="chipb" id="rAdd">+ строка</button> <select id="rCopy" class="chipb"><option value="">Скопировать рецепт из…</option>' + R0.tests.map(function (t) { return '<option value="' + esc(t[0]) + '">' + esc(t[1]) + '</option>'; }).join('') + '</select></span>' +
+      (R0.dirty ? '<span><button class="btn ghost" id="rCancel">Отмена</button> <button class="btn" id="rSave">Сохранить рецепт</button></span>' : '') + '</div>' : '<div class="muted small">Менять рецепт может администратор или инструктор с правом «Настройки тестов».</div>');
 }
 
 function dTable(head, rows, empty, raw) {
   if (!rows.length) return '<div class="muted small" style="padding:10px 0">' + empty + '</div>';
   return '<table class="dt"><thead><tr>' + head.map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr></thead><tbody>' +
-    rows.map(function (r) { return '<tr>' + r.map(function (c, i) { return '<td>' + (raw || /^<span|^<input|^<button/.test(String(c)) ? c : esc(c)) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+    rows.map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + (raw || /^<span|^<input|^<button/.test(String(c)) ? c : esc(c)) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
 }
 
 function loadDetail(id) {
   P.detail = null;
   call('getPersonDetail', S.token, P.kind, id).then(function (D) { if (P.open === id) { P.detail = D; renderPeople(); } }).catch(handle);
 }
+function saveFields(ch, msg) {
+  busy(true);
+  return call('savePerson', S.token, P.kind, P.open, ch).then(function () { busy(false); toast(msg || 'Сохранено'); P.editing = false; reloadPeopleKeep(P.open); }).catch(handle);
+}
 
 function bindPeople(rows) {
   var d = P.data[P.kind];
   app.querySelectorAll('.pblk[data-k]').forEach(function (b) { b.onclick = function () { openPeople(b.dataset.k); }; });
   app.querySelectorAll('.qtip').forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); P.tip = P.tip === b.dataset.tip ? '' : b.dataset.tip; renderPeople(); }; });
-  var qt; $('#pq').oninput = function () { var v = this.value; clearTimeout(qt); qt = setTimeout(function () { P.q = v; renderPeople(); var el = $('#pq'); el.focus(); el.setSelectionRange(v.length, v.length); }, 300); };
+  var pq = $('#pq'); if (pq) { var qt; pq.oninput = function () { var v = this.value; clearTimeout(qt); qt = setTimeout(function () { P.q = v; renderPeople(); var el = $('#pq'); el.focus(); el.setSelectionRange(v.length, v.length); }, 300); }; }
   app.querySelectorAll('[data-pop]').forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); P.pop = P.pop === b.dataset.pop ? '' : b.dataset.pop; renderPeople(); }; });
   app.querySelectorAll('[data-closepop]').forEach(function (b) { b.onclick = function () { P.pop = ''; renderPeople(); }; });
   app.querySelectorAll('.thsort').forEach(function (b) { b.onclick = function () { var c = b.dataset.col; P.sort = { kind: P.kind, col: c, dir: P.sort && P.sort.col === c && P.sort.kind === P.kind ? -P.sort.dir : 1 }; renderPeople(); }; });
@@ -1048,32 +1291,38 @@ function bindPeople(rows) {
   app.querySelectorAll('[data-hide]').forEach(function (c) { c.onchange = function () { var m = P.hide[P.kind] = P.hide[P.kind] || {}; m[c.dataset.hide] = !c.checked; renderPeople(); }; });
   app.querySelectorAll('[data-extra]').forEach(function (c) { c.onchange = function () { var m = P.extra[P.kind] = P.extra[P.kind] || {}; m[c.dataset.extra] = c.checked; renderPeople(); }; });
   app.querySelectorAll('[data-sel]').forEach(function (c) { c.onchange = function () { P.sel[c.dataset.sel] = c.checked; renderPeople(); }; });
-  $('#pall').onchange = function () { var on = this.checked; rows.forEach(function (r) { P.sel[r.id] = on; }); renderPeople(); };
+  var pall = $('#pall'); if (pall) pall.onchange = function () { var on = this.checked; rows.forEach(function (r) { P.sel[r.id] = on; }); renderPeople(); };
   var cl = $('#pclear'); if (cl) cl.onclick = function () { P.sel = {}; renderPeople(); };
-  app.querySelectorAll('[data-open]').forEach(function (td) { td.onclick = function () {
-    var id = td.dataset.open; P.editing = false;
-    if (P.open === id) { P.open = null; renderPeople(); return; }
-    P.open = id; P.sub = 'overview'; P.items = null; renderPeople(); loadDetail(id);
-  }; });
+  app.querySelectorAll('[data-open]').forEach(function (td) { td.onclick = function () { openItem(P.kind, td.dataset.open); }; });
+  var bk = $('#pback'); if (bk) bk.onclick = function () { P.open = null; P.detail = null; P.editing = false; renderPeople(); };
   app.querySelectorAll('[data-sub]').forEach(function (b) { b.onclick = function () { P.sub = b.dataset.sub; P.editing = false; renderPeople(); }; });
-  var ed = $('#pedit'); if (ed) ed.onclick = function () { P.editing = true; renderPeople(); };
+  var ed = $('#pedit'); if (ed) ed.onclick = function () { P.sub = 'overview'; P.editing = true; renderPeople(); };
   var cc = $('#pcancel'); if (cc) cc.onclick = function () { P.editing = false; renderPeople(); };
   var sv = $('#psave'); if (sv) sv.onclick = function () {
-    var ch = {}; app.querySelectorAll('[data-edit]').forEach(function (i) {
+    var ch = {};
+    app.querySelectorAll('[data-edit]').forEach(function (i) {
       var f = P.detail.fields.filter(function (x) { return x.k === i.dataset.edit; })[0]; if (!f) return;
       var was = i.dataset.orig !== undefined ? i.dataset.orig : f.v;
       if (was !== i.value) ch[i.dataset.edit] = i.value;
     });
+    app.querySelectorAll('[data-multi]').forEach(function (box) {
+      var f = P.detail.fields.filter(function (x) { return x.k === box.dataset.multi; })[0]; if (!f) return;
+      var v = Array.prototype.map.call(box.querySelectorAll('input:checked'), function (c) { return c.value; }).join(', ');
+      var was = String(f.v || '').split(/\s*[,;]\s*/).filter(String).join(', ');
+      if (v !== was) ch[box.dataset.multi] = v;
+    });
     if (!Object.keys(ch).length) { P.editing = false; renderPeople(); return; }
-    busy(true);
-    call('savePerson', S.token, P.kind, P.open, ch).then(function () { busy(false); toast('Сохранено'); P.editing = false; var id = P.open; reloadPeopleKeep(id); }).catch(handle);
+    saveFields(ch);
   };
+  // исправить прямо в предупреждении
+  var fc = $('#fixCodeGo'); if (fc) fc.onclick = function () { var v = $('#fixCode').value.trim(); if (!v) { toast('Впишите буквы кода'); return; } saveFields({ 'Код курса': v }, 'Код сохранён'); };
+  var fp = $('#fixPublish'); if (fp) fp.onclick = function () { saveFields({ 'Статус': 'Опубликован' }, 'Курс опубликован'); };
+  var fi = $('#fixInst'); if (fi) fi.onclick = function () { P.sub = 'overview'; P.editing = true; renderPeople(); var m = app.querySelector('[data-multi="Инструкторы"]'); if (m) m.scrollIntoView({ block: 'center' }); };
   // состав курса
   var PI = P.items;
-  app.querySelectorAll('[data-mv]').forEach(function (b) { b.onclick = function () {
-    var a = b.dataset.mv.split(':'), i = +a[0], j = i + (+a[1]), L = PI.list, x = L[i]; L[i] = L[j]; L[j] = x; PI.dirty = true; renderPeople();
-  }; });
+  app.querySelectorAll('[data-mv]').forEach(function (b) { b.onclick = function () { var a = b.dataset.mv.split(':'), i = +a[0], j = i + (+a[1]), L = PI.list, x = L[i]; L[i] = L[j]; L[j] = x; PI.dirty = true; renderPeople(); }; });
   app.querySelectorAll('[data-rm]').forEach(function (b) { b.onclick = function () { PI.list.splice(+b.dataset.rm, 1); PI.dirty = true; renderPeople(); }; });
+  app.querySelectorAll('[data-goitem]').forEach(function (b) { b.onclick = function () { openItem('t', b.dataset.goitem); }; });
   var ca = $('#ciAdd'); if (ca) ca.onclick = function () { PI.adding = true; renderPeople(); var q = $('#ciq'); if (q) q.focus(); };
   app.querySelectorAll('[data-cadd]').forEach(function (c) { c.onchange = function () {
     var cube = P.detail.allCubes.filter(function (x) { return x.key === c.dataset.cadd; })[0];
@@ -1085,9 +1334,40 @@ function bindPeople(rows) {
   var cs = $('#ciSave'); if (cs) cs.onclick = function () {
     busy(true);
     call('saveCourseItems', S.token, P.open.replace(/^course:/, ''), PI.list.map(function (x) { return { key: x.key, module: x.module || '' }; })).then(function () {
-      busy(false); toast('Состав курса сохранён'); P.items = null; var id = P.open; P.sub = 'items';
-      call('getPeople', S.token, 'k').then(function (dd) { P.data.k = dd; P.open = id; renderPeople(); loadDetail(id); }).catch(handle);
+      busy(false); toast('Состав курса сохранён'); P.items = null; P.sub = 'items'; reloadPeopleKeep(P.open);
     }).catch(handle);
+  };
+  var nt = $('#ciNewTest'); if (nt) nt.onclick = function () { createForm('t', P.open.replace(/^course:/, '')); };
+  var nm = $('#ciNewMat'); if (nm) nm.onclick = function () { createForm('m', P.open.replace(/^course:/, '')); };
+  // кто ведёт
+  app.querySelectorAll('[data-lead]').forEach(function (sel) { sel.onchange = function () { P.leads.map[sel.dataset.lead] = sel.value; P.leads.dirty = true; renderPeople(); }; });
+  var lc = $('#ldCancel'); if (lc) lc.onclick = function () { P.leads = null; renderPeople(); };
+  var ls = $('#ldSave'); if (ls) ls.onclick = function () {
+    var L = P.detail.leads; busy(true);
+    call('saveLeads', S.token, L.course, P.kind === 'g' ? P.open : '', P.leads.map).then(function () { busy(false); toast('Сохранено'); P.leads = null; loadDetail(P.open); }).catch(handle);
+  };
+  // рецепт
+  var R0 = P.recipe;
+  app.querySelectorAll('[data-rr]').forEach(function (el) { el.onchange = function () {
+    var a = el.dataset.rr.split(':'), r = R0.rules[+a[0]];
+    r[a[1]] = a[1] === 'n' ? (parseInt(el.value, 10) || 0) : el.value;
+    if (a[1] === 'bank') { r.block = ''; r.comp = ''; needStats(r.bank || R0.bank); }
+    R0.dirty = true; renderPeople();
+  }; });
+  app.querySelectorAll('[data-rdel]').forEach(function (b) { b.onclick = function () { R0.rules.splice(+b.dataset.rdel, 1); R0.dirty = true; renderPeople(); }; });
+  var ra = $('#rAdd'); if (ra) ra.onclick = function () { R0.rules.push({ bank: '', type: 'А', block: '', comp: '', n: 5 }); R0.dirty = true; renderPeople(); };
+  var rm = $('#rMain'); if (rm) rm.onchange = function () { R0.bank = rm.value; R0.dirty = true; needStats(rm.value); renderPeople(); };
+  var rc = $('#rCopy'); if (rc) rc.onchange = function () {
+    if (!rc.value) return; busy(true);
+    call('getTestRecipe', S.token, rc.value).then(function (o) {
+      busy(false); R0.rules = o.rules.map(function (r) { return { bank: r.bank || (o.bank !== R0.bank ? o.bank : ''), type: r.type, block: r.block, comp: r.comp, n: r.n }; });
+      Object.keys(o.stats).forEach(function (k) { R0.stats[k] = o.stats[k]; }); R0.dirty = true; toast('Рецепт скопирован — проверьте и сохраните'); renderPeople();
+    }).catch(handle);
+  };
+  var rx = $('#rCancel'); if (rx) rx.onclick = function () { P.recipe = null; renderPeople(); };
+  var rs = $('#rSave'); if (rs) rs.onclick = function () {
+    busy(true);
+    call('saveTestRecipe', S.token, R0.id, R0.rules, R0.bank).then(function (r) { busy(false); toast('Рецепт сохранён: строк ' + r.saved); P.recipe = null; P.data.t = null; reloadPeopleKeep(P.open); }).catch(handle);
   };
   app.querySelectorAll('[data-perm]').forEach(function (c) { c.onchange = function () {
     busy(true); call('bulkPeople', S.token, 'i', [P.open], 'perm', { perm: c.dataset.perm, on: c.checked }).then(function () { busy(false); toast('Право обновлено'); }).catch(handle);
@@ -1097,13 +1377,45 @@ function bindPeople(rows) {
   }; });
   app.querySelectorAll('[data-act]').forEach(function (b) { b.onclick = function () { peopleAction(b.dataset.act); }; });
   app.querySelectorAll('[data-export]').forEach(function (b) { b.onclick = function () { P.pop = ''; exportPeople(b.dataset.export, false); }; });
-  var add = $('#padd'); if (add) add.onclick = function () { if (P.kind === 'g') addGroupForm(); else addPersonForm(); };
+  var add = $('#padd'); if (add) add.onclick = function () { if (P.kind === 'g') addGroupForm(); else if (P.kind === 's' || P.kind === 'i') addPersonForm(); else createForm(P.kind); };
   var da = $('#dAssign'); if (da) da.onclick = function () { openAssign(preFor([P.open])); };
   app.querySelectorAll('[data-cancel]').forEach(function (b) { b.onclick = function () {
     modal('Отменить назначение?', 'Слушатели перестанут видеть этот блок, если он не открыт им по-другому. Уже пройденные результаты останутся.', [['Нет', 'ghost', null], ['Отменить', 'sun', function () {
       busy(true); call('cancelAssignment', S.token, b.dataset.cancel).then(function () { busy(false); toast('Назначение отменено'); loadDetail(P.open); }).catch(handle);
     }]]);
   }; });
+}
+function needStats(code) {
+  var R0 = P.recipe; if (!code || !R0 || R0.stats[code]) return;
+  R0.stats[code] = null;
+  call('getBankStats', S.token, code).then(function (st) { R0.stats[code] = st; if (P.sub === 'recipe') renderPeople(); }).catch(function () {});
+}
+
+/* + Курс, + Тест, + Материал, + Банк */
+function createForm(kind, inCourse) {
+  var d = P.data[kind] || P.data[P.kind] || {};
+  var courses = d.coursesList || [], banks = d.banks || [], imgs = (d.images || []).map(function (n) { return [n, n]; });
+  if (kind === 'b') { modal('Новый банк вопросов', 'Банк — это отдельная Google-таблица, поэтому создаётся из самой таблицы «Портал_данные»: меню Портал → «Создать банк вопросов». Там же «Подключить существующий банк». После этого он появится здесь.', [['Понятно', '', null]]); return; }
+  var done = function (r) { busy(false); toast('Создано'); P.data = {}; if (inCourse) { P.kind = 'k'; reloadPeopleKeep('course:' + inCourse); P.sub = 'items'; } else openItem(kind, r.id); };
+  if (kind === 'k') return formModal('Новый курс', [
+    { key: 'Название', label: 'Название курса', ph: 'Работы на высоте, 2 группа' },
+    { key: 'Код курса', label: 'Код курса — буквы для кода группы (ВЫС → 01_27_ВЫС)', ph: 'ВЫС' },
+    { key: 'Иконка обложки', label: 'Картинка (можно позже)', options: [['', '—']].concat(imgs) }
+  ], function (v) { busy(true); return call('createItem', S.token, 'course', v).then(done); });
+  if (kind === 't') return formModal('Новый тест', [
+    { key: 'Название', label: 'Название теста', ph: 'Итоговый тест' },
+    { key: 'Курс', label: 'Курс', options: (inCourse ? courses.filter(function (c) { return c[0] === inCourse; }) : []).concat(courses.filter(function (c) { return c[0] !== inCourse; })) },
+    { key: 'Вид', label: 'Вид', options: ['Входной', 'Промежуточный', 'Итоговый', 'Квиз'] },
+    { key: 'Ссылка на банк', label: 'Банк вопросов (сколько и каких вопросов — на следующем шаге, во вкладке «Рецепт»)', options: [['', '— выберу позже —']].concat(banks) },
+    { key: 'Время, мин', label: 'Время, мин (пусто — без лимита)', type: 'number' }
+  ], function (v) { busy(true); return call('createItem', S.token, 'test', v).then(function (r) { busy(false); toast('Тест создан — настройте рецепт'); P.data = {}; P.kind = 't'; openItem('t', r.id); P.sub = 'recipe'; }); });
+  if (kind === 'm') return formModal('Новый материал', [
+    { key: 'Название', label: 'Название', ph: 'Памятка по страховке' },
+    { key: 'Тип', label: 'Тип', options: ['PDF', 'Видео', 'Презентация', 'Ссылка', 'Документ'] },
+    { key: 'Ссылка', label: 'Ссылка на файл Диска, видео или страницу', ph: 'https://…' },
+    { key: 'Курсы', label: 'В какой курс', options: (inCourse ? courses.filter(function (c) { return c[0] === inCourse; }) : [['', '— пока ни в какой —']]).concat(courses.filter(function (c) { return c[0] !== inCourse; })) },
+    { key: 'Картинка карточки', label: 'Картинка (можно позже)', options: [['', '—']].concat(imgs) }
+  ], function (v) { busy(true); return call('createItem', S.token, 'mat', v).then(done); });
 }
 
 function reloadPeopleKeep(id) {

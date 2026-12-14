@@ -9,17 +9,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Exo+2:wght@400;600&display=swap" rel="stylesheet">
 <style>
+/* Шрифты: Montserrat (вместо TT Norms) и Exo 2 для цифр (вместо TT Mussels) — веб-файлов фирменных шрифтов нет */
 :root{
+  --ff:Montserrat,Arial,sans-serif; --fnum:'Exo 2',Arial,sans-serif;
   --steel:#3A3A3A; --sun:#FF6700; --teal:#009A93; --blue:#93AEC9;
   --bg:#F2F2F2; --line:#E3E3E3; --mute:#9C9C9C; --soft:#B8C6CF; --white:#fff;
   --fs:16px;
 }
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--steel);font-family:Montserrat,Arial,sans-serif;font-size:var(--fs);-webkit-text-size-adjust:100%}
+html,body{margin:0;background:var(--bg);color:var(--steel);font-family:var(--ff);font-size:var(--fs);-webkit-text-size-adjust:100%}
 body.large{--fs:19px}
 body.large2{--fs:23px}
 button,input,textarea{font:inherit;color:inherit}
-.num{font-family:'Exo 2',Arial,sans-serif}
+.num{font-family:var(--fnum)}
 .wrap{max-width:960px;margin:0 auto;padding:20px 16px 110px}
 h1{font-size:1.5em;font-weight:700;text-transform:uppercase;letter-spacing:.02em;margin:8px 0 18px}
 h1 em{font-style:normal;color:var(--sun)}
@@ -87,10 +89,16 @@ h1 em{font-style:normal;color:var(--sun)}
 .timer{font-size:1.25em;color:var(--sun);font-weight:600;min-width:64px;text-align:right}
 .prog{height:3px;background:var(--line);max-width:960px;margin:8px auto 0;border-radius:2px;overflow:hidden}
 .prog i{display:block;height:100%;background:var(--teal);transition:width .3s}
-.conn{width:16px;height:14px;flex:none}
-.conn path{fill:var(--teal);transition:fill .3s}
-.conn.saving path{fill:var(--sun);animation:blink .8s infinite}
-.conn.off path{fill:var(--mute)}
+.connbtn{border:0;background:transparent;padding:0;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;border-radius:6px;flex:none}
+.connbtn:hover{background:var(--bg)}
+.conn{width:24px;height:22px;flex:none;color:var(--teal);transition:color .3s}
+.conn.saving{color:var(--sun);animation:blink .8s infinite}
+.conn.off{color:var(--mute)}
+.connpop{position:fixed;z-index:45;background:#fff;border-radius:12px;box-shadow:0 10px 32px rgba(0,0,0,.14);padding:18px 18px 16px;width:300px;max-width:calc(100vw - 24px)}
+.connpop b{display:block;font-size:1.05em;margin-bottom:8px}
+.connpop .st{font-weight:600;margin-bottom:4px}.connpop .st.ok{color:#00706B}.connpop .st.saving{color:var(--sun)}.connpop .st.off{color:var(--mute)}
+.connpop small{display:block;color:var(--mute);margin-bottom:14px}
+.connpop button{width:100%;height:44px;border:1px solid var(--line);background:#fff;border-radius:8px;font-weight:600;cursor:pointer}
 @keyframes blink{50%{opacity:.25}}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
 .chip{width:36px;height:36px;border-radius:6px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:.85em;position:relative}
@@ -195,7 +203,7 @@ textarea.open:focus{border-color:var(--teal)}
 .thf{width:18px;height:18px;border:1px solid var(--line);border-radius:3px;background:#fff;color:var(--mute);font-size:9px;padding:0;cursor:pointer;vertical-align:middle}.thf.on{border-color:var(--sun);color:var(--sun)}
 .ptable td{padding:10px 8px;border-top:1px solid #F0F0F0;vertical-align:top;cursor:pointer}
 .ptable td .b{font-weight:700}.ptable td small{display:block;color:var(--mute);font-size:.85em;margin-top:2px}
-.ptable td.num{font-family:'Exo 2',Arial,sans-serif;font-weight:600;font-size:1.05em}
+.ptable td.num{font-family:var(--fnum);font-weight:600;font-size:1.05em}
 .ptable td.cb,.ptable th.cb{width:34px;cursor:default}.ptable td.arr{color:var(--mute);width:24px}
 .ptable tr.sel{background:var(--bg)}.ptable tr.open{background:#FAFAFA}
 .ptable input[type=checkbox]{width:17px;height:17px;accent-color:var(--steel)}
@@ -215,6 +223,7 @@ table.dt th{background:var(--bg);font-size:.8em;color:var(--mute);font-weight:50
 table.dt td{padding:8px 10px;border-top:1px solid #F0F0F0;cursor:default}
 .modal select,.modal .field input{width:100%;height:40px;border:1px solid var(--line);border-radius:6px;padding:0 10px;background:#fff}
 .dassign{margin-left:auto;border:0;background:var(--sun);color:#fff;font-weight:700;font-size:.8em;padding:0 12px;height:30px;border-radius:6px;cursor:pointer;align-self:center;white-space:nowrap}
+.dtabs .dassign{margin-left:auto;background:var(--sun);color:#fff;border-bottom:0;border-radius:6px;height:30px;align-self:center;padding:0 12px}
 .abox{max-width:760px!important;max-height:90vh;display:flex;flex-direction:column}
 .ahead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .asteps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
@@ -235,10 +244,50 @@ table.dt td{padding:8px 10px;border-top:1px solid #F0F0F0;cursor:default}
 .asum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}.asum div{border-top:1px solid var(--steel);padding-top:8px}
 .asum .num{font-size:1.8em;font-weight:600;display:block}.asum small{color:#5F5F5F}
 .alistsum{font-size:.88em;padding-left:18px;line-height:1.6}
+/* ---------- волна 5 ---------- */
+.card .done-ic{position:absolute;top:12px;right:12px;width:28px;height:28px;border-radius:50%;background:var(--steel);color:#fff;display:flex;align-items:center;justify-content:center;z-index:2}
+.card.checked .status{font-family:var(--fnum)}
+.card .wm{position:absolute;right:-18px;bottom:-22px;width:130px;opacity:.16;pointer-events:none;color:#fff}
+.card.checked .wm{color:var(--steel);opacity:.12}
+.card.review .done-ic{background:#fff;color:var(--steel)}
+.mat .wm{position:absolute;right:-14px;bottom:-18px;width:92px;color:var(--line);pointer-events:none}
+.mat > *:not(.wm){position:relative;z-index:1}
+.wmbg{position:relative;overflow:hidden}
+.wmbg::after{content:'';position:absolute;right:-60px;bottom:-60px;width:280px;height:250px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 88'%3E%3Cpath fill='%23E8E8E8' d='M50 4 96 84H4Z'/%3E%3C/svg%3E") no-repeat center/contain;pointer-events:none;z-index:0}
+.wmbg > *{position:relative;z-index:1}
+.login{background:var(--bg)}
+.tri{list-style:none;padding:0;margin:0}.tri li{position:relative;padding-left:20px;margin:6px 0;line-height:1.45}
+.tri li::before{content:'';position:absolute;left:2px;top:.42em;border-left:8px solid var(--sun);border-top:5px solid transparent;border-bottom:5px solid transparent}
+.pbar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:8px 0 4px}.pbar i{display:block;height:100%;background:var(--teal)}
+.bignum{font-family:var(--fnum);font-size:2.6em;color:var(--sun);font-weight:600;line-height:1}
+.prow{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin-bottom:6px}
+.prow .t{font-weight:600}.prow small{display:block;color:var(--mute);font-size:.8em;margin-top:2px}.prow .r{font-family:var(--fnum);font-weight:600;white-space:nowrap}
+.ccard{background:#fff;border:1px solid var(--line);border-left:3px solid var(--sun);border-radius:6px;padding:14px 16px;margin-bottom:10px}
+.ccard .k{font-size:.72em;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-weight:700}.ccard .n{font-weight:700;margin:4px 0}
+.ccard a{color:var(--steel);font-weight:600}
+.mats{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.mat{background:#fff;border:1px solid var(--line);border-radius:6px;padding:16px;text-decoration:none;color:var(--steel);display:flex;flex-direction:column;gap:6px;min-height:110px;position:relative;overflow:hidden}
+.mat .ty{font-size:.72em;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}.mat b{line-height:1.3}.mat .go{margin-top:auto;color:var(--sun);font-weight:700;font-size:.85em}
+.pform label{display:block;margin-bottom:12px}.pform label span{display:block;font-size:.8em;color:var(--mute);margin-bottom:6px}
+.pform input,.pform select{width:100%;height:44px;border:1px solid var(--line);border-radius:6px;padding:0 12px;background:#fff}
+.pform .ro{background:var(--bg);border-radius:6px;padding:11px 12px}
+.fgrid select{width:100%;height:32px;border:1px solid var(--line);border-radius:6px;padding:0 6px;margin-top:3px;background:#fff}
+.citem{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin-bottom:6px;font-size:.9em}
+.citem .nm{flex:1}.citem small{color:var(--mute)}
+.citem button{width:30px;height:30px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;font-weight:700}
+.citem button:disabled{opacity:.3;cursor:default}
+.warnbox{border-left:2px solid var(--sun);background:#FFF7F1;padding:10px 12px;font-size:.85em;margin:8px 0;border-radius:0 6px 6px 0}
+.timer small{font-size:.6em;color:var(--mute);font-weight:500;margin-left:4px}
+.timer.ok{color:var(--steel)}
 @media(max-width:560px){.card .title{max-width:78%}.stats{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<mask id="triT" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="90"><polygon points="50.0,6.0 5.5,84.0 94.5,84.0" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round"/><polygon points="50.0,37.2 32.2,68.4 67.8,68.4" fill="#000"/></mask>
+<mask id="triC" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="90"><rect width="100" height="90" fill="#fff"/><circle cx="50" cy="6" r="31.6" fill="#000"/><circle cx="5.5" cy="84" r="31.6" fill="#000"/><circle cx="94.5" cy="84" r="31.6" fill="#000"/></mask>
+<symbol id="triSym" viewBox="0 0 100 90"><g mask="url(#triT)" fill="currentColor"><rect width="100" height="90" mask="url(#triC)"/><circle cx="50" cy="6" r="28"/><circle cx="5.5" cy="84" r="28"/><circle cx="94.5" cy="84" r="28"/></g></symbol>
+</defs></svg>
 <div id="app"></div>
 <div id="loader" class="loader hidden"><i></i></div>
 
@@ -264,16 +313,44 @@ function call(fn) {
     return res.data;
   });
 }
-var NET = { n: 0 };
+var NET = { n: 0, state: 'ok', lastOk: 0 };
 var call0 = call;
 call = function () {
   NET.n++; if (!S.dirty) setConn('saving');
   return call0.apply(null, arguments).then(function (r) {
-    NET.n--; if (!NET.n && !S.dirty) setConn('ok'); return r;
+    NET.n--; NET.lastOk = Date.now(); if (!NET.n && !S.dirty) setConn('ok'); return r;
   }, function (e) {
-    NET.n--; setConn(/fetch|network|Failed/i.test(String(e && e.message || e)) || !navigator.onLine ? 'off' : (S.dirty ? 'saving' : 'ok')); throw e;
+    var off = /fetch|network|Failed|Load failed/i.test(String(e && e.message || e)) || !navigator.onLine;
+    if (!off) NET.lastOk = Date.now();
+    NET.n--; setConn(off ? 'off' : (S.dirty ? 'saving' : 'ok')); throw e;
   });
 };
+/* окошко «Связь с таблицами» */
+function connText(st) { return { ok: 'Связь с таблицами есть', saving: 'Сохраняю…', off: 'Нет связи — данные сохранятся, когда интернет вернётся' }[st] || ''; }
+function hhmm(ts) { var d = new Date(ts); return d.getHours() + ':' + ('0' + d.getMinutes()).slice(-2); }
+function closeConnPop() { var p = document.getElementById('connpop'); if (p) p.remove(); }
+function openConnPop(btn) {
+  closeConnPop();
+  var p = document.createElement('div'); p.id = 'connpop'; p.className = 'connpop';
+  var draw = function () {
+    p.innerHTML = '<b>' + tr('Связь с таблицами') + '</b><div class="st ' + NET.state + '">' + esc(tr(connText(NET.state))) + '</div>' +
+      '<small>' + (NET.lastOk ? tr('Последний раз: ') + hhmm(NET.lastOk) : tr('Ещё не проверяли')) + '</small>' +
+      '<button type="button" id="connAgain">' + tr('Проверить снова') + '</button>';
+    p.querySelector('#connAgain').onclick = function (e) {
+      e.stopPropagation(); this.disabled = true; this.textContent = tr('Проверяю…');
+      call('ping').then(function () { if (S.test && S.dirty) save(); }).catch(function () {}).then(draw);
+    };
+  };
+  draw(); document.body.appendChild(p);
+  var r = btn.getBoundingClientRect(), w = p.offsetWidth;
+  p.style.top = Math.min(r.bottom + 6, window.innerHeight - p.offsetHeight - 8) + 'px';
+  p.style.left = Math.max(8, Math.min(r.right - w, window.innerWidth - w - 8)) + 'px';
+}
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('[data-conn]');
+  if (b) { e.stopPropagation(); if (document.getElementById('connpop')) closeConnPop(); else openConnPop(b); return; }
+  if (!e.target.closest || !e.target.closest('#connpop')) closeConnPop();
+}, true);
 window.addEventListener('online', function () { if (!S.dirty) setConn('ok'); });
 function errText(e) { return t(String((e && e.message) || e).replace(/^Error:\s*/, '').replace(/^Exception:\s*/, '')); }
 function isSession(e) { return /SESSION/.test(errText(e)); }
@@ -286,7 +363,13 @@ var LS = {
 };
 /* ===== язык интерфейса: RU / KZ. Перевод KZ — черновой, проверить носителем языка ===== */
 var KZ = {
-  'Связь с таблицами есть': 'Кестелермен байланыс бар', 'Сохраняю…': 'Сақталуда…', 'Нет связи — данные сохранятся, когда интернет вернётся': 'Байланыс жоқ — интернет қайтқанда деректер сақталады',
+  'Связь с таблицами есть': 'Кестелермен байланыс бар', 'Связь с таблицами': 'Кестелермен байланыс', 'Проверить снова': 'Қайта тексеру', 'Проверяю…': 'Тексерілуде…', 'Последний раз: ': 'Соңғы рет: ', 'Ещё не проверяли': 'Әлі тексерілмеді',
+  'Мои тесты': 'Менің тесттерім', 'Прогресс': 'Үлгерім', 'Материалы': 'Материалдар', 'Контакты': 'Байланыстар', 'Профиль': 'Профиль',
+  'Где вы сейчас учитесь?': 'Қазір қай жерде оқып жүрсіз?', 'Учебный центр': 'Оқу орталығы', 'Инструктор (сейчас)': 'Нұсқаушы (қазір)', 'Сохранить': 'Сақтау', 'Пропустить': 'Өткізіп жіберу',
+  'Телефон': 'Телефон', 'Группа': 'Топ', 'Курс': 'Курс', 'ФИО': 'Аты-жөні', 'Сохранено': 'Сақталды', 'пройдено': 'өтілді', 'Материалов пока нет.': 'Әзірге материалдар жоқ.',
+  'Контактов пока нет. Спросите у инструктора.': 'Әзірге байланыстар жоқ. Нұсқаушыдан сұраңыз.', 'Открыть': 'Ашу', 'Общежитие': 'Жатақхана', 'Ответственный': 'Жауапты',
+  '— не выбран —': '— таңдалмаған —', 'Мой': 'Менің', 'прогресс': 'үлгерімім', 'материалы': 'материалдарым', 'контакты': 'байланыстарым', 'профиль': 'профилім',
+  'можно проходить': 'тапсыруға болады', 'Материал': 'Материал', 'Это нужно, чтобы показать вам контакты вашего учебного центра и инструктора.': 'Бұл сізге оқу орталығы мен нұсқаушының байланыстарын көрсету үшін қажет.', 'Изменить могу сам': 'Өзім өзгерте аламын', 'Только посмотреть': 'Тек қарау', 'Осталось 5 минут': '5 минут қалды', 'сдан': 'тапсырылды', 'Сохраняю…': 'Сақталуда…', 'Нет связи — данные сохранятся, когда интернет вернётся': 'Байланыс жоқ — интернет қайтқанда деректер сақталады',
 "Учебный портал": "Оқу порталы",
 "Добро": "Қош",
 "пожаловать": "келдіңіз",
@@ -391,7 +474,10 @@ function bigLabel() { return ['A+', 'A++', 'A−'][fontLvl()]; }
 setLarge(LS.get('large'));
 
 var LOGO = '<img class="logo-tri" alt="" src="data:image/png;base64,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">';
-var CONN = '<svg class="conn" id="conn" viewBox="0 0 16 14"><path d="M8 0 16 14H0Z"/></svg>';
+/* фирменный знак (форма как в гайдбуке): цвет задаётся через color */
+function TRI(cls) { return '<svg class="' + (cls || '') + '" viewBox="0 0 100 90" aria-hidden="true"><use href="#triSym"/></svg>'; }
+/* значок связи: нажимаешь — окошко «Связь с таблицами» */
+var CONN = '<button type="button" class="connbtn" data-conn aria-label="Связь с таблицами">' + TRI('conn') + '</button>';
 
 /* ===== вход ===== */
 function showLogin(msg) {
@@ -400,7 +486,7 @@ function showLogin(msg) {
   var lang = LS.get('lang') || 'RU';
   UI = lang;
   app.innerHTML =
-    '<div class="login"><div class="box">' +
+    '<div class="login wmbg"><div class="box">' +
     '<div class="logo">' + LOGO + '<span>' + t('Учебный портал') + ' <b>ПРОСТАФ</b></span></div>' +
     '<h1>' + t('Добро') + ' <em>' + t('пожаловать') + '</em></h1>' +
     '<p class="about">' + t('Здесь вы проходите тесты курса и видите свои результаты. Ответы сохраняются автоматически — если связь пропадёт, ничего не потеряется.') + '</p>' +
@@ -476,7 +562,7 @@ function loadHome() {
   stopTimers();
   busy(true);
   return call('getHome', S.token).then(function (h) {
-    busy(false); S.home = h; UI = h.role === 'student' ? (h.lang || 'RU') : 'RU';
+    busy(false); S.home = h; S.cab = null; UI = h.role === 'student' ? (h.lang || 'RU') : 'RU';
     if (h.role === 'student') renderHome(h); else renderStaff(h);
   }).catch(handle);
 }
@@ -494,22 +580,48 @@ function bindTop() {
   };
 }
 
+/* ===== кабинет слушателя: Мои тесты · Прогресс · Материалы · Контакты · Профиль ===== */
+var CHECK_IC = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+var CLOCK_IC = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg>';
+function stuNav(active) {
+  var items = [['tests', 'Мои тесты'], ['progress', 'Прогресс'], ['mats', 'Материалы'], ['contacts', 'Контакты'], ['profile', 'Профиль']];
+  return '<div class="snav">' + items.map(function (i) { return '<button class="' + (active === i[0] ? 'on' : '') + '" data-stab="' + i[0] + '">' + esc(tr(i[1])) + '</button>'; }).join('') + '</div>';
+}
+function bindStuNav() {
+  app.querySelectorAll('[data-stab]').forEach(function (b) { b.onclick = function () { openStuTab(b.dataset.stab); }; });
+}
+function openStuTab(tab) {
+  S.stab = tab;
+  if (tab === 'tests') return renderHome(S.home);
+  if (S.cab) return renderStuTab();
+  busy(true);
+  call('getStudentCabinet', S.token).then(function (c) { busy(false); S.cab = c; renderStuTab(); }).catch(handle);
+}
+function cardImgHtml(h, src) {
+  var sz = h.iconSize || 150, out = h.iconOut || 30;
+  return '<img alt="" src="' + src + '" style="width:' + sz + 'px;right:-' + out + 'px;bottom:-' + out + 'px">';
+}
 function renderHome(h) {
+  S.stab = 'tests';
   var cards = h.tests.map(function (t) {
-    var meta = [t.kind, t.minutes ? t.minutes + ' ' + tr('мин') : '', t.date ? tr('сдан') + ' ' + t.date : '', t.due && !t.date ? tr('срок') + ' ' + t.due : ''].filter(Boolean).join(' · ');
+    var meta = [t.kind, t.minutes ? t.minutes + ' ' + tr('мин') : '', t.due && !t.date ? tr('срок') + ' ' + t.due : ''].filter(Boolean).join(' · ');
     var st = t.isNew ? '<span class="new"><i></i>' + tr('новое') + '</span>' : esc(tStatus(t.status));
     if (t.state === 'continue') st = '<span class="new"><i></i>' + esc(tStatus(t.status)) + '</span>';
-    return '<button class="card ' + t.state + '" data-id="' + esc(t.id) + '">' +
-      '<span><span class="tag' + (t.state === 'checked' ? '' : '') + '">' + tr('Тест') + '</span></span>' +
+    if (t.state === 'checked') st = esc(tr('сдан') + (t.date ? ' ' + t.date : '') + (t.score !== '' && t.score != null && !t.hideScore ? ' · ' + Math.round(t.score) + '%' : ''));
+    if (t.state === 'review') st = esc(tr('на проверке') + (t.date ? ' · ' + t.date : ''));
+    var ic = t.state === 'checked' ? '<span class="done-ic" title="' + tr('проверен') + '">' + CHECK_IC + '</span>' : t.state === 'review' ? '<span class="done-ic" title="' + tr('на проверке') + '">' + CLOCK_IC + '</span>' : '';
+    var pic = t.img || h.icon;
+    return '<button class="card ' + t.state + '" data-id="' + esc(t.id) + '">' + ic +
+      '<span><span class="tag">' + tr('Тест') + '</span></span>' +
       '<div class="title">' + esc(t.title) + '</div><div class="meta">' + esc(meta) + '</div>' +
       '<div class="status">' + st + '</div>' +
-      (h.iconData ? '<img alt="" src="' + h.iconData + '">' : '') + '</button>';
+      (pic && IMG[pic] ? cardImgHtml(h, IMG[pic]) : (pic ? '' : TRI('wm'))) + '</button>';
   }).join('');
-  app.innerHTML = topBar(h.name, [h.group, h.courseTitle].filter(Boolean).join(' · ')) +
+  app.innerHTML = topBar(h.name, [h.group, h.courseTitle].filter(Boolean).join(' · ')) + stuNav('tests') +
     '<div class="wrap"><h1>' + t('Мои') + ' <em>' + t('тесты') + '</em></h1>' +
-    (cards ? '<div class="grid">' + cards + '</div>' : '<div class="empty">' + t('Тестов пока нет. Инструктор откроет их, когда придёт время.') + '</div>') +
+    (cards ? '<div class="grid">' + cards + '</div>' : '<div class="empty wmbg"><span>' + t('Тестов пока нет. Инструктор откроет их, когда придёт время.') + '</span></div>') +
     '</div>';
-  bindTop();
+  bindTop(); bindStuNav();
   app.querySelectorAll('.card').forEach(function (c) {
     c.onclick = function () {
       var t = h.tests.filter(function (x) { return x.id === c.dataset.id; })[0];
@@ -518,15 +630,91 @@ function renderHome(h) {
       else if (t.state === 'review') toast(tr('Тест на проверке у инструктора'));
     };
   });
-  if (h.icon && !h.iconData) {
-    call('getImage', h.icon).then(function (d) {
-      if (!d || S.home !== h) return;
-      h.iconData = d;
+  // картинки карточек: у каждого теста своя (или курса); грузим каждую один раз
+  var need = {}; h.tests.forEach(function (t) { var p = t.img || h.icon; if (p && IMG[p] === undefined) need[p] = true; });
+  Object.keys(need).forEach(function (p) {
+    IMG[p] = null;
+    call('getImage', p).then(function (d) {
+      IMG[p] = d || '';
+      if (S.home !== h || S.stab !== 'tests') return;
       app.querySelectorAll('.card').forEach(function (c) {
-        var img = document.createElement('img'); img.alt = ''; img.src = d; c.appendChild(img);
+        var t = h.tests.filter(function (x) { return x.id === c.dataset.id; })[0];
+        if (t && (t.img || h.icon) === p) { if (d) c.insertAdjacentHTML('beforeend', cardImgHtml(h, d)); else c.insertAdjacentHTML('beforeend', TRI('wm')); }
       });
-    }).catch(function () {});
+    }).catch(function () { IMG[p] = ''; });
+  });
+  if (h.survey && !LS.get('survey_' + h.id)) showSurvey(h.survey);
+}
+
+function showSurvey(sv) {
+  var opt = function (list, cur) { return '<option value="">' + tr('— не выбран —') + '</option>' + list.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (o[0] === cur ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join(''); };
+  var m = document.createElement('div'); m.className = 'modal';
+  m.innerHTML = '<div class="box pform"><h3>' + tr('Где вы сейчас учитесь?') + '</h3><p class="muted small" style="margin-top:0">' + tr('Это нужно, чтобы показать вам контакты вашего учебного центра и инструктора.') + '</p>' +
+    (sv.centers.length ? '<label><span>' + tr('Учебный центр') + '</span><select id="svC">' + opt(sv.centers, sv.center) + '</select></label>' : '') +
+    (sv.instructors.length ? '<label><span>' + tr('Инструктор (сейчас)') + '</span><select id="svI">' + opt(sv.instructors, sv.instructor) + '</select></label>' : '') +
+    '<div class="btns"><button class="btn ghost" id="svSkip">' + tr('Пропустить') + '</button><button class="btn" id="svOk">' + tr('Сохранить') + '</button></div></div>';
+  document.body.appendChild(m);
+  m.querySelector('#svSkip').onclick = function () { LS.set('survey_' + S.home.id, 1); m.remove(); };
+  m.querySelector('#svOk').onclick = function () {
+    var ch = {}, c = m.querySelector('#svC'), i = m.querySelector('#svI');
+    if (c && c.value) ch['Учебный центр (сейчас)'] = c.value;
+    if (i && i.value) ch['Инструктор (сейчас)'] = i.value;
+    LS.set('survey_' + S.home.id, 1); m.remove();
+    if (Object.keys(ch).length) call('saveStudentProfile', S.token, ch).then(function () { S.cab = null; toast(tr('Сохранено')); }).catch(handle);
+  };
+}
+
+function renderStuTab() {
+  var h = S.home, c = S.cab, tab = S.stab, body = '';
+  if (tab === 'progress') {
+    var p = c.progress, pct = p.total ? Math.round(p.done / p.total * 100) : 0;
+    body = '<h1>' + tr('Мой') + ' <em>' + tr('прогресс') + '</em></h1>' +
+      '<div class="ccard" style="border-left-color:var(--teal)"><span class="bignum">' + p.done + '</span> <span class="muted">/ ' + p.total + ' ' + tr('пройдено') + '</span><div class="pbar"><i style="width:' + pct + '%"></i></div></div>' +
+      p.tests.map(function (x) {
+        var right = x.state === 'checked' ? (x.score !== '' && x.score != null ? Math.round(x.score) + '%' : '✓') : x.state === 'review' ? tr('на проверке') : x.due ? tr('срок') + ' ' + x.due : '';
+        var sub = x.state === 'checked' || x.state === 'review' ? tr('сдан') + ' ' + x.date : tStatus(x.status) || (x.state === 'available' ? tr('можно проходить') : '');
+        return '<div class="prow"><div><div class="t">' + esc(x.title) + '</div><small>' + esc(sub) + '</small></div><div class="r">' + esc(right) + '</div></div>';
+      }).join('');
+  } else if (tab === 'mats') {
+    body = '<h1>' + tr('Мои') + ' <em>' + tr('материалы') + '</em></h1>' + (c.materials.length ? '<div class="mats">' + c.materials.map(function (m) {
+      return '<a class="mat" href="' + esc(m.url) + '" target="_blank" rel="noopener"><span class="ty">' + esc(m.type || tr('Материал')) + '</span><b>' + esc(m.title) + '</b><span class="go">' + tr('Открыть') + ' ↗</span>' + TRI('wm') + '</a>';
+    }).join('') + '</div>' : '<div class="empty wmbg"><span>' + tr('Материалов пока нет.') + '</span></div>');
+  } else if (tab === 'contacts') {
+    body = '<h1>' + tr('Мои') + ' <em>' + tr('контакты') + '</em></h1>' + (c.contacts.length ? c.contacts.map(function (x) {
+      return '<div class="ccard"><div class="k">' + esc(tr(x.kind)) + '</div><div class="n">' + esc(x.name) + '</div>' +
+        (x.addr ? '<div>' + esc(x.addr) + '</div>' : '') + (x.who ? '<div class="muted small">' + tr('Ответственный') + ': ' + esc(x.who) + '</div>' : '') +
+        (x.phone ? '<div style="margin-top:6px"><a href="tel:' + esc(x.phone.replace(/[^\d+]/g, '')) + '">' + esc(x.phone) + '</a></div>' : '') + '</div>';
+    }).join('') : '<div class="empty wmbg"><span>' + tr('Контактов пока нет. Спросите у инструктора.') + '</span></div>');
+  } else {
+    var pr = c.profile;
+    var opt = function (list, cur) { return '<option value="">' + tr('— не выбран —') + '</option>' + list.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (o[0] === cur ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join(''); };
+    body = '<h1>' + tr('Мой') + ' <em>' + tr('профиль') + '</em></h1><div class="pform" style="max-width:520px">' +
+      '<p class="lbl">' + tr('Только посмотреть') + '</p>' +
+      '<label><span>' + tr('ФИО') + '</span><div class="ro">' + esc(pr.fio) + '</div></label>' +
+      '<label><span>' + tr('Группа') + ' · ' + tr('Курс') + '</span><div class="ro">' + esc([pr.group, pr.course].filter(Boolean).join(' · ')) + '</div></label>' +
+      '<p class="lbl">' + tr('Изменить могу сам') + '</p>' +
+      '<label><span>' + tr('Телефон') + '</span><input id="prPhone" inputmode="tel" value="' + esc(pr.phone) + '"></label>' +
+      '<label><span>' + tr('Язык теста') + '</span><select id="prLang"><option value="RU"' + (pr.lang !== 'KZ' ? ' selected' : '') + '>Русский</option><option value="KZ"' + (pr.lang === 'KZ' ? ' selected' : '') + '>Қазақша</option></select></label>' +
+      (pr.centers.length ? '<label><span>' + tr('Учебный центр') + '</span><select id="prC">' + opt(pr.centers, pr.center) + '</select></label>' : '') +
+      (pr.instructors.length ? '<label><span>' + tr('Инструктор (сейчас)') + '</span><select id="prI">' + opt(pr.instructors, pr.instructor) + '</select></label>' : '') +
+      '<button class="btn" id="prSave" style="width:100%">' + tr('Сохранить') + '</button></div>';
   }
+  app.innerHTML = topBar(h.name, [h.group, h.courseTitle].filter(Boolean).join(' · ')) + stuNav(tab) + '<div class="wrap">' + body + '</div>';
+  bindTop(); bindStuNav();
+  var sv = $('#prSave');
+  if (sv) sv.onclick = function () {
+    var ch = { 'Телефон': $('#prPhone').value, 'Язык теста': $('#prLang').value };
+    if ($('#prC')) ch['Учебный центр (сейчас)'] = $('#prC').value;
+    if ($('#prI')) ch['Инструктор (сейчас)'] = $('#prI').value;
+    busy(true);
+    call('saveStudentProfile', S.token, ch).then(function (r) {
+      busy(false); toast(tr('Сохранено'));
+      var langChanged = r.lang && r.lang !== UI;
+      S.cab = null; LS.set('lang', r.lang);
+      if (langChanged) { UI = r.lang; S.home.lang = r.lang; }
+      openStuTab('profile');
+    }).catch(handle);
+  };
 }
 
 /* ===== кабинет инструктора / администратора ===== */
@@ -656,7 +844,7 @@ function renderAnswerCard(a) {
 
 /* ===== люди и доступы ===== */
 var P = { kind: 's', data: {}, q: '', sort: null, excl: {}, hide: {}, extra: {}, sel: {}, open: null, sub: 'overview', detail: null, pop: '', tip: '', editing: false };
-var P_KINDS = [['s', 'Слушатели', 'все группы'], ['g', 'Группы', 'коды и даты'], ['i', 'Инструкторы', 'все центры'], ['c', 'Материалы и курсы', 'курсы, тесты, банки']];
+var P_KINDS = [['s', 'Слушатели', 'все группы'], ['g', 'Группы', 'коды и даты'], ['i', 'Инструкторы', 'все центры'], ['k', 'Курсы', 'состав и статус'], ['m', 'Материалы', 'тесты, файлы, банки']];
 var P_TIPS = {
   page: ['Что это за раздел', 'Здесь все люди и материалы портала в одном виде. Сверху выбираете, что смотреть. Список можно искать, сортировать и фильтровать по любой колонке — как в Excel. Нажмите на строку, чтобы раскрыть подробности. Отметьте несколько строк галочками — появится панель действий для всех сразу.'],
   cols: ['Откуда берутся колонки', 'Колонки — это столбцы листа в Google-таблице. Чтобы хранить что-то новое (например, размер спецодежды или объект), допишите столбец в конец листа «Слушатели» или «Инструкторы». Портал увидит его сам — включите его здесь галочкой. Старые столбцы не удаляйте и не переименовывайте.'],
@@ -705,7 +893,7 @@ function norm(s) { return String(s || '').toLowerCase().replace(/ё/g, 'е'); }
 function badgeCls(v) {
   v = norm(v);
   if (/учится|идёт|идет|активен|опубликован|подключ|проверен|доступен/.test(v)) return 'b-ok';
-  if (/отстаёт|черновик|командиров|нет ссылки|на проверке/.test(v)) return 'b-warn';
+  if (/отстаёт|черновик|командиров|нет ссылки|на проверке|нет кода|нет id/.test(v)) return 'b-warn';
   return 'b-mute';
 }
 
@@ -736,7 +924,7 @@ function renderPeople() {
     var isOpen = P.open === r.id;
     var tds = cols.map(function (c, i) {
       var v = pVal(r, c[0]);
-      var isSt = c[1] === 'Статус' || c[0] === '_status' || c[0] === '_tg';
+      var isSt = c[1] === 'Статус' || c[0] === '_status' || c[0] === '_tg' || (c[0] === '_code' && v === 'нет кода');
       var num = /^[\d.,]+%?$/.test(String(v));
       return '<td data-open="' + esc(r.id) + '" class="' + (num ? 'num' : '') + '">' + (isSt ? '<span class="badge ' + badgeCls(v) + '">' + esc(v || '—') + '</span>' : '<div class="' + (i === 0 ? 'b' : '') + '">' + esc(v) + '</div>' + (i === 0 && r.sub ? '<small>' + esc(r.sub) + '</small>' : '')) + '</td>';
     }).join('');
@@ -748,14 +936,15 @@ function renderPeople() {
     d.cols.map(function (c) { return '<label><input type="checkbox" data-hide="' + esc(c[0]) + '"' + ((P.hide[P.kind] || {})[c[0]] ? '' : ' checked') + '> ' + esc(c[1]) + '</label>'; }).join('') +
     d.extra.map(function (k) { return '<label><input type="checkbox" data-extra="' + esc(k) + '"' + ((P.extra[P.kind] || {})[k] ? ' checked' : '') + '> ' + esc(k === '_id' ? 'ID' : k) + ' <small>из таблицы</small></label>'; }).join('') + '</div>' : '';
   var expPop = P.pop === 'exp' ? '<div class="pop exppop"><b>Формат ' + tipBtn('exp') + '</b>' + tipBox('exp') + '<button data-export="xlsx">Файл Excel (.xlsx)</button><button data-export="gsheet">Google-таблица</button></div>' : '';
-  var addLbl = { s: '+ Слушатель', g: '+ Группа', i: '+ Инструктор', c: '' }[P.kind];
+  var addLbl = { s: '+ Слушатель', g: d.canCreateGroup ? '+ Группа' : '', i: '+ Инструктор', k: '', m: '' }[P.kind];
   var acts = {
     s: [['assign', 'Назначить →'], ['group', 'Сменить группу'], ['retake', 'Разрешить пересдачу'], ['status', 'Статус'], ['export', 'Выгрузить выбранных']],
     g: [['assign', 'Назначить →'], ['export', 'Выгрузить выбранных']],
     i: [['assign', 'Дать доступ к блокам →'], ['perm', 'Выдать / снять право'], ['export', 'Выгрузить выбранных']],
-    c: [['assign', 'Назначить →'], ['export', 'Выгрузить выбранных']]
+    k: [['assign', 'Назначить →'], ['export', 'Выгрузить выбранных']],
+    m: [['assign', 'Назначить →'], ['export', 'Выгрузить выбранных']]
   }[P.kind];
-  if (h.role === 'admin' && P.kind !== 'c') acts = acts.concat([['del', 'Удалить…']]);
+  if (h.role === 'admin' && P.kind !== 'k' && P.kind !== 'm') acts = acts.concat([['del', 'Удалить…']]);
 
   app.innerHTML = topBar(h.name || '', h.role === 'admin' ? 'Администратор' : 'Инструктор') + staffNav('people', h.pending) +
     '<div class="wrap wide"><h1>Люди <em>и доступы</em> ' + tipBtn('page') + '</h1>' + tipBox('page') +
@@ -772,16 +961,27 @@ function renderPeople() {
 
 function renderDetail(d) {
   var D = P.detail;
-  var subs = P.kind === 'c' ? [['overview', 'Обзор'], ['assigned', 'Назначено'], ['access', 'Кто работает'], ['history', 'История']] : P.kind === 'g' ? [['overview', 'Обзор'], ['assigned', 'Назначено'], ['access', 'Слушатели'], ['history', 'История']] : [['overview', 'Обзор'], ['assigned', 'Назначено'], ['access', 'Доступы'], ['history', 'История']];
-  var tabs = '<div class="dtabs">' + subs.map(function (s) { return '<button data-sub="' + s[0] + '" class="' + (P.sub === s[0] ? 'on' : '') + '">' + s[1] + '</button>'; }).join('') + (P.kind !== 'c' || !/^bank:/.test(P.open) ? '<button class="dassign" id="dAssign">Назначить →</button>' : '') + '</div>';
+  var subs = P.kind === 'k' ? [['overview', 'Обзор'], ['items', 'Состав'], ['assigned', 'Назначено'], ['access', 'Кто работает'], ['history', 'История']]
+    : P.kind === 'm' ? [['overview', 'Обзор'], ['assigned', 'Назначено'], ['access', 'Кто работает'], ['history', 'История']]
+    : P.kind === 'g' ? [['overview', 'Обзор'], ['assigned', 'Назначено'], ['access', 'Слушатели'], ['history', 'История']] : [['overview', 'Обзор'], ['assigned', 'Назначено'], ['access', 'Доступы'], ['history', 'История']];
+  var tabs = '<div class="dtabs">' + subs.map(function (s) { return '<button data-sub="' + s[0] + '" class="' + (P.sub === s[0] ? 'on' : '') + '">' + s[1] + '</button>'; }).join('') + (!/^bank:/.test(P.open) && P.open !== 'course:' ? '<button class="dassign" id="dAssign">Назначить →</button>' : '') + '</div>';
   if (!D || D.id !== P.open) return tabs + '<div class="muted small" style="padding:12px">загружаю…</div>';
   var html = '';
+  var warn = P.kind === 'k' ? (D.draft ? '<div class="warnbox">Курс в черновике — слушатели его не видят, даже если он назначен. Чтобы опубликовать: лист «Курсы» → «Статус» → Опубликован.</div>' : '') +
+    (D.noCode ? '<div class="warnbox">У курса нет кода — группу по нему создать нельзя. Впишите буквы в лист «Курсы» → «Код курса» (например ВЫС).</div>' : '') : '';
   if (P.sub === 'overview') {
     var canEdit = (P.kind === 's' || P.kind === 'g') || (P.kind === 'i' && d.canEdit);
-    html = '<div class="fgrid">' + D.fields.map(function (f) {
-      return '<div><small>' + esc(f.k) + '</small>' + (P.editing && f.edit ? '<input data-edit="' + esc(f.k) + '" value="' + esc(f.v) + '">' : '<span>' + esc(f.v || '—') + '</span>') + '</div>';
+    html = warn + '<div class="fgrid">' + D.fields.map(function (f) {
+      var ctl;
+      if (P.editing && f.edit && f.opts) ctl = '<select data-edit="' + esc(f.k) + '">' + f.opts.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (o[0] === f.v ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select>';
+      else if (P.editing && f.edit && f.date) ctl = '<input type="date" data-edit="' + esc(f.k) + '" data-orig="' + esc(toIso(f.v)) + '" value="' + esc(toIso(f.v)) + '">';
+      else if (P.editing && f.edit) ctl = '<input data-edit="' + esc(f.k) + '" value="' + esc(f.v) + '">';
+      else ctl = '<span>' + esc(f.v || '—') + '</span>';
+      return '<div><small>' + esc(f.k) + '</small>' + ctl + '</div>';
     }).join('') + '</div>' +
       (canEdit ? '<div class="drow-acts">' + (P.editing ? '<button class="btn ghost" id="pcancel">Отмена</button><button class="btn" id="psave">Сохранить</button>' : '<button class="chipb" id="pedit">Изменить</button>') + '</div>' : '');
+  } else if (P.sub === 'items') {
+    html = warn + renderItems(D, d);
   } else if (P.sub === 'assigned') {
     html = dTable(['Что', 'Как', 'Статус', 'Результат', ''], D.assigned.map(function (a) { return [esc(a.name), esc(a.type), '<span class="badge ' + badgeCls(a.status) + '">' + esc(a.status || '—') + '</span>', a.score === '' ? '—' : esc(a.score + (typeof a.score === 'number' ? '%' : '')), a.assignId ? '<button class="linkbtn" data-cancel="' + esc(a.assignId) + '">отменить</button>' : '']; }), 'Пока ничего не назначено.', true);
   } else if (P.sub === 'access') {
@@ -796,6 +996,34 @@ function renderDetail(d) {
   }
   return tabs + '<div class="dbody">' + html + '</div>';
 }
+/* дата из таблицы (14.12.2026) → для календарика (2026-12-14) */
+function toIso(v) { var m = String(v || '').match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/); return m ? m[3] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[1]).slice(-2) : ''; }
+
+/* состав курса: кубики по порядку, ↑↓, убрать, добавить */
+function renderItems(D, d) {
+  var can = d.canCourse;
+  if (!P.items || P.items.id !== D.id || (P.items.src !== D && !P.items.dirty)) P.items = { id: D.id, src: D, list: D.items.slice(), dirty: false, adding: false, q: '' };
+  var L = P.items.list;
+  var rows = L.map(function (x, i) {
+    return '<div class="citem"><span class="badge ' + (x.type === 'Материал' ? 'b-mute' : 'b-ok') + '">' + esc(x.type) + '</span><span class="nm">' + esc(x.name) +
+      (x.course && x.own ? '' : x.course ? ' <small>· из курса «' + esc(x.course) + '»</small>' : '') + (x.own ? ' <small>· свой тест курса</small>' : '') + '</span>' +
+      (can ? '<button data-mv="' + i + ':-1"' + (i ? '' : ' disabled') + ' aria-label="Выше">↑</button><button data-mv="' + i + ':1"' + (i < L.length - 1 ? '' : ' disabled') + ' aria-label="Ниже">↓</button>' +
+        '<button data-rm="' + i + '"' + (x.own ? ' disabled title="Этот тест привязан к курсу в листе «Тесты» → «Курс». Чтобы убрать — поменяйте там курс."' : '') + ' aria-label="Убрать">✕</button>' : '') + '</div>';
+  }).join('') || '<div class="muted small" style="padding:8px 0">В курсе пока нет кубиков.</div>';
+  var add = '';
+  if (can && P.items.adding) {
+    var have = {}; L.forEach(function (x) { have[x.key] = 1; });
+    var q = norm(P.items.q);
+    add = '<div class="acol" style="margin-top:8px;max-height:280px"><b>Добавить в курс</b><input id="ciq" placeholder="Найти тест или материал" value="' + esc(P.items.q) + '" style="height:34px;border:1px solid var(--line);border-radius:6px;padding:0 8px">' +
+      D.allCubes.filter(function (c) { return !have[c.key] && (!q || norm(c.name + ' ' + c.course).indexOf(q) >= 0); }).slice(0, 80).map(function (c) {
+        return '<label><input type="checkbox" data-cadd="' + esc(c.key) + '"> <span>' + esc(c.name) + '</span><small>' + esc(c.type + (c.course ? ' · ' + c.course : '')) + '</small></label>';
+      }).join('') + '</div>';
+  }
+  return '<div class="muted small" style="margin-bottom:8px">Порядок здесь = порядок у слушателя. Один тест или материал может стоять в нескольких курсах.</div>' + rows + add +
+    (can ? '<div class="drow-acts">' + (P.items.adding ? '' : '<button class="chipb" id="ciAdd">+ Добавить кубик</button>') + (P.items.dirty ? '<button class="btn ghost" id="ciCancel">Отмена</button><button class="btn" id="ciSave">Сохранить состав</button>' : '') + '</div>'
+      : '<div class="muted small">Менять состав может администратор или инструктор с правом «Настройки тестов».</div>');
+}
+
 function dTable(head, rows, empty, raw) {
   if (!rows.length) return '<div class="muted small" style="padding:10px 0">' + empty + '</div>';
   return '<table class="dt"><thead><tr>' + head.map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr></thead><tbody>' +
@@ -825,16 +1053,41 @@ function bindPeople(rows) {
   app.querySelectorAll('[data-open]').forEach(function (td) { td.onclick = function () {
     var id = td.dataset.open; P.editing = false;
     if (P.open === id) { P.open = null; renderPeople(); return; }
-    P.open = id; P.sub = 'overview'; renderPeople(); loadDetail(id);
+    P.open = id; P.sub = 'overview'; P.items = null; renderPeople(); loadDetail(id);
   }; });
   app.querySelectorAll('[data-sub]').forEach(function (b) { b.onclick = function () { P.sub = b.dataset.sub; P.editing = false; renderPeople(); }; });
   var ed = $('#pedit'); if (ed) ed.onclick = function () { P.editing = true; renderPeople(); };
   var cc = $('#pcancel'); if (cc) cc.onclick = function () { P.editing = false; renderPeople(); };
   var sv = $('#psave'); if (sv) sv.onclick = function () {
-    var ch = {}; app.querySelectorAll('[data-edit]').forEach(function (i) { var f = P.detail.fields.filter(function (x) { return x.k === i.dataset.edit; })[0]; if (f && f.v !== i.value) ch[i.dataset.edit] = i.value; });
+    var ch = {}; app.querySelectorAll('[data-edit]').forEach(function (i) {
+      var f = P.detail.fields.filter(function (x) { return x.k === i.dataset.edit; })[0]; if (!f) return;
+      var was = i.dataset.orig !== undefined ? i.dataset.orig : f.v;
+      if (was !== i.value) ch[i.dataset.edit] = i.value;
+    });
     if (!Object.keys(ch).length) { P.editing = false; renderPeople(); return; }
     busy(true);
     call('savePerson', S.token, P.kind, P.open, ch).then(function () { busy(false); toast('Сохранено'); P.editing = false; var id = P.open; reloadPeopleKeep(id); }).catch(handle);
+  };
+  // состав курса
+  var PI = P.items;
+  app.querySelectorAll('[data-mv]').forEach(function (b) { b.onclick = function () {
+    var a = b.dataset.mv.split(':'), i = +a[0], j = i + (+a[1]), L = PI.list, x = L[i]; L[i] = L[j]; L[j] = x; PI.dirty = true; renderPeople();
+  }; });
+  app.querySelectorAll('[data-rm]').forEach(function (b) { b.onclick = function () { PI.list.splice(+b.dataset.rm, 1); PI.dirty = true; renderPeople(); }; });
+  var ca = $('#ciAdd'); if (ca) ca.onclick = function () { PI.adding = true; renderPeople(); var q = $('#ciq'); if (q) q.focus(); };
+  app.querySelectorAll('[data-cadd]').forEach(function (c) { c.onchange = function () {
+    var cube = P.detail.allCubes.filter(function (x) { return x.key === c.dataset.cadd; })[0];
+    if (cube) { PI.list.push({ key: cube.key, name: cube.name, type: cube.type, course: cube.course }); PI.dirty = true; }
+    renderPeople(); var q = $('#ciq'); if (q) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
+  }; });
+  var ciq = $('#ciq'); if (ciq) { var ct; ciq.oninput = function () { var v = ciq.value; clearTimeout(ct); ct = setTimeout(function () { PI.q = v; renderPeople(); var e = $('#ciq'); e.focus(); e.setSelectionRange(v.length, v.length); }, 300); }; }
+  var cc2 = $('#ciCancel'); if (cc2) cc2.onclick = function () { P.items = null; renderPeople(); };
+  var cs = $('#ciSave'); if (cs) cs.onclick = function () {
+    busy(true);
+    call('saveCourseItems', S.token, P.open.replace(/^course:/, ''), PI.list.map(function (x) { return { key: x.key, module: x.module || '' }; })).then(function () {
+      busy(false); toast('Состав курса сохранён'); P.items = null; var id = P.open; P.sub = 'items';
+      call('getPeople', S.token, 'k').then(function (dd) { P.data.k = dd; P.open = id; renderPeople(); loadDetail(id); }).catch(handle);
+    }).catch(handle);
   };
   app.querySelectorAll('[data-perm]').forEach(function (c) { c.onchange = function () {
     busy(true); call('bulkPeople', S.token, 'i', [P.open], 'perm', { perm: c.dataset.perm, on: c.checked }).then(function () { busy(false); toast('Право обновлено'); }).catch(handle);
@@ -914,7 +1167,7 @@ function preFor(ids) {
   if (P.kind === 's') return { to: ids.map(function (i) { return 'student:' + i; }) };
   if (P.kind === 'g') return { to: ids.map(function (i) { return 'group:' + i; }) };
   if (P.kind === 'i') return { to: ids.map(function (i) { return 'instructor:' + i; }) };
-  return { what: ids.filter(function (i) { return !/^bank:/.test(i); }) };
+  return { what: ids.filter(function (i) { return !/^bank:/.test(i) && i !== 'course:'; }) };
 }
 
 function addPersonForm() {
@@ -999,7 +1252,7 @@ function renderAssign() {
   var body = '';
   if (A.step === 1) {
     body = '<h3>Что назначаем ' + aTip('what') + '</h3><div class="alist">' + (o.items.map(function (it) {
-      return '<label class="aitem lvl' + it.lvl + (A.what[it.id] ? ' on' : '') + '"><input type="checkbox" data-what="' + esc(it.id) + '"' + (A.what[it.id] ? ' checked' : '') + '><span class="badge ' + (it.type === 'Курс' ? 'b-mute' : 'b-ok') + '">' + esc(it.type) + '</span><span>' + esc(it.name) + '</span></label>';
+      return '<label class="aitem lvl' + it.lvl + (A.what[it.id] ? ' on' : '') + '"><input type="checkbox" data-what="' + esc(it.id) + '"' + (A.what[it.id] ? ' checked' : '') + '><span class="badge ' + (it.type === 'Курс' ? 'b-mute' : 'b-ok') + '">' + esc(it.type) + '</span><span>' + esc(it.name) + '</span>' + (it.draft ? ' <span class="badge b-warn">черновик</span>' : '') + '</label>';
     }).join('') || '<div class="empty">Нет доступных курсов и тестов.</div>') + '</div>';
   } else if (A.step === 2) {
     var q = norm(A.q);
@@ -1019,6 +1272,7 @@ function renderAssign() {
     var people = 0; Object.keys(A.to).forEach(function (k) { if (!A.to[k]) return; if (k.indexOf('group:') === 0) { var g = o.groups.filter(function (x) { return 'group:' + x.id === k; })[0]; people += g ? g.n : 0; } else if (k.indexOf('student:') === 0) people++; });
     body = '<h3>Проверьте и подтвердите</h3><div class="asum"><div><span class="num">' + whatN + '</span><small>что назначается</small></div><div><span class="num">' + toN + '</span><small>кому (≈ ' + people + ' слушателей)</small></div><div><span class="num">' + esc(A.due ? A.due.split('-').reverse().slice(0, 2).join('.') : '—') + '</span><small>срок</small></div></div>' +
       '<ul class="alistsum">' + Object.keys(A.what).filter(function (k) { return A.what[k]; }).map(function (k) { var it = o.items.filter(function (x) { return x.id === k; })[0]; return '<li>' + esc(it ? it.type + ' · ' + it.name : k) + '</li>'; }).join('') + '</ul>' +
+      (Object.keys(A.what).some(function (k) { var it = o.items.filter(function (x) { return x.id === k; })[0]; return A.what[k] && it && it.draft; }) ? '<div class="warnbox">Курс в черновике — слушатели увидят его после публикации (лист «Курсы» → «Статус» → Опубликован).</div>' : '') +
       '<button class="btn sun" id="aGo"' + (whatN && toN ? '' : ' disabled') + '>Назначить</button>' + (!whatN || !toN ? '<p class="err">Выберите, что и кому назначить.</p>' : '');
   }
   box.innerHTML = '<div class="box abox"><div class="ahead"><b>НАЗНАЧИТЬ</b><button class="linkbtn" id="aClose">закрыть ✕</button></div><div class="asteps">' + steps + '</div><div class="abody">' + body + '</div>' +
@@ -1058,7 +1312,10 @@ function addGroupForm() {
   idIn.oninput = function () { touched = true; };
   var sug = function () {
     if (touched) return;
-    call('suggestGroupCode', S.token, m.querySelector('[name="Курс"]').value, m.querySelector('[name="Дата начала"]').value).then(function (c) { if (!touched) idIn.value = c; }).catch(function () {});
+    call('suggestGroupCode', S.token, m.querySelector('[name="Курс"]').value, m.querySelector('[name="Дата начала"]').value).then(function (c) {
+      if (touched) return; idIn.value = c;
+      m.querySelector('.err').textContent = c ? '' : 'У этого курса нет кода — впишите буквы в лист «Курсы» → «Код курса», потом создайте группу.';
+    }).catch(function () {});
   };
   m.querySelector('[name="Курс"]').onchange = sug; m.querySelector('[name="Дата начала"]').onchange = sug; sug();
   m.querySelector('[data-x]').onclick = function () { m.remove(); };
@@ -1100,7 +1357,8 @@ function beginTest(t) {
   }
   renderTest();
   S.saveId = setInterval(function () { save(); }, 30000);
-  if (t.endsAt) { tick(); S.timerId = setInterval(tick, 1000); }
+  S.warned5 = false;
+  tick(); S.timerId = setInterval(tick, 1000);
 }
 
 function stopTimers() {
@@ -1199,11 +1457,13 @@ function markDirty() {
   LS.set('att_' + S.test.attemptId, { answers: S.answers, flags: S.flags });
 }
 function setConn(state) {
-  var t = { ok: 'Связь с таблицами есть', saving: 'Сохраняю…', off: 'Нет связи — данные сохранятся, когда интернет вернётся' }[state] || '';
+  NET.state = state;
+  var t = connText(state);
   Array.prototype.forEach.call(document.querySelectorAll('.conn'), function (c) {
     c.setAttribute('class', 'conn' + (state === 'ok' ? '' : ' ' + state));
-    c.setAttribute('title', tr(t)); c.setAttribute('aria-label', tr(t));
   });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-conn]'), function (b) { b.title = tr(t); });
+  var p = document.getElementById('connpop'); if (p) { var st = p.querySelector('.st'); if (st) { st.className = 'st ' + state; st.textContent = tr(t); } }
 }
 
 var saving = null;
@@ -1230,12 +1490,21 @@ window.addEventListener('online', function () { if (S.test) save(); });
 window.addEventListener('offline', function () { setConn('off'); });
 document.addEventListener('visibilitychange', function () { if (document.hidden && S.test) save(); });
 
+/* таймер идёт вперёд с 0:00. Если у теста есть лимит — рядом «из 90:00», за 5 минут до конца цифры оранжевые */
+function mmss(ms) { var m = Math.floor(ms / 60000), s = Math.floor(ms / 1000) % 60; return m + ':' + (s < 10 ? '0' : '') + s; }
 function tick() {
-  var el = document.getElementById('timer'); if (!S.test || !S.test.endsAt) { if (el) el.textContent = ''; return; }
-  var left = Math.max(0, S.test.endsAt - (Date.now() + S.offset));
-  var m = Math.floor(left / 60000), s = Math.floor(left / 1000) % 60;
-  if (el) el.textContent = m + ':' + (s < 10 ? '0' : '') + s;
-  if (left <= 0 && S.timerId) { clearInterval(S.timerId); S.timerId = null; toast(tr('Время вышло')); doFinish(); }
+  var el = document.getElementById('timer'); if (!S.test) { if (el) el.textContent = ''; return; }
+  var now = Date.now() + S.offset, t = S.test;
+  var start = t.startedAt || (t.endsAt ? t.endsAt - t.limitMin * 60000 : now);
+  var gone = Math.max(0, now - start);
+  var left = t.endsAt ? t.endsAt - now : Infinity;
+  if (t.endsAt && gone > t.endsAt - start) gone = t.endsAt - start;
+  if (el) {
+    el.innerHTML = mmss(gone) + (t.endsAt ? '<small>' + tr('из') + ' ' + mmss(t.endsAt - start) + '</small>' : '');
+    el.className = 'timer num' + (t.endsAt && left <= 300000 ? '' : ' ok');
+  }
+  if (t.endsAt && left <= 300000 && left > 0 && !S.warned5) { S.warned5 = true; toast(tr('Осталось 5 минут')); }
+  if (t.endsAt && left <= 0 && S.timerId) { clearInterval(S.timerId); S.timerId = null; toast(tr('Время вышло')); doFinish(); }
 }
 
 function confirmFinish() {

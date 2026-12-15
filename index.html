@@ -308,6 +308,14 @@ table.dt td{padding:8px 10px;border-top:1px solid #F0F0F0;cursor:default}
 .rtable td{padding:6px 8px;border-top:1px solid #F0F0F0}.rtable select,.rtable input{height:34px;border:1px solid var(--line);border-radius:6px;padding:0 6px;background:#fff;max-width:200px}
 .rtable td.short{color:var(--sun);font-weight:700}.rtable td.okc{color:#00706B}
 .rsum{margin:10px 0 4px}
+.fsecs{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px 24px}
+.fsec .lbl{margin:0 0 6px}.frow{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid #F0F0F0;font-size:.92em}
+.frow.top{align-items:flex-start}.frow .fk{color:#5F5F5F;flex:1}.frow .fv{flex:1;text-align:right;font-weight:500}
+.frow .fv select,.frow .fv input{width:100%;height:34px;border:1px solid var(--line);border-radius:6px;padding:0 8px;background:#fff;text-align:left}
+.frow .fv .multi{text-align:left}.yn{color:var(--mute);font-weight:500}.yn.y{color:#00706B}
+table.dt tr.click{cursor:pointer}table.dt tr.click:hover td{background:#FAFAFA}
+.simple{display:flex;gap:16px;flex-wrap:wrap}.simple label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:.9em}.simple small{font-weight:400;color:var(--mute)}
+.simple input{width:120px;height:40px;border:1px solid var(--line);border-radius:6px;padding:0 10px}.simple .short{color:var(--sun);font-weight:700}.simple .okc{color:#00706B}
 .chipb.add{background:var(--steel);color:#fff}
 .tiles.t4{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}.tile{cursor:default}button.tile{cursor:pointer;font:inherit;color:inherit}
 .tile b{font-size:.92em}
@@ -336,6 +344,36 @@ table.dt td{padding:8px 10px;border-top:1px solid #F0F0F0;cursor:default}
 .mic{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center}.mic img{max-width:100%;max-height:100%}.mic svg{width:30px;height:30px;fill:none;stroke:var(--steel);stroke-width:1.5}.mic svg .o{stroke:var(--sun)}
 .cacts{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:6px}.mapbtn{border:1px solid var(--steel);border-radius:6px;padding:5px 10px;text-decoration:none;font-size:.85em}
 @media(max-width:560px){.card .title{max-width:78%}.stats{grid-template-columns:1fr}}
+
+/* волна 5в */
+.ready{border:1px solid var(--line);border-left:4px solid var(--grey,#9C9C9C);border-radius:10px;padding:12px 14px;margin:12px 0 14px;background:#fff}
+.ready.good,.ready.full{border-left-color:#2E9E6A}.ready.warn{border-left-color:#FF6700}
+.ready .rtop{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}.ready .rtop b{font-size:15px}
+.rbar{height:6px;background:#eee;border-radius:3px;overflow:hidden;margin:8px 0 10px}.rbar i{display:block;height:100%;background:#9C9C9C}
+.ready.good .rbar i,.ready.full .rbar i{background:#2E9E6A}.ready.warn .rbar i{background:#FF6700}
+.rlist{display:flex;flex-wrap:wrap;gap:6px}.rlist .ritem{width:auto;flex:0 0 auto;margin:0}.ritem.more{color:#2E9E6A;padding-left:10px}
+.ritem{border:1px solid var(--line);background:#fafafa;border-radius:16px;padding:4px 10px 4px 4px;font:inherit;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:inherit}
+.ritem[disabled]{cursor:default}.ritem:not([disabled]):hover{border-color:#3A3A3A}
+.ric{width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;background:#9C9C9C}
+.ritem.ok .ric{background:#2E9E6A}.ritem.crit .ric{background:#FF6700}.ritem.crit{border-color:#FFC9A3;background:#FFF5EE}.ritem.opt .ric{background:#fff;color:#9C9C9C;border:1px solid #9C9C9C}
+.rmini{display:inline-block;width:44px;height:5px;background:#eee;border-radius:3px;overflow:hidden;vertical-align:middle}.rmini i{display:block;height:100%;background:#FF6700}.rmini.good i{background:#7DBE9C}.rmini.full i{background:#2E9E6A}
+.frow{position:relative}.pen{border:0;background:none;cursor:pointer;color:#9C9C9C;font-size:15px;padding:2px 6px;border-radius:6px;opacity:.55}.frow:hover .pen{opacity:1}.pen:hover{background:#f0f0f0;color:#3A3A3A}.pen0{width:26px}
+.frow.inl{background:#FFF8F2;border-radius:8px}.fbtns{display:inline-flex;gap:6px;margin-left:8px}.fbtns .btn{padding:4px 10px;min-height:0}
+.picw{display:flex;flex-direction:column;align-items:center;gap:4px}.cover{width:84px;height:84px;border-radius:12px;background:#F3F3F3;display:flex;align-items:center;justify-content:center;overflow:hidden}.cover img{max-width:100%;max-height:100%}.covbtn{font-size:12px}
+.box.gal{max-width:900px;width:96vw}.gtop2{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.gtop2 input{flex:1;min-width:160px}
+.chipb{border:1px solid var(--line);background:#fff;border-radius:16px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;color:inherit;text-decoration:none}
+.gwrap{display:grid;grid-template-columns:1fr 260px;gap:14px}@media(max-width:700px){.gwrap{grid-template-columns:1fr}}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;max-height:52vh;overflow:auto;padding:2px}
+.gtile{border:2px solid transparent;background:#F6F6F6;border-radius:10px;padding:6px;cursor:pointer;font:inherit;display:flex;flex-direction:column;align-items:center;gap:4px}
+.gtile.on{border-color:#FF6700;background:#FFF5EE}.gth{width:72px;height:72px;display:flex;align-items:center;justify-content:center}.gth img{max-width:100%;max-height:100%}.gtile small{font-size:10px;word-break:break-all;color:#666}
+.gprev .card{position:relative;overflow:hidden}.sl{display:flex;align-items:center;gap:8px;font-size:13px;margin-top:8px}.sl input{flex:1}
+.res .restop{display:flex;gap:12px;align-items:center}.note{margin-top:8px;padding:8px 10px;background:#F6F6F6;border-radius:8px;font-size:14px}
+.ritemq{border:1px solid var(--line);border-left:4px solid #9C9C9C;border-radius:10px;padding:10px 12px;margin:8px 0;background:#fff}.ritemq.yes{border-left-color:#2E9E6A}.ritemq.no{border-left-color:#FF6700}
+.ritemq .qn{display:flex;gap:8px;align-items:center;margin-bottom:4px}.ritemq .rq{font-weight:600;margin-bottom:6px}.ritemq .com{margin-top:6px;background:#FFF8F2;padding:6px 8px;border-radius:6px}
+.thumbs{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:4px}.thumb{flex:0 0 auto;width:96px;height:72px;border:1px solid var(--line);border-radius:8px;background:#F3F3F3;overflow:hidden;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}.thumb img{width:100%;height:100%;object-fit:cover}
+.frow2{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);margin-top:8px;color:inherit;text-decoration:none}.frow2 .go{margin-left:auto;color:#FF6700}.ftype{font-size:11px;font-weight:700;background:#3A3A3A;color:#fff;border-radius:4px;padding:2px 6px}
+.box.big{max-width:900px;width:96vw}.bigimg{text-align:center}.bigimg img{max-width:100%;max-height:70vh}
+.nmb{font-weight:600;text-align:left}
 </style>
 </head>
 <body>
@@ -419,6 +457,12 @@ var LS = {
 };
 /* ===== язык интерфейса: RU / KZ. Перевод KZ — черновой, проверить носителем языка ===== */
 var KZ = {
+  'Назад': 'Артқа', 'не сдан': 'тапсырылмады', 'ответов': 'жауап', 'порог': 'шегі', 'попыток': 'әрекет', 'Ещё на проверке у инструктора': 'Нұсқаушыда әлі тексерілуде',
+  'Разбор': 'Жауаптарды', 'верно': 'дұрыс', 'частично': 'ішінара', 'неверно': 'қате', 'Мой ответ': 'Менің жауабым', 'нет ответа': 'жауап жоқ', 'Правильный ответ': 'Дұрыс жауап',
+  'Пройти ещё раз': 'Қайта тапсыру', 'Тест откроется': 'Тест ашылады', 'Сначала пройдите': 'Алдымен тапсырыңыз', 'Срок доступа закончился': 'Қолжетімділік мерзімі аяқталды',
+  'Обратитесь к инструктору.': 'Нұсқаушыға хабарласыңыз.', 'Обучение группы ещё не началось': 'Топтың оқуы әлі басталған жоқ', 'начало': 'басталуы',
+  'Обучение группы закончилось': 'Топтың оқуы аяқталды', 'Тест пока закрыт.': 'Тест әзірге жабық.', 'Инструктор': 'Нұсқаушы', 'Понятно': 'Түсінікті', 'Перейти к нему': 'Соған өту',
+  'Файл': 'Файл', 'Открыть в полном размере': 'Толық өлшемде ашу', 'Закрыть': 'Жабу',
   'Связь с таблицами есть': 'Кестелермен байланыс бар', 'Связь с таблицами': 'Кестелермен байланыс', 'Проверить снова': 'Қайта тексеру', 'Проверяю…': 'Тексерілуде…', 'Последний раз: ': 'Соңғы рет: ', 'Ещё не проверяли': 'Әлі тексерілмеді',
   'Мои тесты': 'Менің тесттерім', 'Прогресс': 'Үлгерім', 'Материалы': 'Материалдар', 'Контакты': 'Байланыстар', 'Профиль': 'Профиль',
   'Где вы сейчас учитесь?': 'Қазір қай жерде оқып жүрсіз?', 'Учебный центр': 'Оқу орталығы', 'Инструктор (сейчас)': 'Нұсқаушы (қазір)', 'Сохранить': 'Сақтау', 'Пропустить': 'Өткізіп жіберу',
@@ -677,9 +721,9 @@ function bindCards(h) {
   app.querySelectorAll('.card[data-id]').forEach(function (c) {
     c.onclick = function () {
       var t = h.tests.filter(function (x) { return x.id === c.dataset.id; })[0]; if (!t) return;
-      if (t.state === 'available' || t.state === 'continue') openTest(t.id);
-      else if (t.state === 'locked') toast(tr('Сначала пройдите: ') + t.status.replace('сначала: ', ''));
-      else if (t.state === 'review') toast(tr('Тест на проверке у инструктора'));
+      if (t.state === 'continue' || (t.state === 'available' && !t.tries)) openTest(t.id);
+      else if (t.state === 'checked' || t.state === 'review' || t.state === 'available') showResult(t.id);
+      else if (t.state === 'locked' || t.state === 'closed') showReason(t);
     };
   });
   // картинки: у каждого теста своя (или курса, или по виду); грузим каждую один раз
@@ -697,6 +741,54 @@ function bindCards(h) {
       app.querySelectorAll('[data-cimg="' + p + '"]').forEach(function (el) { if (d) el.innerHTML = '<img alt="" src="' + d + '">'; });
     }).catch(function () { IMG[p] = ''; });
   });
+}
+/* страница результата теста */
+function showResult(id) {
+  busy(true);
+  call('getMyResult', S.token, id).then(function (r) {
+    busy(false); var h = S.home, back = S.stab || 'home'; S.stab = 'result';
+    var badge = r.passed === true ? '<span class="badge b-ok">' + tr('сдан') + '</span>' : r.passed === false ? '<span class="badge b-warn">' + tr('не сдан') + '</span>' : '';
+    var okTxt = { yes: tr('верно'), part: tr('частично'), no: tr('неверно') };
+    var body = '<button class="linkbtn" id="rBack">← ' + tr('Назад') + '</button><h1>' + esc(r.title) + '</h1>' +
+      '<div class="ccard res"><div class="restop">' + (r.score != null ? '<span class="bignum">' + r.score + '%</span>' : '<span class="bignum">✓</span>') + badge + '</div>' +
+      '<div class="muted small">' + [tr('сдан') + ' ' + r.date, tr('ответов') + ': ' + r.answered + ' ' + tr('из') + ' ' + r.total, r.threshold != null ? tr('порог') + ' ' + r.threshold + '%' : '', r.tries > 1 ? tr('попыток') + ': ' + r.tries : ''].filter(Boolean).join(' · ') + '</div>' +
+      (r.pending ? '<div class="note">' + tr('Ещё на проверке у инструктора') + ': ' + r.pending + '</div>' : '') +
+      r.hidden.map(function (x) { return '<div class="note">' + esc(tr(x)) + '</div>'; }).join('') + '</div>' +
+      (r.items.length ? '<h2 class="sh">' + tr('Разбор') + ' <em>' + tr('ответов') + '</em></h2>' + r.items.map(function (it) {
+        return '<div class="ritemq ' + (it.ok || '') + '"><div class="qn"><span class="num">' + it.n + '</span>' + (it.ok ? '<span class="badge ' + (it.ok === 'yes' ? 'b-ok' : it.ok === 'part' ? 'b-mute' : 'b-warn') + '">' + okTxt[it.ok] + '</span>' : it.ok === null ? '<span class="badge b-mute">' + tr('на проверке') + '</span>' : '') + '</div>' +
+          '<div class="rq">' + esc(it.q || '') + '</div>' +
+          (it.my !== undefined ? '<div class="small"><span class="muted">' + tr('Мой ответ') + ':</span> ' + (esc(it.my) || '<span class="muted">' + tr('нет ответа') + '</span>') + '</div>' : '') +
+          (it.right ? '<div class="small"><span class="muted">' + tr('Правильный ответ') + ':</span> ' + esc(it.right) + '</div>' : '') +
+          (it.comment ? '<div class="small com">💬 ' + esc(it.comment) + '</div>' : '') + '</div>';
+      }).join('') : '') +
+      (r.canRetake ? '<button class="btn" id="rRetake" style="width:100%;margin-top:16px">' + tr('Пройти ещё раз') + '</button>' : '');
+    app.innerHTML = topBar(h.name, [h.group, h.courseTitle].filter(Boolean).join(' · ')) + stuNav(back) + '<div class="wrap">' + body + '</div>';
+    bindTop(); bindStuNav(); window.scrollTo(0, 0);
+    $('#rBack').onclick = function () { openStuTab(back === 'result' ? 'home' : back); };
+    var rt = $('#rRetake'); if (rt) rt.onclick = function () { openTest(id); };
+  }).catch(handle);
+}
+/* почему тест закрыт */
+function showReason(t) {
+  var r = t.reason || {}, phone = '', go = null, txt = '';
+  var inst = S.cab && S.cab.course && S.cab.course.instructors[0];
+  if (inst && inst.phone) phone = inst.phone;
+  if (r.kind === 'from') txt = tr('Тест откроется') + ' ' + r.date + '.';
+  else if (r.kind === 'need') { txt = tr('Сначала пройдите') + ': ' + r.tests.map(function (x) { return '«' + x[1] + '»'; }).join(', ') + '.'; go = r.tests[0][0]; }
+  else if (r.kind === 'until') txt = tr('Срок доступа закончился') + ' ' + r.date + '. ' + tr('Обратитесь к инструктору.');
+  else if (r.kind === 'group') txt = /набор|план/i.test(r.status) ? tr('Обучение группы ещё не началось') + (r.from ? ' — ' + tr('начало') + ' ' + r.from : '') + '.' : tr('Обучение группы закончилось') + (r.until ? ' ' + r.until : '') + '. ' + tr('Обратитесь к инструктору.');
+  else txt = tr('Тест пока закрыт.');
+  var m = document.createElement('div'); m.className = 'modal';
+  m.innerHTML = '<div class="box"><h3>' + esc(t.title) + '</h3><p>' + esc(txt) + '</p>' +
+    ((r.kind === 'until' || r.kind === 'group') && phone ? '<p class="small">' + tr('Инструктор') + ': ' + esc(inst.name) + ' · <a href="tel:' + esc(phone.replace(/[^\d+]/g, '')) + '">' + esc(phone) + '</a></p>' : '') +
+    '<div class="btns"><button class="btn ghost" id="rsX">' + tr('Понятно') + '</button>' + (go ? '<button class="btn" id="rsGo">' + tr('Перейти к нему') + ' →</button>' : '') + '</div></div>';
+  document.body.appendChild(m);
+  m.querySelector('#rsX').onclick = function () { m.remove(); };
+  if (go) m.querySelector('#rsGo').onclick = function () {
+    m.remove(); var g = S.home.tests.filter(function (x) { return x.id === go; })[0];
+    if (!g) return; if (g.state === 'available' || g.state === 'continue') openTest(go); else if (g.state === 'locked' || g.state === 'closed') showReason(g); else showResult(go);
+  };
+  if ((r.kind === 'until' || r.kind === 'group') && !S.cab) call('getStudentCabinet', S.token).then(function (c) { S.cab = c; if (document.body.contains(m)) { m.remove(); showReason(t); } }).catch(function () {});
 }
 function courseCardHtml(h) {
   var c = h.course || {}, pct = c.total ? Math.round(c.done / c.total * 100) : 0;
@@ -738,6 +830,26 @@ function showSurvey(sv) {
   };
 }
 
+function filesHtml(fs) {
+  fs = fs || []; if (!fs.length) return '';
+  var im = fs.filter(function (f) { return f.kind === 'img'; }), ot = fs.filter(function (f) { return f.kind !== 'img'; });
+  return (im.length ? '<div class="thumbs">' + im.map(function (f) { return '<button class="thumb" data-big="' + esc(f.url) + '" data-th="' + esc(f.url) + '" title="' + esc(f.name) + '">' + (THUMB[f.url] ? '<img alt="" src="' + THUMB[f.url] + '">' : '<span class="muted small">' + esc(f.name) + '</span>') + '</button>'; }).join('') + '</div>' : '') +
+    ot.map(function (f) { return '<a class="frow2" href="' + esc(f.url) + '" target="_blank" rel="noopener"><span class="ftype">' + esc(f.type || tr('Файл')) + '</span><span>' + esc(f.name) + '</span><span class="go">' + tr('Открыть') + ' ↗</span></a>'; }).join('');
+}
+var THUMB = {};
+function bindFiles() {
+  app.querySelectorAll('[data-th]').forEach(function (b) {
+    var u = b.dataset.th;
+    if (THUMB[u] === undefined && !/drive\.google|docs\.google/.test(u)) { THUMB[u] = u; b.innerHTML = '<img alt="" src="' + esc(u) + '">'; }
+    if (THUMB[u] === undefined) { THUMB[u] = null; call('getThumb', u).then(function (d) { THUMB[u] = d || ''; app.querySelectorAll('[data-th="' + CSS.escape(u) + '"]').forEach(function (e) { if (d) e.innerHTML = '<img alt="" src="' + d + '">'; }); }).catch(function () { THUMB[u] = ''; }); }
+    b.onclick = function () {
+      var m = document.createElement('div'); m.className = 'modal';
+      var src = THUMB[u] || '';
+      m.innerHTML = '<div class="box big"><div class="bigimg">' + (src ? '<img alt="" src="' + src + '">' : '') + '</div><div class="btns"><a class="btn ghost" href="' + esc(u) + '" target="_blank" rel="noopener">' + tr('Открыть в полном размере') + ' ↗</a><button class="btn" id="bx">' + tr('Закрыть') + '</button></div></div>';
+      document.body.appendChild(m); m.onclick = function (e) { if (e.target === m || e.target.id === 'bx') m.remove(); };
+    };
+  });
+}
 function renderStuTab() {
   var h = S.home, c = S.cab, tab = S.stab, body = '';
   if (tab === 'course') {
@@ -770,7 +882,7 @@ function renderStuTab() {
       return '<div class="ccard"><div class="k">' + esc(tr(x.kind)) + '</div><div class="n">' + esc(x.name) + '</div>' +
         (x.addr ? '<div>' + esc(x.addr) + '</div>' : '') + (x.who ? '<div class="muted small">' + tr('Ответственный') + ': ' + esc(x.who) + '</div>' : '') +
         '<div class="cacts">' + (x.phone ? '<a href="tel:' + esc(x.phone.replace(/[^\d+]/g, '')) + '">' + esc(x.phone) + '</a>' : '') +
-        (x.map ? '<a class="mapbtn" href="' + esc(x.map) + '" target="_blank" rel="noopener">' + tr('Открыть на карте') + ' ↗</a>' : '') + '</div></div>';
+        (x.map ? '<a class="mapbtn" href="' + esc(x.map) + '" target="_blank" rel="noopener">' + tr('Открыть на карте') + ' ↗</a>' : '') + '</div>' + filesHtml(x.files) + '</div>';
     }).join('') : '<div class="empty wmbg"><span>' + tr('Контактов пока нет. Спросите у инструктора.') + '</span></div>');
   } else {
     var pr = c.profile;
@@ -787,7 +899,7 @@ function renderStuTab() {
       '<button class="btn" id="prSave" style="width:100%">' + tr('Сохранить') + '</button></div>';
   }
   app.innerHTML = topBar(h.name, [h.group, h.courseTitle].filter(Boolean).join(' · ')) + stuNav(tab) + '<div class="wrap">' + body + '</div>';
-  bindTop(); bindStuNav();
+  bindTop(); bindStuNav(); if (tab === 'contacts') bindFiles();
   if (tab === 'course') { bindCards(h); $('#toHome').onclick = function () { openStuTab('home'); };
     c.course.items.forEach(function (it) { if (it.img && IMG[it.img] === undefined) { IMG[it.img] = null; call('getImage', it.img).then(function (d) { IMG[it.img] = d || ''; app.querySelectorAll('[data-cimg="' + it.img + '"]').forEach(function (el) { if (d) el.innerHTML = '<img alt="" src="' + d + '">'; }); }).catch(function () {}); } });
   }
@@ -811,7 +923,7 @@ function renderStuTab() {
 var R = { tab: 'home', filters: { group: '', q: '', newFirst: false, done: false }, list: [], cur: null };
 
 function staffNav(active, pending) {
-  var items = [['home', 'Обзор'], ['review', 'Проверка' + (pending ? ' · ' + pending : '')], ['people', 'Люди'], ['courses', 'Курсы'], ['analytics', 'Аналитика', 1]];
+  var items = [['home', 'Обзор'], ['review', 'Проверка' + (pending ? ' · ' + pending : '')], ['people', 'Люди'], ['courses', 'Материалы'], ['analytics', 'Аналитика', 1]];
   return '<div class="snav">' + items.map(function (i) {
     return '<button class="' + (i[2] ? 'soon' : (active === i[0] ? 'on' : '')) + '" data-tab="' + i[0] + '"' + (i[2] ? ' disabled title="скоро"' : '') + '>' + esc(i[1]) + (i[2] ? ' <small>скоро</small>' : '') + '</button>';
   }).join('') + '</div>';
@@ -974,17 +1086,17 @@ var IC = {
   b: '<svg viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M6 6h12M8 3h8"/><path class="o" d="M9 14.5h6"/></svg>',
   m: '<svg viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/><path class="o" d="M9 13h7M9 17h5"/></svg>'
 };
-var P_KINDS = [['s', 'Слушатели', 'people'], ['g', 'Группы', 'people'], ['i', 'Инструкторы', 'people'], ['k', 'Курсы', 'courses'], ['t', 'Тесты', 'courses'], ['b', 'Банки вопросов', 'courses'], ['m', 'Материалы', 'courses']];
-var SECTION = { people: ['Люди', ' в портале'], courses: ['Курсы', ' и материалы'] };
+var P_KINDS = [['s', 'Слушатели', 'people'], ['g', 'Группы', 'people'], ['i', 'Инструкторы', 'people'], ['k', 'Курсы', 'courses'], ['t', 'Тесты', 'courses'], ['b', 'Банки вопросов', 'courses'], ['m', 'Файлы и видео', 'courses']];
+var SECTION = { people: ['Люди', ' в портале'], courses: ['Материалы', ' обучения'] };
 var P_TIPS = {
   page: ['Что это за раздел', 'Сверху выбираете, что смотреть. Список можно искать, сортировать и фильтровать по любой колонке — как в Excel. Нажмите на строку — откроется её страница со всеми настройками. Отметьте несколько строк галочками — появится панель действий для всех сразу.'],
-  courses: ['Курсы, тесты, банки, материалы — в чём разница', 'Банк вопросов — склад вопросов по теме (отдельная Google-таблица). Тест — то, что получит слушатель: название, время, попытки; вопросы для него берутся из банка по «рецепту». Курс — набор элементов (тестов и материалов) в нужном порядке. Материал — PDF, видео или ссылка.'],
+  courses: ['Курсы, тесты, банки, материалы — в чём разница', 'Банк вопросов — склад вопросов по теме (отдельная Google-таблица). Тест — то, что получит слушатель: название, время, попытки; вопросы для него берутся из банка по правилам сборки. Курс — набор элементов (тестов и материалов) в нужном порядке. Материал — PDF, видео или ссылка.'],
   cols: ['Откуда берутся колонки', 'Колонки — это столбцы листа в Google-таблице. Чтобы хранить что-то новое, допишите столбец в конец листа. Портал увидит его сам — включите его здесь галочкой. Старые столбцы не удаляйте и не переименовывайте.'],
   exp: ['Что попадёт в выгрузку', 'Выгружается ровно то, что вы сейчас видите: с поиском, фильтрами, сортировкой и включёнными колонками. Если отмечены строки галочками — только они. Excel скачается файлом. Google-таблица создастся в папке «Портал › Выгрузки».'],
   access: ['Откуда доступ', 'У слушателя тесты открываются через его группу и курс. «Разрешить пересдачу» даёт ещё одну попытку только этому человеку. У инструктора здесь его права — галочки из листа «Инструкторы».'],
   items: ['Состав курса', 'Порядок здесь = порядок, в котором слушатель видит тесты и материалы. Двигайте стрелками ↑↓. Тест или материал из другого курса добавляется кнопкой «+ Добавить элемент» — один элемент может стоять в нескольких курсах. «+ Новый тест» создаст тест сразу в этом курсе.'],
   leads: ['Кто ведёт', 'Напротив каждого элемента выберите инструктора. Ответы по этому тесту попадут на проверку ему первому, а слушатели увидят его в контактах. В курсе задаётся «по умолчанию»; в группе можно заменить. Пусто — ведут все инструкторы группы.'],
-  recipe: ['Рецепт теста', 'Рецепт — какие и сколько вопросов взять из банка. Каждая строка добавляет вопросы: тип (А — выбор ответа, Б — развёрнутый), тема, компетенция, сколько. Справа живой счётчик: сколько подходящих вопросов готово в банке. Если готово меньше, чем нужно, — оранжевым. Строк с Б нет — в тесте не будет Б.'],
+  recipe: ['Правила сборки', 'Сколько и каких вопросов взять из банка в тест. «Просто» — одна строка: сколько вопросов А (с выбором ответа) и Б (развёрнутых), при желании — только из нужных тем и компетенций. «Подробно» — если нужно, например, из темы 1 — 10 вопросов, а из темы 2 — 5: каждая строка добавляет свои вопросы, можно брать и из другого банка. Справа живой счётчик: сколько подходящих вопросов готово в банке; оранжевым — если меньше, чем нужно. В таблице это колонки «Сколько А / Б» листа «Тесты» и лист «Правила сборки тестов».'],
   assign: ['Назначить', 'Назначают группе или человеку. Назначенное группе получат и те, кого добавят позже. Если курс в черновике — слушатели не увидят, сначала опубликуйте.'],
   code: ['Код курса', 'Буквы для кода группы: ВЫС → 01_27_ВЫС. После создания групп лучше не менять.'],
   status: ['Статус курса', 'Черновик — слушатели не видят, даже если назначен. Опубликован — видят. Архив — скрыт отовсюду.']
@@ -1005,7 +1117,7 @@ function openPeople(kind) {
     });
   }).catch(handle);
 }
-function openItem(kind, id) { P.kind = kind; P.open = id; P.sub = 'overview'; P.editing = false; P.items = null; P.recipe = null; P.leads = null; P.detail = null; openPeople(); loadDetail(id); }
+function openItem(kind, id) { P.kind = kind; P.open = id; P.sub = 'overview'; P.editing = false; P.editField = null; P.items = null; P.recipe = null; P.leads = null; P.detail = null; openPeople(); loadDetail(id); }
 function reloadPeople() { P.data = {}; P.detail = null; openPeople(); }
 function refreshStaffHome() { call('getHome', S.token).then(function (x) { if (x.role !== 'student') R.home = x; }).catch(function () {}); }
 
@@ -1034,7 +1146,7 @@ function norm(s) { return String(s || '').toLowerCase().replace(/ё/g, 'е'); }
 function badgeCls(v) {
   v = norm(v);
   if (/учится|идёт|идет|активен|опубликован|подключ|проверен|доступен|готов/.test(v)) return 'b-ok';
-  if (/отстаёт|черновик|командиров|нет ссылки|на проверке|нет кода|нет id|нет банка|нет рецепта|нет инструктора/.test(v)) return 'b-warn';
+  if (/отстаёт|черновик|командиров|нет ссылки|на проверке|нет кода|нет id|нет банка|нет рецепта|нет правил|нет инструктора/.test(v)) return 'b-warn';
   return 'b-mute';
 }
 function blocksHtml(sec) {
@@ -1067,6 +1179,7 @@ function renderPeople() {
       var v = pVal(r, c[0]);
       var isSt = c[1] === 'Статус' || c[0] === '_status' || c[0] === '_tg' || (c[0] === '_code' && v === 'нет кода') || (c[0] === '_inst' && v === 'нет инструктора');
       var num = /^[\d.,]+%?$/.test(String(v));
+      if (c[0] === '_ready') { var pc = parseInt(v, 10) || 0; return '<td data-open="' + esc(r.id) + '"><span class="rmini ' + (pc >= 100 ? 'full' : pc >= 70 ? 'good' : 'warn') + '"><i style="width:' + pc + '%"></i></span> <span class="num small">' + esc(v) + '</span></td>'; }
       return '<td data-open="' + esc(r.id) + '" class="' + (num ? 'num' : '') + '">' + (isSt ? '<span class="badge ' + badgeCls(v) + '">' + esc(v || '—') + '</span>' : '<div class="' + (i === 0 ? 'b' : '') + '">' + esc(v) + '</div>' + (i === 0 && r.sub ? '<small>' + esc(r.sub) + '</small>' : '')) + '</td>';
     }).join('');
     return '<tr class="' + (P.sel[r.id] ? 'sel' : '') + '"><td class="cb"><input type="checkbox" data-sel="' + esc(r.id) + '"' + (P.sel[r.id] ? ' checked' : '') + ' aria-label="Выбрать"></td>' + tds + '<td data-open="' + esc(r.id) + '" class="arr">›</td></tr>';
@@ -1107,8 +1220,8 @@ function itemTitle() {
 }
 function itemTabs() {
   return {
-    k: [['overview', 'Обзор'], ['items', 'Состав'], ['leads', 'Кто ведёт'], ['assigned', 'Назначено'], ['access', 'Кто работает'], ['history', 'История']],
-    t: [['overview', 'Настройки'], ['recipe', 'Рецепт'], ['assigned', 'Назначено'], ['history', 'Кто проходил']],
+    k: [['overview', 'Обзор'], ['items', 'Состав'], ['assigned', 'Группы'], ['leads', 'Кто ведёт'], ['access', 'Инструкторы'], ['history', 'История']],
+    t: [['overview', 'Настройки'], ['recipe', 'Правила сборки'], ['assigned', 'Назначено'], ['history', 'Кто проходил']],
     m: [['overview', 'Настройки'], ['assigned', 'Назначено'], ['access', 'Кто работает']],
     b: [['overview', 'Обзор']],
     g: [['overview', 'Обзор'], ['leads', 'Кто ведёт'], ['assigned', 'Назначено'], ['access', 'Слушатели'], ['history', 'История']],
@@ -1116,31 +1229,149 @@ function itemTabs() {
     i: [['overview', 'Обзор'], ['assigned', 'Группы'], ['access', 'Права'], ['history', 'История']]
   }[P.kind];
 }
+var COVER_FIELD = { k: 'Иконка обложки', t: 'Картинка карточки', m: 'Картинка карточки' };
+function readyHtml(D) {
+  var r = D.ready; if (!r) return '';
+  var cls = !r.critMissing ? (r.pct >= 100 ? 'full' : 'good') : 'warn';
+  return '<div class="ready ' + cls + '"><div class="rtop"><b>Готовность <span class="num">' + r.pct + '%</span></b><span class="muted small">' +
+    (!r.critMissing ? (r.pct >= 100 ? 'всё настроено' : 'главное сделано, есть что улучшить') : 'не хватает важного: ' + r.critMissing) + '</span></div>' +
+    '<div class="rbar big"><i style="width:' + r.pct + '%"></i></div><div class="rlist">' + r.items.map(function (it, i) {
+      if (it.ok && !P.readyAll) return '';
+      var ic = it.ok ? '✓' : it.crit ? '!' : '○';
+      return '<button class="ritem ' + (it.ok ? 'ok' : it.crit ? 'crit' : 'opt') + '"' + (it.go ? ' data-rgo="' + i + '"' : ' disabled') + '><span class="ric">' + ic + '</span>' + esc(it.text) + (it.go && !it.ok ? ' ›' : '') + '</button>';
+    }).join('') + (function () { var n = r.items.filter(function (i) { return i.ok; }).length; return n ? '<button class="ritem more" id="rAll">' + (P.readyAll ? 'скрыть готовое' : '✓ готово ещё ' + n + ' — показать') + '</button>' : ''; })() + '</div></div>';
+}
 function renderItemPage() {
   var d = P.data[P.kind] || {}, h = R.home || {}, D = P.detail, sec = secOf(P.kind), T = itemTitle();
-  var kindName = { s: 'Слушатель', g: 'Группа', i: 'Инструктор', k: 'Курс', t: 'Тест', b: 'Банк вопросов', m: 'Материал' }[P.kind];
+  var kindName = { s: 'Слушатель', g: 'Группа', i: 'Инструктор', k: 'Курс', t: 'Тест', b: 'Банк вопросов', m: 'Файл или видео' }[P.kind];
   var canEdit = D && D.fields.some(function (f) { return f.edit; });
-  var actions = (canEdit && !P.editing ? '<button class="btn ghost" id="pedit">Изменить настройки</button>' : '') +
+  var canCopy = D && D.canSet && (P.kind === 'k' || P.kind === 't' || P.kind === 'm');
+  var actions = (canEdit && !P.editing ? '<button class="btn ghost" id="pedit">Изменить всё</button>' : '') +
+    (canCopy ? '<button class="btn ghost" id="pcopy">Копировать</button>' : '') +
     (P.kind !== 'b' && P.open !== 'course:' ? '<button class="btn sun" id="dAssign">Назначить →</button>' : '');
-  var warn = '';
-  if (D && D.id === P.open) {
-    if (P.kind === 'k' && D.noCode) warn += '<div class="warnbox fix">У курса нет кода — группу по нему создать нельзя. ' + tipBtn('code') + '<span class="fixrow"><input id="fixCode" placeholder="например ВЫС" maxlength="8"><button class="btn" id="fixCodeGo">Сохранить код</button></span></div>' + tipBox('code');
-    if (P.kind === 'k' && D.draft) warn += '<div class="warnbox fix">Курс в черновике — слушатели его не видят, даже если он назначен. ' + tipBtn('status') + '<span class="fixrow"><button class="btn" id="fixPublish">Опубликовать</button></span></div>' + tipBox('status');
-    if (P.kind === 'g' && D.noInstructor) warn += '<div class="warnbox fix">У группы нет инструктора — слушатели не увидят его в контактах.<span class="fixrow"><button class="btn" id="fixInst">Прикрепить инструктора</button></span></div>';
+  var cf = COVER_FIELD[P.kind], cover = '', pic = '<span class="pic big">' + IC[P.kind] + '</span>';
+  if (cf && D && D.id === P.open) {
+    var fv = (D.fields.filter(function (f) { return f.k === cf; })[0] || {}).v || '';
+    if (fv && IMG[fv]) pic = '<span class="cover"><img alt="" src="' + IMG[fv] + '"></span>';
+    else if (fv && IMG[fv] === undefined) { IMG[fv] = null; call('getImage', fv).then(function (x) { IMG[fv] = x || ''; if (P.detail === D) renderPeople(); }).catch(function () { IMG[fv] = ''; }); }
+    if (D.canSet) cover = '<button class="linkbtn covbtn" data-gallery="' + esc(cf) + '">' + (fv ? 'Заменить обложку' : 'Выбрать обложку') + '</button>';
   }
+  var back = P.backTo && P.backTo.kind !== P.kind ? '← ' + esc(P.backTo.title) : '← ' + P_KINDS.filter(function (k) { return k[0] === P.kind; })[0][1];
   var tabs = '<div class="dtabs">' + itemTabs().map(function (s) { return '<button data-sub="' + s[0] + '" class="' + (P.sub === s[0] ? 'on' : '') + '">' + s[1] + '</button>'; }).join('') + '</div>';
   var body = !D || D.id !== P.open ? '<div class="muted small" style="padding:16px 0">загружаю…</div>' : renderDetail(D, d);
   app.innerHTML = topBar(h.name || '', h.role === 'admin' ? 'Администратор' : 'Инструктор') + staffNav(sec, h.pending) +
-    '<div class="wrap wide"><button class="linkbtn" id="pback">← ' + P_KINDS.filter(function (k) { return k[0] === P.kind; })[0][1] + '</button>' +
-    '<div class="ihead"><span class="pic big">' + IC[P.kind] + '</span><div class="it"><small>' + kindName + '</small><h1>' + esc(T.title) + '</h1>' +
+    '<div class="wrap wide"><button class="linkbtn" id="pback">' + back + '</button>' +
+    '<div class="ihead"><div class="picw">' + pic + cover + '</div><div class="it"><small>' + kindName + '</small><h1>' + esc(T.title) + '</h1>' +
     '<div class="muted small">' + esc(T.sub || '') + (T.status ? ' <span class="badge ' + badgeCls(T.status) + '">' + esc(T.status) + '</span>' : '') + '</div></div>' +
-    '<div class="iact">' + actions + '</div></div>' + warn + tabs + '<div class="dbody">' + body + '</div></div>';
-  bindTop(); bindNav(); bindPeople([]);
+    '<div class="iact">' + actions + '</div></div>' + (D && D.id === P.open ? readyHtml(D) : '') + tabs + '<div class="dbody">' + body + '</div></div>';
+  bindTop(); bindNav(); bindPeople([]); bindItemExtras();
+}
+
+/* пункты «Готовности», карандаши, галерея, копирование */
+function bindItemExtras() {
+  var D = P.detail; if (!D) return;
+  app.querySelectorAll('[data-rgo]').forEach(function (b) { b.onclick = function () {
+    var g = D.ready.items[+b.dataset.rgo].go; if (!g) return;
+    if (g.open) { P.backTo = { kind: P.kind, id: P.open, title: itemTitle().title }; return openItem(g.open.indexOf('test:') === 0 ? 't' : 'm', g.open); }
+    if (g.gallery) return openGallery(g.gallery);
+    if (g.sub) { P.sub = g.sub; P.editField = null; return renderPeople(); }
+    if (g.field) { P.sub = 'overview'; P.editField = g.field; renderPeople(); var el = app.querySelector('[data-frow="' + g.field + '"]'); if (el) { el.scrollIntoView({ block: 'center' }); var c = el.querySelector('input,select'); if (c) c.focus(); } }
+  }; });
+  app.querySelectorAll('[data-pen]').forEach(function (b) { b.onclick = function () {
+    var k = b.dataset.pen; if (k === COVER_FIELD[P.kind]) return openGallery(k);
+    P.editField = k; renderPeople(); var el = app.querySelector('[data-frow="' + k + '"] input,[data-frow="' + k + '"] select'); if (el) el.focus();
+  }; });
+  app.querySelectorAll('[data-fcancel]').forEach(function (b) { b.onclick = function () { P.editField = null; renderPeople(); }; });
+  app.querySelectorAll('[data-fsave]').forEach(function (b) { b.onclick = function () {
+    var k = b.dataset.fsave, row = app.querySelector('[data-frow="' + k + '"]'), v;
+    var box = row.querySelector('[data-multi]');
+    if (box) v = Array.prototype.map.call(box.querySelectorAll('input:checked'), function (c) { return c.value; }).join(', ');
+    else v = row.querySelector('[data-edit]').value;
+    var ch = {}; ch[k] = v; P.editField = null; saveFields(ch);
+  }; });
+  app.querySelectorAll('[data-frow] input[data-edit]').forEach(function (i) { i.onkeydown = function (e) { if (e.key === 'Enter') { var b = app.querySelector('[data-fsave="' + i.dataset.edit + '"]'); if (b) b.click(); } if (e.key === 'Escape') { P.editField = null; renderPeople(); } }; });
+  app.querySelectorAll('[data-gallery]').forEach(function (b) { b.onclick = function () { openGallery(b.dataset.gallery); }; });
+  var cp = $('#pcopy'); if (cp) cp.onclick = copyForm;
+  var ra = $('#rAll'); if (ra) ra.onclick = function () { P.readyAll = !P.readyAll; renderPeople(); };
+}
+
+/* галерея обложек: все картинки из папки «Портал › Картинки» */
+function openGallery(field) {
+  var D = P.detail, cur = (D.fields.filter(function (f) { return f.k === field; })[0] || {}).v || '';
+  var size = (D.fields.filter(function (f) { return f.k === 'Иконка: размер, px'; })[0] || {}).v;
+  var out = (D.fields.filter(function (f) { return f.k === 'Иконка: выход за край, px'; })[0] || {}).v;
+  var hasSl = P.kind === 'k' && size !== undefined && out !== undefined;
+  var G = { q: '', pick: cur, size: parseInt(size, 10) || 150, out: parseInt(out, 10) || 30 };
+  var m = document.createElement('div'); m.className = 'modal';
+  m.innerHTML = '<div class="box gal"><h3>Обложка</h3><div class="muted small">загружаю картинки…</div></div>';
+  document.body.appendChild(m);
+  var queue = [], running = 0;
+  var pump = function () {
+    while (running < 4 && queue.length) {
+      var n = queue.shift(); running++;
+      call('getImage', n).then(function (x) { IMG[this] = x || ''; }.bind(n), function () { IMG[this] = ''; }.bind(n)).then(function () { running--; var el = m.querySelector('[data-gth="' + CSS.escape(this) + '"]'); if (el && IMG[this]) el.innerHTML = '<img alt="" src="' + IMG[this] + '">'; if (this === G.pick) drawPrev(); pump(); }.bind(n));
+    }
+  };
+  var drawPrev = function () {
+    var pv = m.querySelector('.gprev'); if (!pv) return;
+    var src = G.pick && IMG[G.pick];
+    pv.innerHTML = '<div class="card checked" style="height:150px;cursor:default"><span><span class="tag">Тест</span></span><div class="title">' + esc(itemTitle().title) + '</div><div class="status">так увидит слушатель</div>' +
+      (src ? '<img alt="" src="' + src + '" style="width:' + G.size + 'px;right:-' + G.out + 'px;bottom:-' + G.out + 'px">' : TRI('wm')) + '</div>';
+  };
+  call('getImagesList', S.token).then(function (L) {
+    var draw = function () {
+      var names = L.names.filter(function (n) { return !G.q || norm(n).indexOf(norm(G.q)) >= 0; });
+      m.querySelector('.box').innerHTML = '<h3>Обложка</h3>' +
+        '<div class="gtop2"><input id="gq" placeholder="Поиск по имени" value="' + esc(G.q) + '"><button class="chipb" data-gp="">' + (P.kind === 'k' ? 'Без картинки' : 'Как у курса / без картинки') + '</button>' +
+        (L.folder ? '<a class="chipb" href="' + esc(L.folder) + '" target="_blank" rel="noopener">Открыть папку на Диске ↗</a>' : '') + '</div>' +
+        '<div class="gwrap"><div class="ggrid">' + (names.length ? names.map(function (n) {
+          return '<button class="gtile' + (n === G.pick ? ' on' : '') + '" data-gp="' + esc(n) + '"><span class="gth" data-gth="' + esc(n) + '">' + (IMG[n] ? '<img alt="" src="' + IMG[n] + '">' : '') + '</span><small>' + esc(n) + '</small></button>';
+        }).join('') : '<div class="muted small">' + (L.ok ? 'Картинок не найдено.' : 'В «Настройках» не указана «Папка картинок».') + '</div>') + '</div>' +
+        '<div class="gside"><div class="lbl">Предпросмотр</div><div class="gprev"></div>' +
+        (hasSl ? '<label class="sl">Размер <input type="range" min="80" max="260" id="gsz" value="' + G.size + '"><span class="num">' + G.size + '</span></label><label class="sl">Выход за край <input type="range" min="0" max="80" id="gout" value="' + G.out + '"><span class="num">' + G.out + '</span></label>' : '') + '</div></div>' +
+        '<p class="muted small">Новая картинка: положите PNG или WEBP с прозрачным фоном в папку «Портал › Картинки» и откройте галерею заново.</p>' +
+        '<div class="btns"><button class="btn ghost" id="gx">Отмена</button><button class="btn" id="gok">Поставить</button></div>';
+      names.forEach(function (n) { if (IMG[n] === undefined) { IMG[n] = null; queue.push(n); } });
+      pump(); drawPrev();
+      var gq = m.querySelector('#gq'); var t0; gq.oninput = function () { var v = gq.value; clearTimeout(t0); t0 = setTimeout(function () { G.q = v; draw(); var e = m.querySelector('#gq'); e.focus(); e.setSelectionRange(v.length, v.length); }, 250); };
+      m.querySelectorAll('[data-gp]').forEach(function (b) { b.onclick = function () { G.pick = b.dataset.gp; m.querySelectorAll('.gtile').forEach(function (x) { x.classList.toggle('on', x.dataset.gp === G.pick); }); drawPrev(); }; });
+      var sz = m.querySelector('#gsz'); if (sz) sz.oninput = function () { G.size = +sz.value; sz.nextElementSibling.textContent = G.size; drawPrev(); };
+      var go = m.querySelector('#gout'); if (go) go.oninput = function () { G.out = +go.value; go.nextElementSibling.textContent = G.out; drawPrev(); };
+      m.querySelector('#gx').onclick = function () { m.remove(); };
+      m.querySelector('#gok').onclick = function () {
+        var ch = {}; if (G.pick !== cur) ch[field] = G.pick;
+        if (hasSl) { if (String(G.size) !== String(size)) ch['Иконка: размер, px'] = G.size; if (String(G.out) !== String(out)) ch['Иконка: выход за край, px'] = G.out; }
+        m.remove(); if (Object.keys(ch).length) saveFields(ch, 'Обложка сохранена');
+      };
+    };
+    draw();
+  }).catch(function (e) { m.remove(); handle(e); });
+}
+
+/* копирование теста, файла или курса */
+function copyForm() {
+  var d = P.data[P.kind] || {}, courses = d.coursesList || [], T = itemTitle();
+  var curCourse = ((P.detail.fields.filter(function (f) { return f.k === 'Курс'; })[0] || {}).v) || '';
+  var f = [{ key: 'name', label: 'Название копии', value: T.title + ' (копия)' }];
+  if (P.kind !== 'k') f.push({ key: 'course', label: 'Курс', options: courses.filter(function (c) { return c[0] === curCourse; }).concat(courses.filter(function (c) { return c[0] !== curCourse; })) });
+  if (P.kind === 'k') f.push({ key: 'testsMode', label: 'Тесты в новом курсе', options: [['link', 'Те же тесты — изменения видны в обоих курсах'], ['copy', 'Копии тестов — можно менять отдельно']] });
+  f.push({ key: 'settings', label: 'Все настройки (время, попытки, когда видно балл, картинка)', options: [['1', 'Копировать'], ['0', 'Не копировать']] });
+  if (P.kind === 't') f.push({ key: 'rules', label: 'Правила сборки (сколько и каких вопросов)', options: [['1', 'Копировать'], ['0', 'Не копировать']] });
+  if (P.kind !== 'k') f.push({ key: 'place', label: 'Место в составе курса', options: [['1', 'Поставить сразу после оригинала'], ['0', 'Не добавлять в курс']] });
+  f.push({ key: 'access', label: 'Доступы (назначения группам и людям)', options: [['1', 'Копировать'], ['0', 'Не копировать']] });
+  formModal('Копировать', f, function (v) {
+    busy(true);
+    return call('copyItem', S.token, P.open, { name: v.name, course: v.course || '', testsMode: v.testsMode || 'link', settings: v.settings !== '0', rules: v.rules !== '0', place: v.place !== '0', access: v.access !== '0' }).then(function (r) {
+      busy(false); toast('Копия создана — можно менять'); P.data = {}; P.backTo = null; openItem(P.kind, r.id);
+    });
+  });
 }
 
 function renderDetail(D, d) {
   var html = '';
-  if (P.sub === 'overview') {
+  if (P.sub === 'overview' && FGROUPS[P.kind]) {
+    html = renderGrouped(D);
+  } else if (P.sub === 'overview') {
     html = '<div class="fgrid">' + D.fields.map(function (f) {
       var ctl;
       if (P.editing && f.edit && f.multi) {
@@ -1160,6 +1391,16 @@ function renderDetail(D, d) {
     html = renderLeads(D);
   } else if (P.sub === 'recipe') {
     html = renderRecipe();
+  } else if (P.sub === 'assigned' && (P.kind === 'k' || P.kind === 't' || P.kind === 'm')) {
+    var gs = D.assigned.filter(function (a) { return a.group; }), other = D.assigned.filter(function (a) { return !a.group; });
+    html = '<div class="lbl">Группы, которые учатся на этом курсе</div>' +
+      (gs.length ? '<table class="dt"><thead><tr><th>Группа</th><th>Даты</th><th>Слушателей</th><th>Статус группы</th><th></th></tr></thead><tbody>' + gs.map(function (a) {
+        return '<tr class="click" data-gogroup="' + esc(a.group) + '"><td><b>' + esc(a.group) + '</b></td><td>' + esc(a.dates || '—') + '</td><td class="num">' + (a.n || 0) + '</td><td><span class="badge ' + badgeCls(a.status) + '">' + esc(a.status || '—') + '</span></td><td class="muted">открыть ›</td></tr>';
+      }).join('') + '</tbody></table>' : '<div class="muted small" style="padding:6px 0">Групп пока нет.</div>') +
+      '<div class="lbl" style="margin-top:16px">Назначено отдельно (лично или другой группе)</div>' +
+      (other.length ? '<table class="dt"><thead><tr><th>Кому</th><th>Как</th><th>Срок</th><th></th></tr></thead><tbody>' + other.map(function (a) {
+        return '<tr><td>' + esc(a.name) + '</td><td>' + esc(a.type) + '</td><td>' + esc(a.status || '—') + '</td><td>' + (a.assignId ? '<button class="linkbtn" data-cancel="' + esc(a.assignId) + '">отменить</button>' : '') + '</td></tr>';
+      }).join('') + '</tbody></table>' : '<div class="muted small" style="padding:6px 0">Отдельных назначений нет. Назначить — оранжевая кнопка вверху.</div>');
   } else if (P.sub === 'assigned') {
     html = dTable(['Что', 'Как', 'Статус', 'Результат', ''], D.assigned.map(function (a) { return [esc(a.name), esc(a.type), '<span class="badge ' + badgeCls(a.status) + '">' + esc(a.status || '—') + '</span>', a.score === '' ? '—' : esc(a.score + (typeof a.score === 'number' ? '%' : '')), a.assignId ? '<button class="linkbtn" data-cancel="' + esc(a.assignId) + '">отменить</button>' : '']; }), 'Пока ничего не назначено.', true);
   } else if (P.sub === 'access') {
@@ -1174,6 +1415,45 @@ function renderDetail(D, d) {
   }
   return html;
 }
+/* «Обзор» курса и теста — по смысловым блокам, строками «название — значение» */
+var FGROUPS = {
+  k: [['Главное', /^(Название|Код курса|Статус|ID курса)$/], ['Картинка на карточках', /^Иконка/], ['Что видит слушатель', /^(Раздел:|Просить фото)/], ['Что видит инструктор', /^Инструктор видит/], ['Другое', /./]],
+  t: [['Главное', /^(Название|Вид|Курс|Ссылка на банк|ID теста)$/], ['Сколько вопросов', /^(Сколько А|Сколько Б|Темы|Компетенции)$/],
+    ['Прохождение', /^(Время, мин|Попыток|Итог по попыткам|Навигация|Перемешивать|Условия допуска|Не повторять|Подтверждение|Макс\. совпадение)/],
+    ['Проходной балл', /^(Порог|Использовать порог|Показывать порог|Режим порога)/], ['Что и когда видит слушатель', /(: когда$|^Текст после теста$)/], ['Картинка', /^Картинка/], ['Другое', /./]],
+  m: [['Главное', /^(Название|Тип|Ссылка|Курс|Статус|ID)$/], ['Другое', /./]]
+};
+function fieldCtl(f) {
+  var inl = P.editField === f.k && f.edit && !P._inl;
+  if (inl) { var was = P.editing; P.editing = true; P._inl = true; var c = fieldCtl(f); P.editing = was; P._inl = false; return c + '<span class="fbtns"><button class="btn" data-fsave="' + esc(f.k) + '">✓</button><button class="btn ghost" data-fcancel="1">✕</button></span>'; }
+  if (P.editing && f.edit && f.multi) {
+    var cur = String(f.v || '').split(/\s*[,;]\s*/).filter(String), self = P.open.split(':').slice(1).join(':');
+    return '<div class="multi" data-multi="' + esc(f.k) + '">' + (f.opts.length ? f.opts.filter(function (o) { return o[0] !== self || P.kind !== 't'; }).map(function (o) { return '<label><input type="checkbox" value="' + esc(o[0]) + '"' + (cur.indexOf(o[0]) >= 0 ? ' checked' : '') + '> ' + esc(o[1]) + '</label>'; }).join('') : '<small>нет вариантов</small>') + '</div>';
+  }
+  if (P.editing && f.edit && f.opts) return '<select data-edit="' + esc(f.k) + '">' + f.opts.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (o[0] === f.v ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select>';
+  if (P.editing && f.edit && f.date) return '<input type="date" data-edit="' + esc(f.k) + '" data-orig="' + esc(toIso(f.v)) + '" value="' + esc(toIso(f.v)) + '">';
+  if (P.editing && f.edit) return '<input data-edit="' + esc(f.k) + '" value="' + esc(f.v) + '">';
+  var v = f.shown !== undefined ? f.shown : f.v;
+  if (f.opts && !f.multi) { var o = f.opts.filter(function (x) { return x[0] === f.v; })[0]; if (o && o[1] && !/нет в списке/.test(o[1])) v = o[1]; }
+  if (/^да$/i.test(v)) return '<span class="yn y">✓ да</span>';
+  if (/^нет$/i.test(v)) return '<span class="yn">— нет</span>';
+  return '<span>' + esc(v || '—') + '</span>';
+}
+function renderGrouped(D) {
+  var used = {}, out = '';
+  FGROUPS[P.kind].forEach(function (g) {
+    var fs = D.fields.filter(function (f) { return !used[f.k] && g[1].test(f.k); });
+    if (!fs.length) return;
+    fs.forEach(function (f) { used[f.k] = 1; });
+    out += '<div class="fsec"><div class="lbl">' + esc(g[0]) + '</div>' + fs.map(function (f) {
+      var inl = P.editField === f.k;
+      return '<div class="frow' + ((f.multi && (P.editing || inl)) ? ' top' : '') + (inl ? ' inl' : '') + '" data-frow="' + esc(f.k) + '"><span class="fk">' + esc(f.k) + '</span><span class="fv">' + fieldCtl(f) + '</span>' +
+        (f.edit && !P.editing && !inl ? '<button class="pen" data-pen="' + esc(f.k) + '" aria-label="Изменить">✎</button>' : '<span class="pen0"></span>') + '</div>';
+    }).join('') + '</div>';
+  });
+  return '<div class="fsecs">' + out + '</div>' + (P.editing ? '<div class="drow-acts"><button class="btn ghost" id="pcancel">Отмена</button><button class="btn" id="psave">Сохранить</button></div>' : '');
+}
+
 /* дата из таблицы (14.12.2026) → для календарика (2026-12-14) */
 function toIso(v) { var m = String(v || '').match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/); return m ? m[3] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[1]).slice(-2) : ''; }
 
@@ -1183,9 +1463,9 @@ function renderItems(D, d) {
   if (!P.items || P.items.id !== D.id || (P.items.src !== D && !P.items.dirty)) P.items = { id: D.id, src: D, list: D.items.slice(), dirty: false, adding: false, q: '' };
   var L = P.items.list;
   var rows = L.map(function (x, i) {
-    return '<div class="citem"><span class="num idx">' + (i + 1) + '</span><span class="badge ' + (x.type === 'Материал' ? 'b-mute' : 'b-ok') + '">' + esc(x.type) + '</span><span class="nm">' + esc(x.name) +
+    return '<div class="citem"><span class="num idx">' + (i + 1) + '</span><span class="badge ' + (x.type === 'Материал' ? 'b-mute' : 'b-ok') + '">' + esc(x.type) + '</span><span class="nm"><button class="linkbtn nmb" data-goitem="' + esc(x.key) + '">' + esc(x.name) + '</button>' +
       (x.course && !x.own ? ' <small>· из курса «' + esc(x.course) + '»</small>' : '') + (x.own ? ' <small>· свой тест курса</small>' : '') + '</span>' +
-      (x.key.indexOf('test:') === 0 ? '<button class="linkbtn" data-goitem="' + esc(x.key) + '">настроить</button>' : '') +
+      '<button class="linkbtn" data-goitem="' + esc(x.key) + '">открыть ›</button>' +
       (can ? '<button data-mv="' + i + ':-1"' + (i ? '' : ' disabled') + ' aria-label="Выше">↑</button><button data-mv="' + i + ':1"' + (i < L.length - 1 ? '' : ' disabled') + ' aria-label="Ниже">↓</button>' +
         '<button data-rm="' + i + '"' + (x.own ? ' disabled title="Этот тест привязан к курсу в листе «Тесты» → «Курс». Чтобы убрать — поменяйте там курс."' : '') + ' aria-label="Убрать">✕</button>' : '') + '</div>';
   }).join('') || '<div class="muted small" style="padding:8px 0">В курсе пока нет элементов.</div>';
@@ -1221,7 +1501,17 @@ function renderLeads(D) {
     (P.leads.dirty ? '<div class="drow-acts"><button class="btn ghost" id="ldCancel">Отмена</button><button class="btn" id="ldSave">Сохранить</button></div>' : '');
 }
 
-/* рецепт теста: какие и сколько вопросов взять из банка */
+/* правила сборки теста: просто (сколько А и Б) или подробно (строками) */
+function countFor(st, type, blocks, comps) {
+  var have = 0; if (!st) return null;
+  st.q.forEach(function (q) {
+    var okB = !blocks.length || blocks.some(function (b) { return q[1] === b || norm(q[2]) === norm(b); });
+    var okC = !comps.length || comps.some(function (c) { return norm(q[3]) === norm(c); });
+    if (q[0] === type && okB && okC) have += +q[4];
+  });
+  return have;
+}
+function splitL(v) { v = String(v || '').trim(); return !v || norm(v) === 'все' ? [] : v.split(/\s*[,;]\s*/).filter(String); }
 function renderRecipe() {
   var R0 = P.recipe;
   if (!R0 || R0.id !== P.open.replace(/^test:/, '')) {
@@ -1229,38 +1519,48 @@ function renderRecipe() {
       P.recipeLoading = true;
       call('getTestRecipe', S.token, P.open.replace(/^test:/, '')).then(function (r) { P.recipeLoading = false; r.dirty = false; P.recipe = r; if (P.sub === 'recipe') renderPeople(); }).catch(function (e) { P.recipeLoading = false; handle(e); });
     }
-    return '<div class="muted small" style="padding:12px 0">загружаю рецепт и банк…</div>';
+    return '<div class="muted small" style="padding:12px 0">загружаю правила и банк…</div>';
   }
-  var can = R0.canSet, total = 0, short = false;
-  var bankOpts = function (cur, withDef) { return (withDef ? '<option value="">банк теста' + (R0.bank ? ' (' + esc(R0.bank) + ')' : '') + '</option>' : '<option value="">— выберите банк —</option>') + R0.banks.map(function (b) { return '<option value="' + esc(b[0]) + '"' + (b[0] === cur ? ' selected' : '') + '>' + esc(b[0] + ' — ' + b[1]) + '</option>'; }).join(''); };
-  var rows = R0.rules.map(function (r, i) {
-    var code = r.bank || R0.bank, st = R0.stats[code];
-    var themes = st ? st.themes : [], comps = st ? st.comps : [];
-    var have = 0;
-    if (st) st.q.forEach(function (q) {
-      var okT = q[0] === r.type, okB = !r.block || norm(r.block) === 'все' || q[1] === r.block || norm(q[2]) === norm(r.block), okC = !r.comp || norm(r.comp) === 'все' || q[3] === r.comp;
-      if (okT && okB && okC) have += +q[4];
-    });
-    total += +r.n || 0; if (st && have < (+r.n || 0)) short = true;
-    var dis = can ? '' : ' disabled';
-    return '<tr><td><select data-rr="' + i + ':bank"' + dis + '>' + bankOpts(r.bank, true) + '</select></td>' +
-      '<td><select data-rr="' + i + ':type"' + dis + '><option value="А"' + (r.type !== 'Б' ? ' selected' : '') + '>А — выбор ответа</option><option value="Б"' + (r.type === 'Б' ? ' selected' : '') + '>Б — развёрнутый</option></select></td>' +
-      '<td><select data-rr="' + i + ':block"' + dis + '><option value="">все темы</option>' + themes.map(function (t) { return '<option value="' + esc(t[0]) + '"' + (t[0] === r.block || norm(t[1]) === norm(r.block) ? ' selected' : '') + '>' + esc(t[0] + '. ' + t[1]) + '</option>'; }).join('') + '</select></td>' +
-      '<td><select data-rr="' + i + ':comp"' + dis + '><option value="">все</option>' + comps.map(function (c) { return '<option' + (c === r.comp ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') + '</select></td>' +
-      '<td><input type="number" min="0" data-rr="' + i + ':n" value="' + (+r.n || 0) + '" style="width:70px"' + dis + '></td>' +
-      '<td class="num ' + (!st ? '' : have < (+r.n || 0) ? 'short' : 'okc') + '">' + (!st ? '…' : st.ok ? 'готово ' + have : 'банк не открылся') + '</td>' +
-      '<td>' + (can ? '<button class="linkbtn" data-rdel="' + i + '">✕</button>' : '') + '</td></tr>';
-  }).join('');
+  var can = R0.canSet, dis = can ? '' : ' disabled', total = 0, short = false;
+  var bankOpts = function (cur, withDef) { return (withDef ? '<option value="">банк теста' + (R0.bank ? ' (' + esc(R0.bank) + ')' : '') + '</option>' : '<option value="">— выберите банк —</option>') + R0.banks.map(function (b) { return '<option value="' + esc(b[0]) + '"' + (b[0] === cur ? ' selected' : '') + '>' + esc(b[1] + ' (' + b[0] + ')') + '</option>'; }).join(''); };
   var mainSt = R0.stats[R0.bank];
-  return '<div class="lbl">Рецепт: какие вопросы взять из банка ' + tipBtn('recipe') + '</div>' + tipBox('recipe') +
-    '<div class="rmain"><label>Банк теста <select id="rMain"' + (can ? '' : ' disabled') + '>' + bankOpts(R0.bank, false) + '</select></label>' +
-    (mainSt ? '<span class="muted small">' + (mainSt.ok ? 'в банке готово к тестам: <b>' + mainSt.total + '</b> вопросов' : esc(mainSt.error)) + '</span>' : '') + '</div>' +
-    (R0.rules.length ? '<div class="ptable" style="margin-top:8px"><table class="rtable"><thead><tr><th>Банк</th><th>Тип</th><th>Тема</th><th>Компетенция</th><th>Сколько</th><th>В банке</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div>'
-      : '<div class="warnbox">Рецепта пока нет — тест не соберётся. Нажмите «+ строка» и укажите, сколько вопросов взять.</div>') +
+  var head = '<div class="lbl">Правила сборки: сколько и каких вопросов взять из банка ' + tipBtn('recipe') + '</div>' + tipBox('recipe') +
+    '<div class="rmain"><label>Банк теста <select id="rMain"' + dis + '>' + bankOpts(R0.bank, false) + '</select></label>' +
+    (mainSt ? '<span class="muted small">' + (mainSt.ok ? 'в банке готово к тестам: <b>' + mainSt.total + '</b> вопросов' : esc(mainSt.error)) + '</span>' : (R0.bank ? '<span class="muted small">загружаю банк…</span>' : '')) + '</div>' +
+    '<div class="seg2" style="margin:8px 0 12px"><button data-rmode="simple" class="' + (R0.mode === 'simple' ? 'on' : '') + '"' + dis + '>Просто</button><button data-rmode="rows" class="' + (R0.mode === 'rows' ? 'on' : '') + '"' + dis + '>Подробно, по строкам</button></div>';
+  var body = '';
+  if (R0.mode === 'simple') {
+    var sp = R0.simple, th = mainSt ? mainSt.themes : [], cm = mainSt ? mainSt.comps : [];
+    var hA = countFor(mainSt, 'А', sp.themes, sp.comps), hB = countFor(mainSt, 'Б', sp.themes, sp.comps);
+    total = (+sp.a || 0) + (+sp.b || 0); short = (hA !== null && hA < (+sp.a || 0)) || (hB !== null && hB < (+sp.b || 0));
+    var cnt = function (h, n) { return h === null ? '' : '<span class="num ' + (h < n ? 'short' : 'okc') + '">готово ' + h + '</span>'; };
+    body = '<div class="simple">' +
+      '<label>Вопросов А <small>выбор ответа</small><input type="number" min="0" id="sA" value="' + (+sp.a || 0) + '"' + dis + '>' + cnt(hA, +sp.a || 0) + '</label>' +
+      '<label>Вопросов Б <small>развёрнутый, проверяет инструктор</small><input type="number" min="0" id="sB" value="' + (+sp.b || 0) + '"' + dis + '>' + cnt(hB, +sp.b || 0) + '</label></div>' +
+      '<div class="acols" style="margin-top:10px"><div class="acol"><b>Темы <small>(ничего не отмечено — все)</small></b>' + (th.length ? th.map(function (t) { return '<label><input type="checkbox" data-sth="' + esc(t[0]) + '"' + (sp.themes.indexOf(t[0]) >= 0 ? ' checked' : '') + dis + '> <span>' + esc(t[0] + '. ' + t[1]) + '</span></label>'; }).join('') : '<small>в банке нет номеров тем</small>') + '</div>' +
+      '<div class="acol"><b>Компетенции <small>(ничего не отмечено — все)</small></b>' + (cm.length ? cm.map(function (c) { return '<label><input type="checkbox" data-scm="' + esc(c) + '"' + (sp.comps.indexOf(c) >= 0 ? ' checked' : '') + dis + '> <span>' + esc(c) + '</span></label>'; }).join('') : '<small>в банке не заполнена колонка «Компетенция»</small>') + '</div></div>';
+  } else {
+    var rows = R0.rules.map(function (r, i) {
+      var code = r.bank || R0.bank, st = R0.stats[code];
+      var themes = st ? st.themes : [], comps = st ? st.comps : [];
+      var have = countFor(st, r.type, splitL(r.block), splitL(r.comp));
+      total += +r.n || 0; if (have !== null && have < (+r.n || 0)) short = true;
+      return '<tr><td><select data-rr="' + i + ':bank"' + dis + '>' + bankOpts(r.bank, true) + '</select></td>' +
+        '<td><select data-rr="' + i + ':type"' + dis + '><option value="А"' + (r.type !== 'Б' ? ' selected' : '') + '>А — выбор ответа</option><option value="Б"' + (r.type === 'Б' ? ' selected' : '') + '>Б — развёрнутый</option></select></td>' +
+        '<td><select data-rr="' + i + ':block"' + dis + '><option value="">все темы</option>' + themes.map(function (t) { return '<option value="' + esc(t[0]) + '"' + (t[0] === r.block || norm(t[1]) === norm(r.block) ? ' selected' : '') + '>' + esc(t[0] + '. ' + t[1]) + '</option>'; }).join('') + (r.block && r.block.indexOf(',') > 0 ? '<option selected value="' + esc(r.block) + '">' + esc(r.block) + '</option>' : '') + '</select></td>' +
+        '<td><select data-rr="' + i + ':comp"' + dis + '><option value="">все</option>' + comps.map(function (c) { return '<option' + (c === r.comp ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') + '</select></td>' +
+        '<td><input type="number" min="0" data-rr="' + i + ':n" value="' + (+r.n || 0) + '" style="width:70px"' + dis + '></td>' +
+        '<td class="num ' + (have === null ? '' : have < (+r.n || 0) ? 'short' : 'okc') + '">' + (have === null ? '…' : st.ok ? 'готово ' + have : 'банк не открылся') + '</td>' +
+        '<td>' + (can ? '<button class="linkbtn" data-rdel="' + i + '">✕</button>' : '') + '</td></tr>';
+    }).join('');
+    body = (R0.rules.length ? '<div class="ptable"><table class="rtable"><thead><tr><th>Банк</th><th>Тип</th><th>Тема</th><th>Компетенция</th><th>Сколько</th><th>В банке</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div>'
+      : '<div class="warnbox">Строк пока нет — нажмите «+ строка».</div>') + (can ? '<div style="margin-top:8px"><button class="chipb" id="rAdd">+ строка</button></div>' : '');
+  }
+  return head + body +
     '<div class="rsum"><b>Всего в тесте: <span class="num">' + total + '</span> вопросов</b>' + (R0.minutes ? ' · время ' + esc(R0.minutes) + ' мин' : ' · без лимита времени') +
-    (short ? ' · <span class="lock">где-то вопросов в банке меньше, чем нужно — тест возьмёт сколько есть</span>' : '') + '</div>' +
-    (can ? '<div class="drow-acts" style="justify-content:space-between"><span><button class="chipb" id="rAdd">+ строка</button> <select id="rCopy" class="chipb"><option value="">Скопировать рецепт из…</option>' + R0.tests.map(function (t) { return '<option value="' + esc(t[0]) + '">' + esc(t[1]) + '</option>'; }).join('') + '</select></span>' +
-      (R0.dirty ? '<span><button class="btn ghost" id="rCancel">Отмена</button> <button class="btn" id="rSave">Сохранить рецепт</button></span>' : '') + '</div>' : '<div class="muted small">Менять рецепт может администратор или инструктор с правом «Настройки тестов».</div>');
+    (short ? ' · <span class="lock">где-то вопросов в банке меньше, чем нужно — тест возьмёт сколько есть</span>' : '') + (!total ? ' · <span class="lock">тест не соберётся, пока не указано количество</span>' : '') + '</div>' +
+    (can ? '<div class="drow-acts" style="justify-content:space-between"><span><select id="rCopy" class="chipb"><option value="">Скопировать правила из…</option>' + R0.tests.map(function (t) { return '<option value="' + esc(t[0]) + '">' + esc(t[1]) + '</option>'; }).join('') + '</select></span>' +
+      (R0.dirty ? '<span><button class="btn ghost" id="rCancel">Отмена</button> <button class="btn" id="rSave">Сохранить</button></span>' : '') + '</div>' : '<div class="muted small">Менять правила может администратор или инструктор с правом «Настройки тестов».</div>');
 }
 
 function dTable(head, rows, empty, raw) {
@@ -1294,7 +1594,11 @@ function bindPeople(rows) {
   var pall = $('#pall'); if (pall) pall.onchange = function () { var on = this.checked; rows.forEach(function (r) { P.sel[r.id] = on; }); renderPeople(); };
   var cl = $('#pclear'); if (cl) cl.onclick = function () { P.sel = {}; renderPeople(); };
   app.querySelectorAll('[data-open]').forEach(function (td) { td.onclick = function () { openItem(P.kind, td.dataset.open); }; });
-  var bk = $('#pback'); if (bk) bk.onclick = function () { P.open = null; P.detail = null; P.editing = false; renderPeople(); };
+  var bk = $('#pback'); if (bk) bk.onclick = function () {
+    var B = P.backTo; P.backTo = null; P.editing = false; P.editField = null;
+    if (B && B.kind !== P.kind) { openItem(B.kind, B.id); P.sub = 'items'; return; }
+    P.open = null; P.detail = null; renderPeople();
+  };
   app.querySelectorAll('[data-sub]').forEach(function (b) { b.onclick = function () { P.sub = b.dataset.sub; P.editing = false; renderPeople(); }; });
   var ed = $('#pedit'); if (ed) ed.onclick = function () { P.sub = 'overview'; P.editing = true; renderPeople(); };
   var cc = $('#pcancel'); if (cc) cc.onclick = function () { P.editing = false; renderPeople(); };
@@ -1322,7 +1626,8 @@ function bindPeople(rows) {
   var PI = P.items;
   app.querySelectorAll('[data-mv]').forEach(function (b) { b.onclick = function () { var a = b.dataset.mv.split(':'), i = +a[0], j = i + (+a[1]), L = PI.list, x = L[i]; L[i] = L[j]; L[j] = x; PI.dirty = true; renderPeople(); }; });
   app.querySelectorAll('[data-rm]').forEach(function (b) { b.onclick = function () { PI.list.splice(+b.dataset.rm, 1); PI.dirty = true; renderPeople(); }; });
-  app.querySelectorAll('[data-goitem]').forEach(function (b) { b.onclick = function () { openItem('t', b.dataset.goitem); }; });
+  app.querySelectorAll('[data-goitem]').forEach(function (b) { b.onclick = function () { P.backTo = { kind: P.kind, id: P.open, title: itemTitle().title }; var k = b.dataset.goitem; openItem(k.indexOf('test:') === 0 ? 't' : 'm', k); }; });
+  app.querySelectorAll('[data-gogroup]').forEach(function (b) { b.onclick = function () { P.last.people = 'g'; openItem('g', b.dataset.gogroup); }; });
   var ca = $('#ciAdd'); if (ca) ca.onclick = function () { PI.adding = true; renderPeople(); var q = $('#ciq'); if (q) q.focus(); };
   app.querySelectorAll('[data-cadd]').forEach(function (c) { c.onchange = function () {
     var cube = P.detail.allCubes.filter(function (x) { return x.key === c.dataset.cadd; })[0];
@@ -1346,8 +1651,23 @@ function bindPeople(rows) {
     var L = P.detail.leads; busy(true);
     call('saveLeads', S.token, L.course, P.kind === 'g' ? P.open : '', P.leads.map).then(function () { busy(false); toast('Сохранено'); P.leads = null; loadDetail(P.open); }).catch(handle);
   };
-  // рецепт
+  // правила сборки
   var R0 = P.recipe;
+  app.querySelectorAll('[data-rmode]').forEach(function (b) { b.onclick = function () {
+    if (R0.mode === b.dataset.rmode) return;
+    R0.mode = b.dataset.rmode; R0.dirty = true;
+    if (R0.mode === 'rows' && !R0.rules.length) {
+      var sp = R0.simple, bl = sp.themes.join(', '), cm = sp.comps.join(', ');
+      if (+sp.a) R0.rules.push({ bank: '', type: 'А', block: bl, comp: cm, n: +sp.a });
+      if (+sp.b) R0.rules.push({ bank: '', type: 'Б', block: bl, comp: cm, n: +sp.b });
+      if (!R0.rules.length) R0.rules.push({ bank: '', type: 'А', block: '', comp: '', n: 10 });
+    }
+    renderPeople();
+  }; });
+  var sA = $('#sA'); if (sA) sA.onchange = function () { R0.simple.a = parseInt(sA.value, 10) || 0; R0.dirty = true; renderPeople(); };
+  var sB = $('#sB'); if (sB) sB.onchange = function () { R0.simple.b = parseInt(sB.value, 10) || 0; R0.dirty = true; renderPeople(); };
+  app.querySelectorAll('[data-sth]').forEach(function (c) { c.onchange = function () { var a = R0.simple.themes, v = c.dataset.sth; if (c.checked) { if (a.indexOf(v) < 0) a.push(v); } else a.splice(a.indexOf(v), 1); R0.dirty = true; renderPeople(); }; });
+  app.querySelectorAll('[data-scm]').forEach(function (c) { c.onchange = function () { var a = R0.simple.comps, v = c.dataset.scm; if (c.checked) { if (a.indexOf(v) < 0) a.push(v); } else a.splice(a.indexOf(v), 1); R0.dirty = true; renderPeople(); }; });
   app.querySelectorAll('[data-rr]').forEach(function (el) { el.onchange = function () {
     var a = el.dataset.rr.split(':'), r = R0.rules[+a[0]];
     r[a[1]] = a[1] === 'n' ? (parseInt(el.value, 10) || 0) : el.value;
@@ -1356,18 +1676,21 @@ function bindPeople(rows) {
   }; });
   app.querySelectorAll('[data-rdel]').forEach(function (b) { b.onclick = function () { R0.rules.splice(+b.dataset.rdel, 1); R0.dirty = true; renderPeople(); }; });
   var ra = $('#rAdd'); if (ra) ra.onclick = function () { R0.rules.push({ bank: '', type: 'А', block: '', comp: '', n: 5 }); R0.dirty = true; renderPeople(); };
-  var rm = $('#rMain'); if (rm) rm.onchange = function () { R0.bank = rm.value; R0.dirty = true; needStats(rm.value); renderPeople(); };
+  var rm = $('#rMain'); if (rm) rm.onchange = function () { R0.bank = rm.value; R0.simple.themes = []; R0.simple.comps = []; R0.dirty = true; needStats(rm.value); renderPeople(); };
   var rc = $('#rCopy'); if (rc) rc.onchange = function () {
     if (!rc.value) return; busy(true);
     call('getTestRecipe', S.token, rc.value).then(function (o) {
-      busy(false); R0.rules = o.rules.map(function (r) { return { bank: r.bank || (o.bank !== R0.bank ? o.bank : ''), type: r.type, block: r.block, comp: r.comp, n: r.n }; });
-      Object.keys(o.stats).forEach(function (k) { R0.stats[k] = o.stats[k]; }); R0.dirty = true; toast('Рецепт скопирован — проверьте и сохраните'); renderPeople();
+      busy(false); R0.mode = o.mode; R0.simple = o.simple;
+      R0.rules = o.rules.map(function (r) { return { bank: r.bank || (o.bank !== R0.bank ? o.bank : ''), type: r.type, block: r.block, comp: r.comp, n: r.n }; });
+      if (!R0.bank) R0.bank = o.bank;
+      Object.keys(o.stats).forEach(function (k) { R0.stats[k] = o.stats[k]; }); R0.dirty = true; toast('Правила скопированы — проверьте и сохраните'); renderPeople();
     }).catch(handle);
   };
   var rx = $('#rCancel'); if (rx) rx.onclick = function () { P.recipe = null; renderPeople(); };
   var rs = $('#rSave'); if (rs) rs.onclick = function () {
     busy(true);
-    call('saveTestRecipe', S.token, R0.id, R0.rules, R0.bank).then(function (r) { busy(false); toast('Рецепт сохранён: строк ' + r.saved); P.recipe = null; P.data.t = null; reloadPeopleKeep(P.open); }).catch(handle);
+    var simple = R0.mode === 'simple' ? R0.simple : null;
+    call('saveTestRecipe', S.token, R0.id, simple ? null : R0.rules, R0.bank, simple).then(function () { busy(false); toast('Правила сборки сохранены'); P.recipe = null; P.data.t = null; reloadPeopleKeep(P.open); }).catch(handle);
   };
   app.querySelectorAll('[data-perm]').forEach(function (c) { c.onchange = function () {
     busy(true); call('bulkPeople', S.token, 'i', [P.open], 'perm', { perm: c.dataset.perm, on: c.checked }).then(function () { busy(false); toast('Право обновлено'); }).catch(handle);
@@ -1406,9 +1729,9 @@ function createForm(kind, inCourse) {
     { key: 'Название', label: 'Название теста', ph: 'Итоговый тест' },
     { key: 'Курс', label: 'Курс', options: (inCourse ? courses.filter(function (c) { return c[0] === inCourse; }) : []).concat(courses.filter(function (c) { return c[0] !== inCourse; })) },
     { key: 'Вид', label: 'Вид', options: ['Входной', 'Промежуточный', 'Итоговый', 'Квиз'] },
-    { key: 'Ссылка на банк', label: 'Банк вопросов (сколько и каких вопросов — на следующем шаге, во вкладке «Рецепт»)', options: [['', '— выберу позже —']].concat(banks) },
+    { key: 'Ссылка на банк', label: 'Банк вопросов (сколько и каких вопросов — на следующем шаге, вкладка «Правила сборки»)', options: [['', '— выберу позже —']].concat(banks) },
     { key: 'Время, мин', label: 'Время, мин (пусто — без лимита)', type: 'number' }
-  ], function (v) { busy(true); return call('createItem', S.token, 'test', v).then(function (r) { busy(false); toast('Тест создан — настройте рецепт'); P.data = {}; P.kind = 't'; openItem('t', r.id); P.sub = 'recipe'; }); });
+  ], function (v) { busy(true); return call('createItem', S.token, 'test', v).then(function (r) { busy(false); toast('Тест создан — задайте правила сборки'); P.data = {}; P.kind = 't'; openItem('t', r.id); P.sub = 'recipe'; }); });
   if (kind === 'm') return formModal('Новый материал', [
     { key: 'Название', label: 'Название', ph: 'Памятка по страховке' },
     { key: 'Тип', label: 'Тип', options: ['PDF', 'Видео', 'Презентация', 'Ссылка', 'Документ'] },
@@ -1427,7 +1750,7 @@ function formModal(title, fields, onOk) {
   var m = document.createElement('div'); m.className = 'modal';
   m.innerHTML = '<div class="box"><h3>' + esc(title) + '</h3>' + fields.map(function (f) {
     var inp = f.options ? '<select name="' + esc(f.key) + '">' + f.options.map(function (o) { var v = Array.isArray(o) ? o[0] : o, l = Array.isArray(o) ? o[1] : o; return '<option value="' + esc(v) + '">' + esc(l) + '</option>'; }).join('') + '</select>'
-      : '<input name="' + esc(f.key) + '"' + (f.type ? ' type="' + f.type + '"' : '') + ' placeholder="' + esc(f.ph || '') + '">';
+      : '<input name="' + esc(f.key) + '"' + (f.type ? ' type="' + f.type + '"' : '') + ' placeholder="' + esc(f.ph || '') + '"' + (f.value ? ' value="' + esc(f.value) + '"' : '') + '>';
     return '<label class="field"><span>' + esc(f.label) + '</span>' + inp + '</label>';
   }).join('') + '<div class="err"></div><div class="btns"><button class="btn ghost" data-x>Отмена</button><button class="btn" data-ok>Готово</button></div></div>';
   document.body.appendChild(m);

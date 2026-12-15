@@ -754,6 +754,7 @@ function logoutNow() {
 function handle(e) {
   busy(false);
   if (isSession(e)) { LS.del('token'); showLogin(t('Сеанс истёк — войдите заново')); return; }
+  if (/Неизвестная команда/.test(errText(e))) { modal('Сервер старой версии', 'Страница новая, а Code.gs в Apps Script — старый (или развёрнут не той версией). Откройте Apps Script → замените Code.gs → Ctrl+S → Развернуть → Управление развёртываниями → ✏️ → Версия: «Новая версия» → Развернуть. Потом обновите эту страницу.'); return; }
   toast(errText(e));
 }
 

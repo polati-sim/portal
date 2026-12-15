@@ -390,12 +390,29 @@ table.dt tr.click{cursor:pointer}table.dt tr.click:hover td{background:#FAFAFA}
   .login{padding:12px}.login .lside,.login .lform{padding:26px 32px}.login .lside{min-height:0}
   .login .role{padding:12px 10px}.login .role .ring{width:34px;height:34px}.login .field{margin-bottom:10px}
 }
+.bcard{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}
+.bch{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid #F0F0F0}.bci{width:32px;height:32px;border-radius:8px;background:#F4F4F4;display:flex;align-items:center;justify-content:center}.bci svg{width:18px;height:18px}
+.bct{flex:1;display:flex;flex-direction:column;gap:2px}.bct small{color:#8a8a8a;font-size:12px}.bct select{max-width:420px}
+.rhd,.rrw{display:grid;grid-template-columns:70px 170px 1fr 1fr 80px 140px 24px;gap:10px;align-items:center;padding:6px 16px}
+.rhd{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#9C9C9C;font-weight:700;padding-top:10px}
+.rrw{border-top:1px solid #F4F4F4}.rrw select,.rrw input{width:100%;min-width:0}.rrw input{text-align:center;font-weight:700}
+.slot{font-size:12px;color:#7a7a7a;font-weight:600}.have{font-size:12px}.have.short{color:var(--sun)}.have.okc{color:var(--teal)}
+.linkbtn.x{color:#BDBDBD}.addr{margin:6px 16px 10px;font-size:13px}
+.addbank{width:100%;border:2px dashed #CFCFCF;border-radius:12px;background:#fff;padding:12px;font:inherit;font-weight:700;color:#5a5a5a;cursor:pointer;margin-bottom:12px}
+.rtot{background:var(--steel);color:#fff;border-radius:12px;padding:12px 18px;display:flex;gap:26px;align-items:center;margin-bottom:10px}.rtot small{display:block;color:#cfcfcf;font-size:11px}.rtot b{font-size:20px}.rtot .rmsg{margin-left:auto;color:#FFB27A;font-size:13px}
+@media(max-width:800px){.rhd{display:none}.rrw{grid-template-columns:1fr 1fr;}.rrw .slot{grid-column:1/-1}}
+.frow .fv{min-width:0;overflow-wrap:anywhere;word-break:break-word}.frow .fk{flex:0 0 auto;max-width:48%}
+.picw{min-width:72px;min-height:72px}.picw .cover,.picw .pic.big{width:72px;height:72px;flex:0 0 72px}.picw .cover svg{width:30px;height:30px}
+.logo-dk{display:none;width:34px;height:31px}
+@media (min-width:900px){.login .lside .logo img{display:none}.login .lside .logo-dk{display:inline-block}}
+.gcard{height:100%;transition:border-color .15s}.gcard:hover{border-color:#9C9C9C}.gcard:focus{outline:none}.gcard:focus-visible{outline:2px solid var(--sun)}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <mask id="triT" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="90"><polygon points="50.0,6.0 5.5,84.0 94.5,84.0" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round"/><polygon points="50.0,37.2 32.2,68.4 67.8,68.4" fill="#000"/></mask>
 <mask id="triC" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="90"><rect width="100" height="90" fill="#fff"/><circle cx="50" cy="6" r="31.6" fill="#000"/><circle cx="5.5" cy="84" r="31.6" fill="#000"/><circle cx="94.5" cy="84" r="31.6" fill="#000"/></mask>
+<symbol id="triDark" viewBox="0 0 100 90"><g mask="url(#triT)"><rect width="100" height="90" mask="url(#triC)" fill="#fff"/><g fill="#FF6700"><circle cx="50" cy="6" r="28"/><circle cx="5.5" cy="84" r="28"/><circle cx="94.5" cy="84" r="28"/></g></g></symbol>
 <symbol id="triSym" viewBox="0 0 100 90"><g mask="url(#triT)" fill="currentColor"><rect width="100" height="90" mask="url(#triC)"/><circle cx="50" cy="6" r="28"/><circle cx="5.5" cy="84" r="28"/><circle cx="94.5" cy="84" r="28"/></g></symbol>
 </defs></svg>
 <div id="app"></div>
@@ -599,13 +616,14 @@ var CONN = '<button type="button" class="connbtn" data-conn aria-label="Связ
 
 /* ===== вход ===== */
 function showLogin(msg) {
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
   stopTimers();
   var role = LS.get('lastRole') || 'student';
   var lang = LS.get('lang') || 'RU';
   UI = lang;
   app.innerHTML =
     '<div class="login wmbg"><div class="box"><div class="lside">' +
-    '<div class="lhead"><div class="logo">' + LOGO + '<span>' + t('Учебный портал') + ' <b>ПРОСТАФ</b></span></div>' +
+    '<div class="lhead"><div class="logo">' + LOGO + '<svg class="logo-dk" viewBox="0 0 100 90" aria-hidden="true"><use href="#triDark"/></svg><span>' + t('Учебный портал') + ' <b>ПРОСТАФ</b></span></div>' +
     '<div class="langsw" role="group" aria-label="Язык"><button type="button" data-l="RU">RU</button><button type="button" data-l="KZ">KZ</button></div></div>' +
     '<h1>' + t('Добро') + ' <em>' + t('пожаловать') + '</em></h1>' +
     '<p class="about">' + t('Здесь вы проходите тесты курса и видите свои результаты. Ответы сохраняются автоматически — если связь пропадёт, ничего не потеряется.') + '</p>' +
@@ -683,7 +701,19 @@ function loadHome() {
   return call('getHome', S.token).then(function (h) {
     busy(false); S.home = h; S.cab = null; UI = h.role === 'student' ? (h.lang || 'RU') : 'RU';
     if (h.role === 'student') renderHome(h); else renderStaff(h);
+    applyRoute_();
   }).catch(handle);
+}
+/* адрес страницы: после обновления (F5) открываем то же место */
+var ROUTE0 = (location.hash || '').replace(/^#\/?/, '');
+function setRoute(r) { try { if (location.hash.slice(1) !== r) history.replaceState(null, '', '#' + r); } catch (e) {} }
+function applyRoute_() {
+  var r = ROUTE0; ROUTE0 = ''; if (!r) return;
+  var a = r.split('/').map(function (x) { try { return decodeURIComponent(x); } catch (e) { return x; } });
+  if (S.home && S.home.role === 'student') { if (a[0] === 's' && a[1] && a[1] !== 'home' && a[1] !== 'result') openStuTab(a[1]); return; }
+  if (a[0] === 'review') openReview();
+  else if (a[0] === 'list' && a[1]) { P.open = null; openPeople(a[1]); }
+  else if (a[0] === 'item' && a[1] && a[2]) { openItem(a[1], a[2]); if (a[3]) P.sub = a[3]; }
 }
 
 function topBar(name, sub) {
@@ -816,7 +846,7 @@ function courseCardHtml(h) {
     '<span class="go">' + tr('Открыть курс') + ' →</span></span></button>';
 }
 function renderHome(h) {
-  S.stab = 'home';
+  S.stab = 'home'; setRoute('s/home');
   var now = h.tests.filter(function (t) { return t.state === 'continue' || t.state === 'available'; }).slice(0, 3);
   app.innerHTML = topBar(h.name, [h.group, h.courseTitle].filter(Boolean).join(' · ')) + stuNav('home') +
     '<div class="wrap"><h1>' + tr('Моё') + ' <em>' + tr('обучение') + '</em></h1>' + courseCardHtml(h) +
@@ -869,6 +899,7 @@ function bindFiles() {
 }
 function renderStuTab() {
   var h = S.home, c = S.cab, tab = S.stab, body = '';
+  setRoute('s/' + tab);
   if (tab === 'course') {
     var C = c.course, byId = {}; (c.tests || h.tests).forEach(function (t) { byId[t.id] = t; });
     var pct = C.total ? Math.round(C.done / C.total * 100) : 0, mod = null;
@@ -959,19 +990,19 @@ function bindNav() {
 
 /* ===== обзор: сделать сейчас · мои группы · сроки · лента · требует внимания ===== */
 function renderStaff(h) {
-  R.home = h;
+  R.home = h; setRoute('home');
   var admin = h.role === 'admin';
   var tiles = '<div class="tiles t4">' +
     '<button class="tile hot" id="goReview"><span class="num">' + (h.pending || 0) + '</span><b>ждут проверки</b><small>' + (h.oldest ? 'самый старый с ' + esc(h.oldest) : 'новых нет') + '</small></button>' +
     '<button class="tile" id="goFlag"><span class="num">' + (h.flagged || 0) + '</span><b>«непонятный вопрос»</b><small>' + (h.flagged ? 'посмотреть, какие вопросы' : 'отметок нет') + '</small></button>' +
     '<div class="tile"><span class="num">' + ((h.due || []).length) + '</span><b>сроки на неделе</b><small>' + ((h.due || [])[0] ? esc(h.due[0].what) + ' · ' + esc(h.due[0].due) : 'ближайших нет') + '</small></div>' +
     '<div class="tile"><span class="num">' + (h.live || 0) + '</span><b>проходят сейчас</b><small>тесты в ваших группах</small></div></div>';
-  var quick = '<div class="quick">' + (h.canCreateGroup ? '<button class="chipb" data-q="group">+ Группа</button>' : '') + '<button class="chipb" data-q="student">+ Слушатель</button><button class="chipb" data-q="assign">Назначить →</button><button class="chipb" data-q="review">Проверить ответы</button></div>';
+  var quick = '<div class="quick">' + (h.canCreateGroup ? '<button class="chipb" data-q="group">+ Группа</button>' : '') + '<button class="chipb" data-q="student">+ Слушатель</button>' + (admin ? '<button class="chipb" data-q="inst">+ Инструктор / администратор</button>' : '') + '<button class="chipb" data-q="assign">Назначить →</button><button class="chipb" data-q="review">Проверить ответы</button></div>';
   var gc = (h.groupCards || []).map(function (g) {
     return '<button class="gcard" data-g="' + esc(g.id) + '"><div class="gtop"><b>' + esc(g.id) + '</b>' + (g.pending ? '<span class="pend">' + g.pending + ' ждут проверки</span>' : '') + '</div>' +
       '<div class="gcourse">' + esc(g.course) + '</div><div class="muted small">' + esc([g.dates, g.n + ' чел.', g.status].filter(Boolean).join(' · ')) + '</div>' +
       '<div class="muted small">' + (g.inst ? 'Ведут: ' + esc(g.inst) : '<span class="lock">нет инструктора</span>') + '</div>' +
-      '<div class="pbar"><i style="width:' + g.progress + '%"></i></div><small class="muted">пройдено ' + g.progress + '%</small></button>';
+      '<div class="pbar" style="margin-top:auto"><i style="width:' + g.progress + '%"></i></div><small class="muted">пройдено ' + g.progress + '%</small></button>';
   }).join('') || '<div class="empty wmbg"><span>Групп пока нет.' + (h.canCreateGroup ? ' Создайте первую: «+ Группа».' : '') + '</span></div>';
   var due = (h.due || []).length ? '<ul class="tri">' + h.due.map(function (x) { return '<li><b class="num">' + esc(x.due) + '</b> · ' + esc(x.what) + ' <span class="muted">— ' + esc(x.to) + '</span></li>'; }).join('') + '</ul>' : '<div class="muted small">На ближайшую неделю сроков нет.</div>';
   var feed = (h.feed || []).length ? '<div class="feed">' + h.feed.map(function (f) { return '<div><span class="muted small num">' + esc(f.when) + '</span> ' + esc(f.text) + '</div>'; }).join('') + '</div>' : '<div class="muted small">Пока тихо.</div>';
@@ -993,13 +1024,14 @@ function renderStaff(h) {
     var q = b.dataset.q;
     if (q === 'review') return openReview();
     if (q === 'assign') return openAssign({});
-    var k = q === 'group' ? 'g' : 's';
+    var k = q === 'group' ? 'g' : q === 'inst' ? 'i' : 's';
     busy(true); P.kind = k; P.open = null;
     call('getPeople', S.token, k).then(function (d) { busy(false); P.data[k] = d; renderPeople(); if (k === 'g') addGroupForm(); else addPersonForm(); }).catch(handle);
   }; });
 }
 
 function openReview() {
+  setRoute('review');
   if (R.home && !R.home.canReview) { toast('Нет права «Проверка теории» — включите его в листе «Инструкторы»'); return; }
   busy(true);
   call('getReviewQueue', S.token, R.filters).then(function (res) {
@@ -1174,6 +1206,7 @@ function blocksHtml(sec) {
 }
 
 function renderPeople() {
+  setRoute(P.open ? 'item/' + P.kind + '/' + encodeURIComponent(P.open) + '/' + (P.sub || 'overview') : 'list/' + P.kind);
   if (P.open) return renderItemPage();
   var d = P.data[P.kind], h = R.home || {}, sec = secOf(P.kind);
   var cols = pCols(d), rows = pRows(d, cols), ex = P.excl[P.kind] || {};
@@ -1266,10 +1299,11 @@ function renderItemPage() {
   var actions = (canEdit && !P.editing ? '<button class="btn ghost" id="pedit">Изменить всё</button>' : '') +
     (canCopy ? '<button class="btn ghost" id="pcopy">Копировать</button>' : '') +
     (P.kind !== 'b' && P.open !== 'course:' ? '<button class="btn sun" id="dAssign">Назначить →</button>' : '');
-  var cf = COVER_FIELD[P.kind], cover = '', pic = '<span class="pic big">' + IC[P.kind] + '</span>';
+  var cf = COVER_FIELD[P.kind], cover = '', pic = cf ? '<span class="cover"></span>' : '<span class="pic big">' + IC[P.kind] + '</span>';
   if (cf && D && D.id === P.open) {
     var fv = (D.fields.filter(function (f) { return f.k === cf; })[0] || {}).v || '';
     if (fv && IMG[fv]) pic = '<span class="cover"><img alt="" src="' + IMG[fv] + '"></span>';
+    else if (!fv || IMG[fv] === '') pic = '<span class="cover">' + IC[P.kind] + '</span>';
     else if (fv && IMG[fv] === undefined) { IMG[fv] = null; call('getImage', fv).then(function (x) { IMG[fv] = x || ''; if (P.detail === D) renderPeople(); }).catch(function () { IMG[fv] = ''; }); }
     if (D.canSet) cover = '<button class="linkbtn covbtn" data-gallery="' + esc(cf) + '">' + (fv ? 'Заменить обложку' : 'Выбрать обложку') + '</button>';
   }
@@ -1292,10 +1326,12 @@ function bindItemExtras() {
     if (g.open) { P.backTo = { kind: P.kind, id: P.open, title: itemTitle().title }; return openItem(g.open.indexOf('test:') === 0 ? 't' : 'm', g.open); }
     if (g.gallery) return openGallery(g.gallery);
     if (g.sub) { P.sub = g.sub; P.editField = null; return renderPeople(); }
+    if (g.field === 'Ссылка на банк' && P.kind === 't') { P.sub = 'recipe'; return renderPeople(); }
     if (g.field) { P.sub = 'overview'; P.editField = g.field; renderPeople(); var el = app.querySelector('[data-frow="' + g.field + '"]'); if (el) { el.scrollIntoView({ block: 'center' }); var c = el.querySelector('input,select'); if (c) c.focus(); } }
   }; });
   app.querySelectorAll('[data-pen]').forEach(function (b) { b.onclick = function () {
     var k = b.dataset.pen; if (k === COVER_FIELD[P.kind]) return openGallery(k);
+    if (k === 'Ссылка на банк' && P.kind === 't') { P.sub = 'recipe'; P.editField = null; return renderPeople(); }
     P.editField = k; renderPeople(); var el = app.querySelector('[data-frow="' + k + '"] input,[data-frow="' + k + '"] select'); if (el) el.focus();
   }; });
   app.querySelectorAll('[data-fcancel]').forEach(function (b) { b.onclick = function () { P.editField = null; renderPeople(); }; });
@@ -1430,6 +1466,7 @@ function renderDetail(D, d) {
   } else {
     html = dTable(['Что', 'Где', 'Когда', 'Итог'], D.history.map(function (x) { return [x.what, x.where, x.when, x.who]; }), 'Истории пока нет.');
   }
+  if (P.kind === 't' && P.sub === 'history') html = '<div class="drow-acts" style="justify-content:flex-start;margin:0 0 10px"><button class="chipb" id="tExport">Выгрузить результаты по вопросам (Excel)</button><span class="muted small">строка — попытка, столбики № 1… — вопросы по схеме теста</span></div>' + html;
   return html;
 }
 /* «Обзор» курса и теста — по смысловым блокам, строками «название — значение» */
@@ -1468,7 +1505,8 @@ function renderGrouped(D) {
         (f.edit && !P.editing && !inl ? '<button class="pen" data-pen="' + esc(f.k) + '" aria-label="Изменить">✎</button>' : '<span class="pen0"></span>') + '</div>';
     }).join('') + '</div>';
   });
-  return '<div class="fsecs">' + out + '</div>' + (P.editing ? '<div class="drow-acts"><button class="btn ghost" id="pcancel">Отмена</button><button class="btn" id="psave">Сохранить</button></div>' : '');
+  var pre = P.kind === 't' ? '<div class="note" style="margin:0 0 10px">Сколько вопросов и из каких банков — во вкладке <button class="linkbtn" data-sub="recipe">«Правила сборки» ›</button></div>' : '';
+  return pre + '<div class="fsecs">' + out + '</div>' + (P.editing ? '<div class="drow-acts"><button class="btn ghost" id="pcancel">Отмена</button><button class="btn" id="psave">Сохранить</button></div>' : '');
 }
 
 /* дата из таблицы (14.12.2026) → для календарика (2026-12-14) */
@@ -1529,6 +1567,17 @@ function countFor(st, type, blocks, comps) {
   return have;
 }
 function splitL(v) { v = String(v || '').trim(); return !v || norm(v) === 'все' ? [] : v.split(/\s*[,;]\s*/).filter(String); }
+function recipeCards(R0) {
+  if (R0.cards) return R0.cards;
+  var cards = [], by = {};
+  R0.rules.forEach(function (r) {
+    var b = r.bank || R0.bank || '';
+    if (!by[b]) { by[b] = { bank: b, rows: [] }; cards.push(by[b]); }
+    by[b].rows.push({ type: r.type, block: r.block || '', comp: r.comp || '', n: +r.n || 0 });
+  });
+  if (!cards.length) cards.push({ bank: R0.bank || '', rows: [{ type: 'А', block: '', comp: '', n: 10 }] });
+  return (R0.cards = cards);
+}
 function renderRecipe() {
   var R0 = P.recipe;
   if (!R0 || R0.id !== P.open.replace(/^test:/, '')) {
@@ -1538,46 +1587,66 @@ function renderRecipe() {
     }
     return '<div class="muted small" style="padding:12px 0">загружаю правила и банк…</div>';
   }
-  var can = R0.canSet, dis = can ? '' : ' disabled', total = 0, short = false;
-  var bankOpts = function (cur, withDef) { return (withDef ? '<option value="">банк теста' + (R0.bank ? ' (' + esc(R0.bank) + ')' : '') + '</option>' : '<option value="">— выберите банк —</option>') + R0.banks.map(function (b) { return '<option value="' + esc(b[0]) + '"' + (b[0] === cur ? ' selected' : '') + '>' + esc(b[1] + ' (' + b[0] + ')') + '</option>'; }).join(''); };
-  var mainSt = R0.stats[R0.bank];
-  var head = '<div class="lbl">Правила сборки: сколько и каких вопросов взять из банка ' + tipBtn('recipe') + '</div>' + tipBox('recipe') +
-    '<div class="rmain"><label>Банк теста <select id="rMain"' + dis + '>' + bankOpts(R0.bank, false) + '</select></label>' +
-    (mainSt ? '<span class="muted small">' + (mainSt.ok ? 'в банке готово к тестам: <b>' + mainSt.total + '</b> вопросов' : esc(mainSt.error)) + '</span>' : (R0.bank ? '<span class="muted small">загружаю банк…</span>' : '')) + '</div>' +
-    '<div class="seg2" style="margin:8px 0 12px"><button data-rmode="simple" class="' + (R0.mode === 'simple' ? 'on' : '') + '"' + dis + '>Просто</button><button data-rmode="rows" class="' + (R0.mode === 'rows' ? 'on' : '') + '"' + dis + '>Подробно, по строкам</button></div>';
-  var body = '';
-  if (R0.mode === 'simple') {
-    var sp = R0.simple, th = mainSt ? mainSt.themes : [], cm = mainSt ? mainSt.comps : [];
-    var hA = countFor(mainSt, 'А', sp.themes, sp.comps), hB = countFor(mainSt, 'Б', sp.themes, sp.comps);
-    total = (+sp.a || 0) + (+sp.b || 0); short = (hA !== null && hA < (+sp.a || 0)) || (hB !== null && hB < (+sp.b || 0));
-    var cnt = function (h, n) { return h === null ? '' : '<span class="num ' + (h < n ? 'short' : 'okc') + '">готово ' + h + '</span>'; };
-    body = '<div class="simple">' +
-      '<label>Вопросов А <small>выбор ответа</small><input type="number" min="0" id="sA" value="' + (+sp.a || 0) + '"' + dis + '>' + cnt(hA, +sp.a || 0) + '</label>' +
-      '<label>Вопросов Б <small>развёрнутый, проверяет инструктор</small><input type="number" min="0" id="sB" value="' + (+sp.b || 0) + '"' + dis + '>' + cnt(hB, +sp.b || 0) + '</label></div>' +
-      '<div class="acols" style="margin-top:10px"><div class="acol"><b>Темы <small>(ничего не отмечено — все)</small></b>' + (th.length ? th.map(function (t) { return '<label><input type="checkbox" data-sth="' + esc(t[0]) + '"' + (sp.themes.indexOf(t[0]) >= 0 ? ' checked' : '') + dis + '> <span>' + esc(t[0] + '. ' + t[1]) + '</span></label>'; }).join('') : '<small>в банке нет номеров тем</small>') + '</div>' +
-      '<div class="acol"><b>Компетенции <small>(ничего не отмечено — все)</small></b>' + (cm.length ? cm.map(function (c) { return '<label><input type="checkbox" data-scm="' + esc(c) + '"' + (sp.comps.indexOf(c) >= 0 ? ' checked' : '') + dis + '> <span>' + esc(c) + '</span></label>'; }).join('') : '<small>в банке не заполнена колонка «Компетенция»</small>') + '</div></div>';
-  } else {
-    var rows = R0.rules.map(function (r, i) {
-      var code = r.bank || R0.bank, st = R0.stats[code];
-      var themes = st ? st.themes : [], comps = st ? st.comps : [];
-      var have = countFor(st, r.type, splitL(r.block), splitL(r.comp));
-      total += +r.n || 0; if (have !== null && have < (+r.n || 0)) short = true;
-      return '<tr><td><select data-rr="' + i + ':bank"' + dis + '>' + bankOpts(r.bank, true) + '</select></td>' +
-        '<td><select data-rr="' + i + ':type"' + dis + '><option value="А"' + (r.type !== 'Б' ? ' selected' : '') + '>А — выбор ответа</option><option value="Б"' + (r.type === 'Б' ? ' selected' : '') + '>Б — развёрнутый</option></select></td>' +
-        '<td><select data-rr="' + i + ':block"' + dis + '><option value="">все темы</option>' + themes.map(function (t) { return '<option value="' + esc(t[0]) + '"' + (t[0] === r.block || norm(t[1]) === norm(r.block) ? ' selected' : '') + '>' + esc(t[0] + '. ' + t[1]) + '</option>'; }).join('') + (r.block && r.block.indexOf(',') > 0 ? '<option selected value="' + esc(r.block) + '">' + esc(r.block) + '</option>' : '') + '</select></td>' +
-        '<td><select data-rr="' + i + ':comp"' + dis + '><option value="">все</option>' + comps.map(function (c) { return '<option' + (c === r.comp ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') + '</select></td>' +
-        '<td><input type="number" min="0" data-rr="' + i + ':n" value="' + (+r.n || 0) + '" style="width:70px"' + dis + '></td>' +
-        '<td class="num ' + (have === null ? '' : have < (+r.n || 0) ? 'short' : 'okc') + '">' + (have === null ? '…' : st.ok ? 'готово ' + have : 'банк не открылся') + '</td>' +
-        '<td>' + (can ? '<button class="linkbtn" data-rdel="' + i + '">✕</button>' : '') + '</td></tr>';
+  var can = R0.canSet, dis = can ? '' : ' disabled', total = 0, totA = 0, totB = 0, short = 0, slot = 0;
+  var cards = recipeCards(R0);
+  var bname = function (c) { var b = R0.banks.filter(function (x) { return x[0] === c; })[0]; return b ? b[1] : c; };
+  var html = (R0.notes || []).map(function (n) { return '<div class="note">' + esc(n) + '</div>'; }).join('') +
+    '<div class="muted small" style="margin:4px 0 12px">Откуда и сколько вопросов брать. Вопросы идут по порядку строк: у всех слушателей № 1… стоят на одних местах — так удобно сравнивать в выгрузке. ' + tipBtn('recipe') + '</div>' + tipBox('recipe');
+  html += cards.map(function (cd, ci) {
+    if (cd.bank && !(cd.bank in R0.stats)) setTimeout(function () { needStats(cd.bank); }, 0);
+    var st = R0.stats[cd.bank];
+    var themes = st ? st.themes : [], comps = st ? st.comps : [];
+    var info = !cd.bank ? '<span class="lock">выберите банк</span>' : !st ? 'загружаю банк…' : st.ok ? 'готово к тестам ' + st.total + ' · А ' + countFor(st, 'А', [], []) + ' · Б ' + countFor(st, 'Б', [], []) + (themes.length ? ' · тем ' + themes.length : '') + (comps.length ? ' · компетенций ' + comps.length : '') : '<span class="lock">' + esc(st.error) + '</span>';
+    var rows = cd.rows.map(function (r, ri) {
+      var have = countFor(st, r.type, splitL(r.block), splitL(r.comp)), n = +r.n || 0;
+      total += n; if (r.type === 'Б') totB += n; else totA += n;
+      if (have !== null && have < n) short++;
+      var from = slot + 1; slot += n;
+      var k = ci + ':' + ri;
+      return '<div class="rrw"><span class="slot">' + (n ? '№ ' + from + (n > 1 ? '–' + slot : '') : '—') + '</span>' +
+        '<select data-rr="' + k + ':type"' + dis + '><option value="А"' + (r.type !== 'Б' ? ' selected' : '') + '>А · выбор ответа</option><option value="Б"' + (r.type === 'Б' ? ' selected' : '') + '>Б · развёрнутый</option></select>' +
+        '<select data-rr="' + k + ':block"' + dis + '><option value="">все темы</option>' + themes.map(function (t) { return '<option value="' + esc(t[0]) + '"' + (t[0] === r.block || norm(t[1]) === norm(r.block) ? ' selected' : '') + '>' + esc(t[0] + '. ' + t[1]) + '</option>'; }).join('') + (r.block && r.block.indexOf(',') > 0 ? '<option selected value="' + esc(r.block) + '">' + esc(r.block) + '</option>' : '') + '</select>' +
+        '<select data-rr="' + k + ':comp"' + dis + '><option value="">все компетенции</option>' + comps.map(function (c) { return '<option' + (c === r.comp ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') + '</select>' +
+        '<input type="number" min="0" data-rr="' + k + ':n" value="' + n + '"' + dis + '>' +
+        '<span class="have ' + (have === null ? '' : have < n ? 'short' : 'okc') + '">' + (have === null ? '' : have < n ? '! есть только ' + have : '✓ хватает (' + have + ')') + '</span>' +
+        (can ? '<button class="linkbtn x" data-rdel="' + k + '" title="Убрать строку">✕</button>' : '<span></span>') + '</div>';
     }).join('');
-    body = (R0.rules.length ? '<div class="ptable"><table class="rtable"><thead><tr><th>Банк</th><th>Тип</th><th>Тема</th><th>Компетенция</th><th>Сколько</th><th>В банке</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div>'
-      : '<div class="warnbox">Строк пока нет — нажмите «+ строка».</div>') + (can ? '<div style="margin-top:8px"><button class="chipb" id="rAdd">+ строка</button></div>' : '');
-  }
-  return head + body +
-    '<div class="rsum"><b>Всего в тесте: <span class="num">' + total + '</span> вопросов</b>' + (R0.minutes ? ' · время ' + esc(R0.minutes) + ' мин' : ' · без лимита времени') +
-    (short ? ' · <span class="lock">где-то вопросов в банке меньше, чем нужно — тест возьмёт сколько есть</span>' : '') + (!total ? ' · <span class="lock">тест не соберётся, пока не указано количество</span>' : '') + '</div>' +
-    (can ? '<div class="drow-acts" style="justify-content:space-between"><span><select id="rCopy" class="chipb"><option value="">Скопировать правила из…</option>' + R0.tests.map(function (t) { return '<option value="' + esc(t[0]) + '">' + esc(t[1]) + '</option>'; }).join('') + '</select></span>' +
-      (R0.dirty ? '<span><button class="btn ghost" id="rCancel">Отмена</button> <button class="btn" id="rSave">Сохранить</button></span>' : '') + '</div>' : '<div class="muted small">Менять правила может администратор или инструктор с правом «Настройки тестов».</div>');
+    return '<div class="bcard"><div class="bch"><span class="bci"><svg viewBox="0 0 24 24" fill="none" stroke="#3A3A3A" stroke-width="1.7"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 5v15" stroke="#FF6700"/></svg></span><span class="bct">' +
+      (can && !cd.bank ? '<select data-cbank="' + ci + '"><option value="">— выберите банк —</option>' + R0.banks.map(function (b) { return '<option value="' + esc(b[0]) + '">' + esc(b[1]) + '</option>'; }).join('') + '</select>'
+        : '<b>Банк вопросов «' + esc(bname(cd.bank)) + '»</b>') +
+      '<small>' + info + '</small></span>' + (cards.length > 1 && can ? '<button class="linkbtn x" data-cdel="' + ci + '" title="Убрать банк">✕</button>' : '') + '</div>' +
+      '<div class="rhd"><span>Места</span><span>Категория</span><span>Тема</span><span>Компетенция</span><span>Сколько</span><span>В банке</span><span></span></div>' + rows +
+      (can ? '<button class="linkbtn addr" data-radd="' + ci + '">+ строка</button>' : '') + '</div>';
+  }).join('');
+  if (can) html += '<button class="addbank" id="bAdd">+ Добавить банк</button>';
+  html += '<div class="rtot"><span><small>всего в тесте</small><b>' + total + '</b></span><span><small>выбор ответа</small><b>' + totA + '</b></span><span><small>развёрнутые</small><b>' + totB + '</b></span>' +
+    '<span class="rmsg">' + (short ? short + ' стр.: вопросов в банке меньше, чем нужно — тест возьмёт сколько есть' : !total ? 'тест не соберётся, пока не указано количество' : (R0.minutes ? 'время ' + esc(R0.minutes) + ' мин' : 'без лимита времени')) + '</span></div>';
+  html += can ? '<div class="drow-acts" style="justify-content:space-between"><span><select id="rCopy" class="chipb"><option value="">Скопировать правила из…</option>' + (R0.tests || []).map(function (t) { return '<option value="' + esc(t[0]) + '">' + esc(t[1]) + '</option>'; }).join('') + '</select></span>' +
+      (R0.dirty ? '<span><button class="btn ghost" id="rCancel">Отмена</button> <button class="btn" id="rSave">Сохранить</button></span>' : '') + '</div>' : '<div class="muted small">Менять правила может администратор или инструктор с правом «Настройки тестов».</div>';
+  return html;
+}
+function addBankForm() {
+  var R0 = P.recipe, m = document.createElement('div'); m.className = 'modal';
+  var mode = 'list';
+  var draw = function () {
+    m.innerHTML = '<div class="box"><h3>Добавить банк</h3><div class="seg2" style="margin-bottom:10px"><button data-bm="list" class="' + (mode === 'list' ? 'on' : '') + '">Из списка</button><button data-bm="link" class="' + (mode === 'link' ? 'on' : '') + '">Вставить ссылку</button></div>' +
+      (mode === 'list' ? '<select id="bSel" style="width:100%"><option value="">— выберите банк —</option>' + R0.banks.map(function (b) { return '<option value="' + esc(b[0]) + '">' + esc(b[1]) + '</option>'; }).join('') + '</select>'
+        : '<input id="bUrl" style="width:100%" placeholder="https://docs.google.com/spreadsheets/d/…"><p class="muted small">Портал сам подключит таблицу и запишет её в «Банки вопросов». Таблица должна быть открыта аккаунту портала.</p>') +
+      '<div class="btns"><button class="btn ghost" id="bX">Отмена</button><button class="btn" id="bOk">Добавить</button></div></div>';
+    m.querySelectorAll('[data-bm]').forEach(function (b) { b.onclick = function () { mode = b.dataset.bm; draw(); }; });
+    m.querySelector('#bX').onclick = function () { m.remove(); };
+    m.querySelector('#bOk').onclick = function () {
+      var add = function (code) { recipeCards(R0).push({ bank: code, rows: [{ type: 'А', block: '', comp: '', n: 5 }] }); R0.dirty = true; needStats(code); m.remove(); renderPeople(); };
+      if (mode === 'list') { var v = m.querySelector('#bSel').value; if (!v) return toast('Выберите банк'); return add(v); }
+      var u = m.querySelector('#bUrl').value.trim(); if (!u) return toast('Вставьте ссылку');
+      busy(true);
+      call('connectBankLink', S.token, u).then(function (r) {
+        busy(false); if (!R0.banks.some(function (b) { return b[0] === r.code; })) R0.banks.push([r.code, r.name]);
+        R0.stats[r.code] = r.stats; toast('Подключён банк «' + r.name + '»' + (r.stats.ok ? ', вопросов: ' + r.stats.total : '')); add(r.code);
+      }).catch(handle);
+    };
+  };
+  draw(); document.body.appendChild(m);
 }
 
 function dTable(head, rows, empty, raw) {
@@ -1669,45 +1738,42 @@ function bindPeople(rows) {
     call('saveLeads', S.token, L.course, P.kind === 'g' ? P.open : '', P.leads.map).then(function () { busy(false); toast('Сохранено'); P.leads = null; loadDetail(P.open); }).catch(handle);
   };
   // правила сборки
-  var R0 = P.recipe;
-  app.querySelectorAll('[data-rmode]').forEach(function (b) { b.onclick = function () {
-    if (R0.mode === b.dataset.rmode) return;
-    R0.mode = b.dataset.rmode; R0.dirty = true;
-    if (R0.mode === 'rows' && !R0.rules.length) {
-      var sp = R0.simple, bl = sp.themes.join(', '), cm = sp.comps.join(', ');
-      if (+sp.a) R0.rules.push({ bank: '', type: 'А', block: bl, comp: cm, n: +sp.a });
-      if (+sp.b) R0.rules.push({ bank: '', type: 'Б', block: bl, comp: cm, n: +sp.b });
-      if (!R0.rules.length) R0.rules.push({ bank: '', type: 'А', block: '', comp: '', n: 10 });
-    }
-    renderPeople();
-  }; });
-  var sA = $('#sA'); if (sA) sA.onchange = function () { R0.simple.a = parseInt(sA.value, 10) || 0; R0.dirty = true; renderPeople(); };
-  var sB = $('#sB'); if (sB) sB.onchange = function () { R0.simple.b = parseInt(sB.value, 10) || 0; R0.dirty = true; renderPeople(); };
-  app.querySelectorAll('[data-sth]').forEach(function (c) { c.onchange = function () { var a = R0.simple.themes, v = c.dataset.sth; if (c.checked) { if (a.indexOf(v) < 0) a.push(v); } else a.splice(a.indexOf(v), 1); R0.dirty = true; renderPeople(); }; });
-  app.querySelectorAll('[data-scm]').forEach(function (c) { c.onchange = function () { var a = R0.simple.comps, v = c.dataset.scm; if (c.checked) { if (a.indexOf(v) < 0) a.push(v); } else a.splice(a.indexOf(v), 1); R0.dirty = true; renderPeople(); }; });
+  var R0 = P.recipe, RC = R0 && R0.cards;
   app.querySelectorAll('[data-rr]').forEach(function (el) { el.onchange = function () {
-    var a = el.dataset.rr.split(':'), r = R0.rules[+a[0]];
-    r[a[1]] = a[1] === 'n' ? (parseInt(el.value, 10) || 0) : el.value;
-    if (a[1] === 'bank') { r.block = ''; r.comp = ''; needStats(r.bank || R0.bank); }
+    var a = el.dataset.rr.split(':'), r = RC[+a[0]].rows[+a[1]];
+    r[a[2]] = a[2] === 'n' ? (parseInt(el.value, 10) || 0) : el.value;
     R0.dirty = true; renderPeople();
   }; });
-  app.querySelectorAll('[data-rdel]').forEach(function (b) { b.onclick = function () { R0.rules.splice(+b.dataset.rdel, 1); R0.dirty = true; renderPeople(); }; });
-  var ra = $('#rAdd'); if (ra) ra.onclick = function () { R0.rules.push({ bank: '', type: 'А', block: '', comp: '', n: 5 }); R0.dirty = true; renderPeople(); };
-  var rm = $('#rMain'); if (rm) rm.onchange = function () { R0.bank = rm.value; R0.simple.themes = []; R0.simple.comps = []; R0.dirty = true; needStats(rm.value); renderPeople(); };
+  app.querySelectorAll('[data-rdel]').forEach(function (b) { b.onclick = function () { var a = b.dataset.rdel.split(':'); RC[+a[0]].rows.splice(+a[1], 1); R0.dirty = true; renderPeople(); }; });
+  app.querySelectorAll('[data-radd]').forEach(function (b) { b.onclick = function () { RC[+b.dataset.radd].rows.push({ type: 'А', block: '', comp: '', n: 5 }); R0.dirty = true; renderPeople(); }; });
+  app.querySelectorAll('[data-cdel]').forEach(function (b) { b.onclick = function () { RC.splice(+b.dataset.cdel, 1); R0.dirty = true; renderPeople(); }; });
+  app.querySelectorAll('[data-cbank]').forEach(function (sel) { sel.onchange = function () { RC[+sel.dataset.cbank].bank = sel.value; R0.dirty = true; needStats(sel.value); renderPeople(); }; });
+  var ba = $('#bAdd'); if (ba) ba.onclick = addBankForm;
+  var te = $('#tExport'); if (te) te.onclick = function () {
+    busy(true);
+    call('getTestResultsTable', S.token, P.open.replace(/^test:/, '')).then(function (T) {
+      busy(false); if (!T.rows.length) return toast('Пока никто не сдал этот тест');
+      loadXlsx().then(function (XLSX) {
+        var ws = XLSX.utils.aoa_to_sheet([T.header].concat(T.rows)), wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, 'Результаты'); XLSX.writeFile(wb, T.title.replace(/[\\/:*?"<>|«»]/g, '') + '.xlsx');
+      }).catch(function () { toast('Не удалось загрузить модуль Excel'); });
+    }).catch(handle);
+  };
   var rc = $('#rCopy'); if (rc) rc.onchange = function () {
     if (!rc.value) return; busy(true);
     call('getTestRecipe', S.token, rc.value).then(function (o) {
-      busy(false); R0.mode = o.mode; R0.simple = o.simple;
-      R0.rules = o.rules.map(function (r) { return { bank: r.bank || (o.bank !== R0.bank ? o.bank : ''), type: r.type, block: r.block, comp: r.comp, n: r.n }; });
-      if (!R0.bank) R0.bank = o.bank;
+      busy(false); R0.rules = o.rules; R0.cards = null; if (!R0.bank) R0.bank = o.bank;
+      o.banks.forEach(function (b) { if (!R0.banks.some(function (x) { return x[0] === b[0]; })) R0.banks.push(b); });
       Object.keys(o.stats).forEach(function (k) { R0.stats[k] = o.stats[k]; }); R0.dirty = true; toast('Правила скопированы — проверьте и сохраните'); renderPeople();
     }).catch(handle);
   };
   var rx = $('#rCancel'); if (rx) rx.onclick = function () { P.recipe = null; renderPeople(); };
   var rs = $('#rSave'); if (rs) rs.onclick = function () {
+    var cards = recipeCards(R0);
+    if (cards.some(function (c) { return !c.bank && c.rows.some(function (r) { return +r.n > 0; }); })) return toast('Выберите банк в каждой карточке');
+    var rules = []; cards.forEach(function (c) { c.rows.forEach(function (r) { if (+r.n > 0) rules.push({ bank: c.bank, type: r.type, block: r.block, comp: r.comp, n: +r.n }); }); });
     busy(true);
-    var simple = R0.mode === 'simple' ? R0.simple : null;
-    call('saveTestRecipe', S.token, R0.id, simple ? null : R0.rules, R0.bank, simple).then(function () { busy(false); toast('Правила сборки сохранены'); P.recipe = null; P.data.t = null; reloadPeopleKeep(P.open); }).catch(handle);
+    call('saveTestRecipe', S.token, R0.id, rules, cards[0] ? cards[0].bank : '', null).then(function () { busy(false); toast('Правила сборки сохранены'); P.recipe = null; P.data.t = null; reloadPeopleKeep(P.open); }).catch(handle);
   };
   app.querySelectorAll('[data-perm]').forEach(function (c) { c.onchange = function () {
     busy(true); call('bulkPeople', S.token, 'i', [P.open], 'perm', { perm: c.dataset.perm, on: c.checked }).then(function () { busy(false); toast('Право обновлено'); }).catch(handle);
@@ -1726,7 +1792,7 @@ function bindPeople(rows) {
   }; });
 }
 function needStats(code) {
-  var R0 = P.recipe; if (!code || !R0 || R0.stats[code]) return;
+  var R0 = P.recipe; if (!code || !R0 || (code in R0.stats)) return;
   R0.stats[code] = null;
   call('getBankStats', S.token, code).then(function (st) { R0.stats[code] = st; if (P.sub === 'recipe') renderPeople(); }).catch(function () {});
 }
@@ -1747,8 +1813,9 @@ function createForm(kind, inCourse) {
     { key: 'Курс', label: 'Курс', options: (inCourse ? courses.filter(function (c) { return c[0] === inCourse; }) : []).concat(courses.filter(function (c) { return c[0] !== inCourse; })) },
     { key: 'Вид', label: 'Вид', options: ['Входной', 'Промежуточный', 'Итоговый', 'Квиз'] },
     { key: 'Ссылка на банк', label: 'Банк вопросов (сколько и каких вопросов — на следующем шаге, вкладка «Правила сборки»)', options: [['', '— выберу позже —']].concat(banks) },
+    { key: '_url', label: '…или вставьте ссылку на Google-таблицу банка', ph: 'https://docs.google.com/spreadsheets/d/…' },
     { key: 'Время, мин', label: 'Время, мин (пусто — без лимита)', type: 'number' }
-  ], function (v) { busy(true); return call('createItem', S.token, 'test', v).then(function (r) { busy(false); toast('Тест создан — задайте правила сборки'); P.data = {}; P.kind = 't'; openItem('t', r.id); P.sub = 'recipe'; }); });
+  ], function (v) { if (v._url && v._url.trim()) v['Ссылка на банк'] = v._url.trim(); delete v._url; busy(true); return call('createItem', S.token, 'test', v).then(function (r) { busy(false); toast('Тест создан — задайте правила сборки'); P.data = {}; P.kind = 't'; openItem('t', r.id); P.sub = 'recipe'; }); });
   if (kind === 'm') return formModal('Новый материал', [
     { key: 'Название', label: 'Название', ph: 'Памятка по страховке' },
     { key: 'Тип', label: 'Тип', options: ['PDF', 'Видео', 'Презентация', 'Ссылка', 'Документ'] },
@@ -1835,6 +1902,7 @@ function addPersonForm() {
   } else if (P.kind === 'i') {
     formModal('Новый инструктор', [
       { key: 'ФИО', label: 'ФИО' }, { key: 'Логин', label: 'Логин (латиницей)' }, { key: 'Пароль', label: 'Пароль' },
+      { key: 'Роль', label: 'Роль', options: [['Инструктор', 'Инструктор'], ['Администратор', 'Администратор — видит и меняет всё']] },
       { key: 'Группы', label: 'Группы (через запятую, можно позже)' }
     ], function (v) { busy(true); return call('addPerson', S.token, 'i', v).then(function () { busy(false); toast('Инструктор добавлен. Права — во вкладке «Доступы»'); reloadPeople(); }); });
   }

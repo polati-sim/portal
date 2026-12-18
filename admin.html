@@ -125,8 +125,23 @@ textarea.open{width:100%;min-height:170px;border:1px solid var(--line);border-ra
 textarea.open:focus{border-color:var(--teal)}
 .navrow{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
 .tts{border:1px solid var(--line);background:#fff;border-radius:6px;padding:6px 12px;font-size:.75em;cursor:pointer}
-.finishbar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 16px;z-index:6}
-.finishbar .row{max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.85em}
+.rtabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}.rtabs button{height:36px;border:1px solid var(--line);background:#fff;border-radius:6px;padding:0 12px;font:inherit;font-size:.82em;font-weight:600;cursor:pointer}.rtabs button b{font-weight:600;color:var(--mute);margin-left:2px}.rtabs button.on{background:var(--steel);border-color:var(--steel);color:#fff}.rtabs button.on b{color:#C8C8C8}.rtabs button.hot b{color:var(--sun)}
+.tag.rre{color:#2C6FB7}.tag.rdisp{color:var(--sun)}
+.rcard{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin-top:8px;display:flex;flex-direction:column;gap:10px}
+.rhead{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}.rcard .aname{font-size:1em}
+.rq2{font-size:.95em;line-height:1.4;white-space:pre-wrap}.rq2 .lbl{display:block;margin:0 0 2px}
+.rcard .lbl{margin:0 0 3px}.rcard .answer,.rcard .etalon{padding:8px 10px;font-size:.92em}
+.r2col{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.r2col{grid-template-columns:1fr}}
+.rgrade{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}@media(max-width:700px){.rgrade{grid-template-columns:1fr}}
+.rgrade .sbtn{height:40px;min-width:50px}.rcm textarea.open{min-height:44px;height:44px;padding:8px 10px}
+.rcard .navrow{margin-top:0}
+.rdone{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;font-size:.85em;background:var(--bg);padding:8px 10px;border-radius:6px}
+.racts{display:flex;gap:6px;flex-wrap:wrap}.rbox{border-radius:6px;padding:8px 10px;font-size:.88em;display:flex;flex-direction:column;gap:6px}.rbox.disp{background:#FFF1E8;border-left:2px solid var(--sun)}.rbox.re{background:#EAF2FB;border-left:2px solid #2C6FB7}
+.rhist{font-size:.82em}.rhist summary{cursor:pointer;color:var(--mute);font-weight:600}.rhist div{padding:4px 0;border-bottom:1px solid var(--line)}
+.acnt{font-size:.78em;color:var(--mute);white-space:nowrap}.acnt b{color:var(--steel)}
+.chip.miss{border-color:var(--sun);color:var(--sun)}
+.earlyfin{margin-left:auto;border:1px solid var(--line);background:#fff;color:var(--mute);border-radius:6px;height:36px;padding:0 12px;font-size:.75em;cursor:pointer}.earlyfin:hover{color:var(--steel);border-color:var(--soft)}
+.navrow .btn{min-width:150px}
 
 /* ---------- окна и финиш ---------- */
 .modal{position:fixed;inset:0;background:rgba(58,58,58,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:20}
@@ -469,7 +484,8 @@ button.mrow{width:100%;border:0;font:inherit;text-align:left;cursor:pointer;colo
 
 .specbtn{border:1px solid var(--line);background:#fff;border-radius:6px;padding:6px 8px;font:inherit;font-size:13px;text-align:left;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.specbtn:hover{border-color:var(--sun)}.specbtn:disabled{opacity:.6;cursor:default}
 
-.addp{border-style:dashed !important;background:transparent !important;display:flex;gap:8px;flex-wrap:wrap;padding:8px !important}.addp .padd{flex:1;min-width:140px;border:0}.gcard.addp{justify-content:center;min-height:120px}
+.lgk{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:baseline;margin-bottom:8px}.lgk small{color:var(--muted,#777);font-size:12px}.lgk b{font-weight:600;word-break:break-word}
+.addw{position:relative;margin-left:auto}.pblk.addb{border-color:var(--sun);color:var(--sun)}.pblk.addb .pic{font-size:22px;font-weight:600;line-height:1}.pblk.addb small{color:var(--steel)}.addpop{right:0;top:56px;min-width:230px}.addpop button{border:0;background:none;text-align:left;padding:8px 6px;font:inherit;font-size:14px;cursor:pointer;border-radius:4px}.addpop button:hover{background:#F2F2F2}.addpop .danger{color:#C0392B}.imw{margin-left:0}.imw .addpop{top:46px}
 </style>
 </head>
 <body>
@@ -623,6 +639,12 @@ var KZ = {
 "Без ответа осталось вопросов: ": "Жауапсыз қалған сұрақтар: ",
 "После завершения изменить ответы будет нельзя.": "Аяқтағаннан кейін жауаптарды өзгерту мүмкін болмайды.",
 "Закончить тест?": "Тестті аяқтайсыз ба?",
+"Завершить досрочно": "Мерзімінен бұрын аяқтау",
+"Вы ответили на все вопросы.": "Сіз барлық сұрақтарға жауап бердіңіз.",
+"Вы ответили на": "Жауап берілді:",
+"Без ответа: ": "Жауапсыз: ",
+"Да, закончить": "Иә, аяқтау",
+"Вернуться к вопросам": "Сұрақтарға оралу",
 "Вернуться": "Қайту",
 "Закончить": "Аяқтау",
 "Нет связи": "Байланыс жоқ",
@@ -734,7 +756,7 @@ function bindTop() {
 function openStuTab() { goPage('learn'); }
 function renderHome() { goPage('learn'); }
 /* ===== кабинет инструктора / администратора ===== */
-var R = { tab: 'home', filters: { group: '', q: '', newFirst: false, done: false }, list: [], cur: null };
+var R = { tab: 'home', filters: { group: '', q: '', newFirst: false, done: false, tab: 'wait' }, list: [], cur: null };
 
 function staffNav(active, pending) {
   var items = [['home', 'Обзор'], ['review', 'Проверка' + (pending ? ' · ' + pending : '')], ['people', 'Люди'], ['courses', 'Материалы'], ['analytics', 'Аналитика', 1]];
@@ -823,38 +845,45 @@ function openReview() {
   }).catch(handle);
 }
 
+var RTABS = [['wait', 'Ждут'], ['re', 'Повторные'], ['disp', 'Спорные'], ['me', 'Отправлены мне'], ['done', 'Проверенные']];
+function rTag(it) {
+  return (it.rstat === 'повторная' ? '<span class="tag rre">повторная' + (it.rby ? ' · от ' + esc(it.rby.split(' ')[0]) : '') + '</span>' : '') +
+    (it.rstat === 'спорная' ? '<span class="tag rdisp">спорная' + (it.rby ? ' · ' + esc(it.rby.split(' ')[0]) : '') + '</span>' : '') +
+    (it.toMe ? '<span class="tag fill">вам</span>' : it.rto && it.rstat === 'повторная' ? '<span class="tag">→ ' + esc(it.rto.split(' ')[0]) + '</span>' : '');
+}
 function renderReview(res) {
-  var f = R.filters, h = R.home || { groups: [] };
+  var f = R.filters, h = R.home || { groups: [] }, c = res.counts || {};
+  f.tab = res.tab || f.tab || 'wait'; f.done = f.tab === 'done';
   var opts = '<option value="">Все группы</option>' + (h.groups || []).map(function (g) {
     return '<option value="' + esc(g.id) + '"' + (f.group === g.id ? ' selected' : '') + '>' + esc(g.id) + '</option>';
   }).join('');
   var rows = res.items.map(function (it, i) {
     return '<button class="rrow' + (it.lockedBy ? ' locked' : '') + '" data-i="' + i + '">' +
       '<div class="rtop"><b>' + esc(it.student) + '</b><span class="muted">' + esc(it.group) + ' · ' + esc(it.test) + '</span>' +
-      (it.lang === 'KZ' ? '<span class="tag">KZ</span>' : '') + (it.flagged ? '<span class="tag warn">непонятный</span>' : '') + (it.forMe ? '<span class="tag fill">ведёте вы</span>' : it.lead ? '<span class="tag">ведёт ' + esc(it.lead.name.split(' ')[0]) + '</span>' : '') + '</div>' +
+      (it.lang === 'KZ' ? '<span class="tag">KZ</span>' : '') + (it.flagged ? '<span class="tag warn">непонятный</span>' : '') + rTag(it) + (it.toMe ? '' : it.forMe ? '<span class="tag fill">ведёте вы</span>' : it.lead ? '<span class="tag">ведёт ' + esc(it.lead.name.split(' ')[0]) + '</span>' : '') + '</div>' +
       '<div class="rq">' + esc(it.question) + '</div><div class="ra">«' + esc(it.answer) + '»</div>' +
       '<div class="rmeta">' + (it.lockedBy ? '<span class="lock">● проверяет ' + esc(it.lockedBy) + '</span>' : (it.score !== '' ? '<span class="num">' + it.score + ' / ' + it.max + '</span>' : '<span>ждёт с ' + esc(it.since) + '</span>')) + '</div></button>';
-  }).join('') || '<div class="empty">' + (f.done ? 'Проверенных ответов пока нет.' : 'Всё проверено. Новые ответы появятся здесь сами.') + '</div>';
-  app.innerHTML = topBar(h.name || '', h.role === 'admin' ? 'Администратор' : 'Инструктор') + staffNav('review', f.done ? 0 : res.total) +
+  }).join('') || '<div class="empty">' + ({ wait: 'Всё проверено. Новые ответы появятся здесь сами.', re: 'Повторных проверок нет.', disp: 'Спорных оценок нет.', me: 'Вам ничего не отправляли.', done: 'Проверенных ответов пока нет.' }[f.tab]) + '</div>';
+  app.innerHTML = topBar(h.name || '', h.role === 'admin' ? 'Администратор' : 'Инструктор') + staffNav('review', c.wait || 0) +
     '<div class="wrap"><h1>Проверка <em>ответов</em></h1>' +
+    '<div class="rtabs">' + RTABS.map(function (t) { var n = c[t[0]]; return '<button data-rt="' + t[0] + '" class="' + (f.tab === t[0] ? 'on' : '') + (t[0] !== 'done' && t[0] !== 'wait' && n ? ' hot' : '') + '">' + t[1] + (t[0] !== 'done' && n !== undefined ? ' <b class="num">' + n + '</b>' : '') + '</button>'; }).join('') + '</div>' +
     '<div class="filters"><select id="fGroup" aria-label="Группа">' + opts + '</select>' +
     '<input id="fQ" placeholder="Поиск по ФИО" value="' + esc(f.q) + '">' +
-    '<button id="fSort" class="chipb">' + (f.newFirst ? 'Новые первыми' : 'Старые первыми') + '</button>' +
-    '<div class="seg2"><button data-d="0" class="' + (!f.done ? 'on' : '') + '">Ждут</button><button data-d="1" class="' + (f.done ? 'on' : '') + '">Проверенные</button></div></div>' +
-    '<p class="muted small">' + res.total + (f.done ? ' проверено' : ' ждут проверки') + '. Ответы, которые сейчас проверяет коллега, — внизу списка.</p>' +
+    '<button id="fSort" class="chipb">' + (f.newFirst ? 'Новые первыми' : 'Старые первыми') + '</button></div>' +
+    '<p class="muted small">Найдено: ' + res.total + '. Ответы, которые сейчас проверяет коллега, — внизу списка.</p>' +
     '<div class="rlist">' + rows + '</div></div>';
   bindTop(); bindNav();
   $('#fGroup').onchange = function () { f.group = this.value; openReview(); };
   var qt; $('#fQ').oninput = function () { var v = this.value; clearTimeout(qt); qt = setTimeout(function () { f.q = v; openReview(); }, 500); };
   $('#fSort').onclick = function () { f.newFirst = !f.newFirst; openReview(); };
-  app.querySelectorAll('.seg2 button').forEach(function (b) { b.onclick = function () { f.done = b.dataset.d === '1'; openReview(); }; });
+  app.querySelectorAll('[data-rt]').forEach(function (b) { b.onclick = function () { f.tab = b.dataset.rt; f.done = f.tab === 'done'; openReview(); }; });
   app.querySelectorAll('.rrow').forEach(function (b) { b.onclick = function () { openAnswerCard(+b.dataset.i); }; });
 }
 
-function nextIndex_(from) { var nx = R.list.filter(function (x, k) { return k > from && !x.lockedBy && x.score === '' && !x._sent; })[0]; return nx ? R.list.indexOf(nx) : -1; }
+function nextIndex_(from) { var tab = R.filters.tab || 'wait'; var nx = R.list.filter(function (x, k) { return k > from && !x.lockedBy && !x._sent && (tab === 'wait' ? x.score === '' : tab === 'done' ? false : true); })[0]; return nx ? R.list.indexOf(nx) : -1; }
 function prefetchNext_() {
   // скорость: следующий ответ загружаем заранее, пока инструктор проверяет текущий
-  if (R.filters.done) return;
+  if (R.filters.tab && R.filters.tab !== 'wait') return;
   var j = nextIndex_(R.curIndex); if (j < 0 || (R.pre && R.pre.i === j)) return;
   var it = R.list[j];
   call('openAnswer', S.token, it.id).then(function (a) { if (!a.lockedBy) R.pre = { i: j, a: a }; }).catch(function () {});
@@ -870,46 +899,80 @@ function openAnswerCard(i) {
   }).catch(handle);
 }
 
+function fmtSc(v) { return String(v).replace('.', ','); }
 function renderAnswerCard(a) {
-  var graded = a.score !== '' && a.score !== null && a.score !== undefined;
+  var graded = a.score !== '' && a.score !== null && a.score !== undefined, rv = a.review;
+  var editable = !graded || a.canChange || a.canRecheck;
   var scale = a.scale.map(function (v) {
-    return '<button class="sbtn' + (graded && String(a.score) === String(v) ? ' on' : '') + '" data-v="' + v + '">' + String(v).replace('.', ',') + '</button>';
+    return '<button class="sbtn' + (graded && String(a.score) === String(v) ? ' on' : '') + '" data-v="' + v + '"' + (editable ? '' : ' disabled') + '>' + fmtSc(v) + '</button>';
   }).join('');
+  var who = graded ? '<div class="rdone"><span>Проверил(а): <b>' + esc(a.checkedByName || a.checkedBy) + '</b> · <b class="num">' + fmtSc(a.score) + '</b> балл.' + (a.checkedAt ? ' · ' + esc(a.checkedAt) : '') + '</span>' +
+    '<span class="racts">' + (!a.isGrader && !a.canResolve && (!rv || rv.status !== 'спорная') ? '<button class="chipb" id="rDisp">Оспорить</button>' : '') + '<button class="chipb" id="rSend">На проверку…</button></span></div>' : '<div class="racts"><button class="chipb" id="rSend">Отправить другому…</button></div>';
+  var rvBox = '';
+  if (rv && rv.status === 'спорная') rvBox = '<div class="rbox disp"><div><b>Спорная оценка.</b> ' + esc(rv.byName) + ' предлагает <b class="num">' + fmtSc(rv.score) + '</b> вместо <b class="num">' + fmtSc(a.score) + '</b>' + (rv.comment ? ': «' + esc(rv.comment) + '»' : '') + '</div>' +
+    (a.canResolve ? '<div class="racts"><button class="btn sun" id="rAcc">Принять ' + fmtSc(rv.score) + '</button><button class="btn ghost" id="rKeep">Оставить ' + fmtSc(a.score) + '</button></div>' : '<div class="muted small">Решает ' + esc(a.checkedByName || a.checkedBy) + ' или администратор.</div>') + '</div>';
+  if (rv && rv.status === 'повторная') rvBox = '<div class="rbox re"><div><b>Повторная проверка</b>' + (rv.toName ? ' → ' + esc(rv.toName) : ' (любому инструктору)') + (rv.byName ? ' · отправил(а) ' + esc(rv.byName) : '') + (rv.comment ? ': «' + esc(rv.comment) + '»' : '') + '</div>' +
+    (a.canRecheck ? '<div class="muted small">Поставьте свою оценку и сохраните — или ту же, если согласны.</div>' : '') + '</div>';
+  var hist = (a.history || []).length ? '<details class="rhist"><summary>История · ' + a.history.length + '</summary>' + a.history.map(function (x) {
+    return '<div><span class="muted num">' + esc(x.when) + '</span> <b>' + esc(x.who) + '</b> — ' + esc(x.act) + (x.was !== '' && x.was !== x.now ? ': ' + esc(fmtSc(x.was)) + ' → ' + esc(fmtSc(x.now)) : x.now !== '' ? ': ' + esc(fmtSc(x.now)) : '') + (x.comment ? ' <span class="muted">«' + esc(x.comment) + '»</span>' : '') + '</div>';
+  }).join('') + '</details>' : '';
+  var saveLbl = !graded ? 'Сохранить и дальше →' : 'Сохранить оценку';
   app.innerHTML = topBar((R.home || {}).name || '', 'Проверка') +
     '<div class="wrap"><button class="linkbtn" id="backList">← к списку</button>' +
-    '<div class="acard">' +
-    '<div class="muted small">' + esc(a.group) + ' · ' + esc(a.test) + '</div>' +
-    '<div class="aname">' + esc(a.student) + (a.lang === 'KZ' ? ' <span class="tag">KZ</span>' : '') + '</div>' +
+    '<div class="rcard">' +
+    '<div class="rhead"><span class="aname">' + esc(a.student) + (a.lang === 'KZ' ? ' <span class="tag">KZ</span>' : '') + '</span><span class="muted small">' + esc(a.group) + ' · ' + esc(a.test) + '</span></div>' +
     (a.flagged ? '<div class="note">Слушатель отметил вопрос как непонятный.</div>' : '') +
-    '<div class="lbl">Вопрос</div><div class="qtext">' + esc(a.question) + '</div>' +
-    (a.etalon ? '<div class="lbl">Эталон / критерии</div><div class="etalon">' + esc(a.etalon) + '</div>' : '<div class="muted small">Эталона нет — оценивайте по шкале.</div>') +
-    '<div class="lbl">Ответ слушателя</div><div class="answer">' + esc(a.answer) + '</div>' +
-    '<div id="trBox">' + (a.translation ? '<div class="lbl">Перевод на русский (машинный)</div><div class="orig">' + esc(a.translation) + '</div>' : '<button class="linkbtn" id="trBtn">Перевести на русский</button>') + '</div>' +
-    (a.photo ? '<p><a href="' + esc(a.photo) + '" target="_blank" rel="noopener">Фото ответа ↗</a></p>' : '') +
-    '<div class="lbl">Балл</div><div class="scale">' + scale + '</div>' +
-    (graded ? '<div class="muted small">Уже проверено: ' + esc(a.checkedBy) + (a.canRegrade ? '. Можно изменить — попадёт в журнал перепроверок.' : '. Менять оценку может только тот, у кого есть право.') + '</div>' : '') +
-    '<div class="lbl">Комментарий (необязательно)</div><textarea class="open" id="cmt" style="min-height:80px">' + esc(a.comment) + '</textarea>' +
-    '<div class="navrow"><button class="btn ghost" id="release">Отложить</button><button class="btn sun" id="save" disabled>Сохранить и дальше →</button></div>' +
-    '</div></div>';
+    '<div class="rq2"><span class="lbl">Вопрос</span>' + esc(a.question) + '</div>' +
+    '<div class="r2col"><div><div class="lbl">Ответ слушателя</div><div class="answer">' + esc(a.answer) + '</div>' +
+      '<div id="trBox">' + (a.translation ? '<div class="lbl">Перевод (машинный)</div><div class="orig">' + esc(a.translation) + '</div>' : (a.lang === 'KZ' ? '<button class="linkbtn" id="trBtn">Перевести на русский</button>' : '')) + '</div>' +
+      (a.photo ? '<a class="small" href="' + esc(a.photo) + '" target="_blank" rel="noopener">Фото ответа ↗</a>' : '') + '</div>' +
+    '<div><div class="lbl">Эталон / критерии</div>' + (a.etalon ? '<div class="etalon">' + esc(a.etalon) + '</div>' : '<div class="muted small">Эталона нет — оценивайте по шкале.</div>') + '</div></div>' +
+    rvBox + who +
+    '<div class="rgrade"><div><div class="lbl">Балл</div><div class="scale">' + scale + '</div></div>' +
+    '<div class="rcm"><div class="lbl">Комментарий' + (graded ? ' (почему меняете)' : '') + '</div><textarea class="open" id="cmt"' + (editable ? '' : ' disabled') + '>' + esc(graded && editable ? '' : a.comment) + '</textarea></div></div>' +
+    (graded && !editable ? '<div class="muted small">Оценку меняет тот, кто её поставил, или администратор. Не согласны — «Оспорить».</div>' : '') +
+    '<div class="navrow">' + (!graded ? '<button class="btn ghost" id="skip">Пропустить →</button>' : '<span></span>') + (editable ? '<button class="btn sun" id="save" disabled>' + saveLbl + '</button>' : '') + '</div>' +
+    hist + '</div></div>';
   bindTop();
   var pick = graded ? String(a.score) : null;
   app.querySelectorAll('.sbtn').forEach(function (b) {
-    b.onclick = function () { pick = b.dataset.v; app.querySelectorAll('.sbtn').forEach(function (x) { x.classList.toggle('on', x === b); }); $('#save').disabled = false; };
+    b.onclick = function () { pick = b.dataset.v; app.querySelectorAll('.sbtn').forEach(function (x) { x.classList.toggle('on', x === b); }); var sv = $('#save'); if (sv) sv.disabled = false; };
   });
+  var cm = $('#cmt'); if (cm && graded) cm.oninput = function () { var sv = $('#save'); if (sv) sv.disabled = false; };
   var tb = $('#trBtn');
   if (tb) tb.onclick = function () {
     tb.textContent = 'перевожу…';
     call('translateAnswer', S.token, a.id).then(function (t) {
-      $('#trBox').innerHTML = '<div class="lbl">Перевод на русский (машинный)</div><div class="orig">' + esc(t) + '</div>';
+      $('#trBox').innerHTML = '<div class="lbl">Перевод (машинный)</div><div class="orig">' + esc(t) + '</div>';
     }).catch(function (e) { tb.textContent = 'Перевести на русский'; handle(e); });
   };
-  var back = function () { call('releaseAnswer', S.token, a.id).catch(function () {}); if (R.pre) { call('releaseAnswer', S.token, R.pre.a.id).catch(function () {}); R.pre = null; } openReview(); };
+  var release = function () { call('releaseAnswer', S.token, a.id).catch(function () {}); };
+  var back = function () { release(); if (R.pre) { call('releaseAnswer', S.token, R.pre.a.id).catch(function () {}); R.pre = null; } openReview(); };
   setTimeout(prefetchNext_, 800);
-  $('#backList').onclick = back; $('#release').onclick = back;
-  $('#save').onclick = function () {
+  $('#backList').onclick = back;
+  var sk = $('#skip'); if (sk) sk.onclick = function () {
+    // пропустить: ответ уходит в конец очереди, открывается следующий
+    release(); var item = R.list[R.curIndex];
+    if (item) { R.list.splice(R.curIndex, 1); R.list.push(item); if (R.pre && R.pre.i > R.curIndex) R.pre.i--; R.curIndex--; }
+    var j = nextIndex_(R.curIndex);
+    if (j >= 0 && R.list[j] !== item) openAnswerCard(j); else { toast('Других ответов в очереди нет'); openReview(); }
+  };
+  var act = function (action, data, msg) { busy(true); return call('reviewAction', S.token, a.id, action, data).then(function () { busy(false); toast(msg); openReview(); }).catch(handle); };
+  var ra = $('#rAcc'); if (ra) ra.onclick = function () { act('resolve', { accept: true }, 'Оценка изменена на ' + fmtSc(rv.score)); };
+  var rk = $('#rKeep'); if (rk) rk.onclick = function () { act('resolve', { accept: false }, 'Оценка оставлена'); };
+  var rd = $('#rDisp'); if (rd) rd.onclick = function () {
+    formModal('Оспорить оценку ' + fmtSc(a.score), [{ key: 'score', label: 'Ваша оценка', options: a.scale.map(function (v) { return [String(v), fmtSc(v)]; }) }, { key: 'comment', label: 'Почему не согласны', ph: 'Коротко: что не учтено' }],
+      function (v) { if (!String(v.comment || '').trim()) throw new Error('Напишите, почему не согласны'); busy(true); return call('reviewAction', S.token, a.id, 'dispute', v).then(function () { busy(false); toast('Отправлено: ' + (a.checkedByName || a.checkedBy) + ' увидит спорную оценку'); openReview(); }); });
+  };
+  var rs = $('#rSend'); if (rs) rs.onclick = function () {
+    formModal('Отправить на проверку', [{ key: 'to', label: 'Кому', options: [['', 'Любому инструктору']].concat(a.instructors || []) }, { key: 'comment', label: 'Комментарий (необязательно)', ph: 'Например: посмотрите, пожалуйста, второй абзац' }],
+      function (v) { busy(true); return call('reviewAction', S.token, a.id, 'send', v).then(function () { busy(false); toast('Отправлено на проверку'); openReview(); }); });
+  };
+  var sv = $('#save'); if (sv) sv.onclick = function () {
     if (pick === null) return;
-    // скорость: балл сохраняется в фоне, следующий ответ открывается сразу
     var item = R.list[R.curIndex], cmt = $('#cmt').value, aid = a.id;
+    if (graded) { busy(true); return call('gradeAnswer', S.token, aid, pick, cmt).then(function () { busy(false); toast('Оценка сохранена'); openReview(); }).catch(handle); }
+    // скорость: балл сохраняется в фоне, следующий ответ открывается сразу
     if (item) item._sent = true;
     var send = function () {
       return call('gradeAnswer', S.token, aid, pick, cmt).then(function () { toast('Сохранено'); })
@@ -917,7 +980,7 @@ function renderAnswerCard(a) {
     };
     send();
     var j = nextIndex_(R.curIndex);
-    if (j >= 0 && !R.filters.done) openAnswerCard(j); else setTimeout(openReview, 400);
+    if (j >= 0) openAnswerCard(j); else setTimeout(openReview, 400);
   };
 }
 
@@ -977,6 +1040,7 @@ function pNum(v) { var n = parseFloat(String(v).replace('%', '').replace(',', '.
 function pRows(d, cols) {
   var q = norm(P.q), ex = P.excl[P.kind] || {};
   var rows = d.rows.filter(function (r) {
+    if (r.arch && !(P.showArch || {})[P.kind]) return false;
     if (q && norm(JSON.stringify(r.v) + ' ' + r.sub).indexOf(q) < 0) return false;
     return Object.keys(ex).every(function (k) { var m = ex[k]; return !m || !m[String(pVal(r, k))]; });
   });
@@ -995,6 +1059,22 @@ function badgeCls(v) {
   if (/учится|идёт|идет|активен|опубликован|подключ|проверен|доступен|готов/.test(v)) return 'b-ok';
   if (/отстаёт|черновик|командиров|нет ссылки|на проверке|нет кода|нет id|нет банка|нет рецепта|нет правил|нет инструктора/.test(v)) return 'b-warn';
   return 'b-mute';
+}
+/* «+ Добавить» — справа в строке разделов; если вариантов несколько — маленькое меню */
+var ADD_OPTS = { s: ['Слушатель', 'Списком (несколько сразу)'], g: ['Группа'], i: ['Инструктор / администратор'], k: ['Курс'], t: ['Тест'], m: ['⇪ Загрузить файл', '🔗 По ссылке'], b: ['Новый банк', '🔗 Подключить по ссылке'] };
+function addMenuHtml() {
+  var o = ADD_OPTS[P.kind] || [];
+  return '<span class="addw"><button class="pblk addb" id="padd"' + (o.length > 1 ? ' aria-haspopup="true"' : '') + '><span class="pic">+</span><span><b>Добавить</b><small>' + esc(o.length > 1 ? 'выбрать ▾' : o[0].toLowerCase()) + '</small></span></button>' +
+    (P.pop === 'add' && o.length > 1 ? '<div class="pop addpop">' + o.map(function (t, i) { return '<button data-addp="' + i + '">' + esc(t) + '</button>'; }).join('') + '</div>' : '') + '</span>';
+}
+function doAdd(i) {
+  P.pop = '';
+  if (P.kind === 's' && i === 1) return addListForm('', '');
+  if (P.kind === 'm' && i === 0) return pickAndUpload('', function (r) { createForm('m'); var m = document.querySelectorAll('.modal'); m = m[m.length - 1]; if (!m) return; var set = function (k, v) { var e = m.querySelector('[name="' + k + '"]'); if (e) e.value = v; }; set('Название', String(r.name || '').replace(/\.[^.]+$/, '')); set('Ссылка', r.url); set('Тип', r.video ? 'Видео' : 'PDF'); });
+  if (P.kind === 'b' && i === 1) return bankLinkForm();
+  if (P.kind === 'g') return addGroupForm();
+  if (P.kind === 's' || P.kind === 'i') return addPersonForm();
+  createForm(P.kind);
 }
 function blocksHtml(sec) {
   return P_KINDS.filter(function (k) { return k[2] === sec; }).map(function (k) {
@@ -1049,13 +1129,13 @@ function renderPeople() {
     m: [['assign', 'Назначить →'], ['export', 'Выгрузить выбранных']], b: [['export', 'Выгрузить выбранных']]
   }[P.kind];
   if (h.role === 'admin' && sec === 'people') acts = acts.concat([['del', 'Удалить…']]);
-  var tipKey = sec === 'courses' ? 'courses' : 'page';
+  var tipKey = sec === 'courses' ? 'courses' : 'page', nArch = d.rows.filter(function (r) { return r.arch; }).length;
   app.innerHTML = topBar(h.name || '', h.role === 'admin' ? 'Администратор' : 'Инструктор') + staffNav(sec, h.pending) +
     '<div class="wrap wide"><h1>' + SECTION[sec][0] + ' <em>' + SECTION[sec][1] + '</em> ' + tipBtn(tipKey) + '</h1>' + tipBox(tipKey) +
-    '<div class="pblocks">' + blocksHtml(sec) + '</div>' +
+    '<div class="pblocks">' + blocksHtml(sec) + (addLbl ? addMenuHtml() : '') + '</div>' +
     '<div class="ptool"><input id="pq" placeholder="Поиск по всем колонкам" value="' + esc(P.q) + '"><span class="muted small">' + rows.length + ' из ' + d.rows.length + '</span>' +
-    '<div class="ptr"><span class="vw"><button data-view="cards" class="' + (pView() === 'cards' ? 'on' : '') + '">Плашки</button><button data-view="table" class="' + (pView() === 'table' ? 'on' : '') + '">Таблица</button></span>' + (pView() === 'table' ? '<button class="chipb" data-pop="cols">Колонки ⚙</button>' : '') + (addLbl ? '<button class="chipb add" id="padd">' + addLbl + '</button>' : '') +
-    (d.canExport ? '<button class="chipb" data-pop="exp">Выгрузить ▾</button>' : '') + colsPop + expPop + '</div></div>' +
+    '<div class="ptr"><span class="vw"><button data-view="cards" class="' + (pView() === 'cards' ? 'on' : '') + '">Плашки</button><button data-view="table" class="' + (pView() === 'table' ? 'on' : '') + '">Таблица</button></span>' + (pView() === 'table' ? '<button class="chipb" data-pop="cols">Колонки ⚙</button>' : '') +
+    (d.canExport ? '<button class="chipb" data-pop="exp">Выгрузить ▾</button>' : '') + (nArch ? '<button class="chipb' + ((P.showArch || {})[P.kind] ? ' on' : '') + '" id="parch">' + ((P.showArch || {})[P.kind] ? 'Скрыть архив' : 'Показать архив · ' + nArch) + '</button>' : '') + colsPop + expPop + '</div></div>' +
     (selIds.length ? '<div class="selbar"><b>Выбрано: <span class="num">' + selIds.length + '</span></b>' + acts.map(function (a, i) {
       return '<button data-act="' + a[0] + '" class="' + (i === 0 ? 'main' : '') + '">' + esc(a[1]) + '</button>';
     }).join('') + '<button class="clear" id="pclear">снять выделение</button></div>' : '') +
@@ -1126,10 +1206,7 @@ function plateList(d, cols, rows) {
       rest.slice(0, 4).map(function (c) { return '<span class="lf"><small>' + esc(c[1]) + '</small>' + cellHtml(r, c) + '</span>'; }).join('') +
       (pr ? progBar(pVal(r, pr[0]), pr[0] === '_prog' ? 'пройдено' : 'готово') : '') + '<span class="lst">' + badge + '</span><span class="chev">›</span></div></div>';
   }).join('') || '<div class="empty">Ничего не найдено. Проверьте поиск и фильтры.</div>';
-  var addTxt = { s: ['+ Слушатель', '+ Списком'], g: ['+ Группа'], i: ['+ Инструктор / администратор'], k: ['+ Курс'], t: ['+ Тест'], m: ['⇪ Загрузить файл', '🔗 По ссылке'], b: ['+ Новый банк', '🔗 Подключить по ссылке'] }[P.kind] || [];
-  var plate = d.__canAdd && addTxt.length ? '<div class="' + (grid ? 'gcard addp' : 'lrow addp') + '">' + addTxt.map(function (t, i) { return '<button class="padd" data-addp="' + i + '">' + t + '</button>'; }).join('') + '</div>' : '';
-  if (plate && !rows.length) body = '';
-  return chipsBar(d, cols, rows) + (grid ? '<div class="ggrid">' + plate + body + '</div>' : '<div class="llist">' + plate + body + '</div>');
+  return chipsBar(d, cols, rows) + (grid ? '<div class="ggrid">' + body + '</div>' : '<div class="llist">' + body + '</div>');
 }
 /* скорость: навели на плашку — карточка заранее подгружается, открывается мгновенно */
 var PF = {};
@@ -1188,7 +1265,7 @@ function renderItemPage() {
   var canEdit = D && D.fields.some(function (f) { return f.edit; });
   var canCopy = D && D.canSet && (P.kind === 'k' || P.kind === 't' || P.kind === 'm');
   var actions = (P.kind === 'k' || P.kind === 't' || P.kind === 'm' ? '<button class="btn ghost" id="pview" title="Как видит пользователь">👁 Как видит пользователь</button>' : '') +
-    (canCopy ? '<button class="btn ghost" id="pcopy">Копировать</button>' : '');
+    (canCopy ? '<button class="btn ghost" id="pcopy">Копировать</button>' : '') + itemMenuHtml(D);
   var cf = COVER_FIELD[P.kind], cover = '', pic = cf ? '<span class="cover"></span>' : '<span class="pic big">' + IC[P.kind] + '</span>';
   if (cf && D && D.id === P.open) {
     var fv = (D.fields.filter(function (f) { return f.k === cf; })[0] || {}).v || '';
@@ -1209,9 +1286,39 @@ function renderItemPage() {
   bindTop(); bindNav(); bindPeople([]); bindItemExtras();
 }
 
+/* «⋯» на странице элемента: в архив / вернуть / удалить */
+function isArch(D) { return !!(D && D.fields.some(function (f) { return f.k === 'Статус' && norm(f.v) === 'архив'; })); }
+function itemMenuHtml(D) {
+  if (!D || D.id !== P.open) return '';
+  var admin = (R.home || {}).role === 'admin', arch = isArch(D);
+  var canA = P.kind !== 'i' && (admin || D.canSet || (P.kind === 's' || P.kind === 'g') && D.fields.some(function (f) { return f.edit; }));
+  var items = (canA ? ['<button data-imenu="arch">' + (arch ? '↩ Вернуть из архива' : '🗄 В архив') + '</button>'] : []).concat(admin ? ['<button data-imenu="del" class="danger">🗑 Удалить…</button>'] : []);
+  if (!items.length) return '';
+  return '<span class="addw imw"><button class="btn ghost" id="imenu" aria-label="Ещё действия" title="Ещё действия">⋯</button>' + (P.pop === 'imenu' ? '<div class="pop addpop">' + items.join('') + '</div>' : '') + '</span>';
+}
+function itemMenuAct(a) {
+  var D = P.detail, T = itemTitle(), arch = isArch(D), id = P.open, kind = P.kind;
+  var nm = '«' + T.title + '»';
+  var done = function (msg) { busy(false); toast(msg); DCACHE = {}; P.data[kind] = null; };
+  if (a === 'arch') {
+    var what = { k: 'Курс пропадёт из списков, назначений и у слушателей. Группы и результаты сохранятся.', t: 'Тест пропадёт у слушателей и из назначений. Все результаты сохранятся.', m: 'Материал пропадёт у слушателей. Файл останется на Диске.', b: 'Банк пропадёт из списков. Вопросы в таблице останутся.', g: 'Слушатели группы больше не смогут войти по коду группы. Результаты сохранятся.', s: 'Слушатель не сможет войти на сайт. Результаты останутся в выгрузках.' }[kind];
+    return modal(arch ? 'Вернуть ' + nm + ' из архива?' : 'Перенести ' + nm + ' в архив?', arch ? 'Элемент снова появится в списках.' : what + '\nВернуть можно в любой момент: список → «Показать архив».',
+      [['Отмена', 'ghost', null], [arch ? 'Вернуть' : 'В архив', 'sun', function () { busy(true); call('archiveItem', S.token, kind, id, !arch).then(function () { done(arch ? 'Возвращено из архива' : 'Перенесено в архив'); loadDetail(id); }).catch(handle); }]]);
+  }
+  if (a === 'del') {
+    return modal('Удалить ' + nm + '?', 'Удаление нельзя отменить. Копия строки сохранится в листе «Корзина».' + (kind === 'm' ? '\nЕсли файл загружали через портал — он уйдёт в корзину Google Диска (восстановить можно 30 дней).' : '') + '\nЕсли элемент уже где-то используется, портал предложит архив.',
+      [['Отмена', 'ghost', null], ['Удалить', 'sun', function () {
+        busy(true);
+        call('deleteItem', S.token, kind, id).then(function () { done('Удалено'); P.open = null; P.detail = null; P.backTo = null; openPeople(kind); })
+          .catch(function (e) { busy(false); var t = errText(e); if (/В архив/.test(t) && kind !== 'i') modal('Удалить нельзя', t, [['Отмена', 'ghost', null], ['В архив', 'sun', function () { itemMenuAct('arch'); }]]); else handle(e); });
+      }]]);
+  }
+}
 /* пункты «Готовности», карандаши, галерея, копирование */
 function bindItemExtras() {
   var D = P.detail; if (!D) return;
+  var im = $('#imenu'); if (im) im.onclick = function (e) { e.stopPropagation(); P.pop = P.pop === 'imenu' ? '' : 'imenu'; renderPeople(); };
+  app.querySelectorAll('[data-imenu]').forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); P.pop = ''; renderPeople(); itemMenuAct(b.dataset.imenu); }; });
   app.querySelectorAll('[data-rgo]').forEach(function (b) { b.onclick = function () {
     var g = D.ready.items[+b.dataset.rgo].go; if (!g) return;
     if (g.open) { P.backTo = { kind: P.kind, id: P.open, title: itemTitle().title }; return openItem(g.open.indexOf('test:') === 0 ? 't' : 'm', g.open); }
@@ -1239,6 +1346,7 @@ function bindItemExtras() {
   var cp = $('#pcopy'); if (cp) cp.onclick = copyForm;
   var rp = $('#rdyPill'); if (rp) rp.onclick = function () { P.readyOpen = !P.readyOpen; renderPeople(); };
   app.querySelectorAll('[data-more]').forEach(function (b) { b.onclick = function () { P.moreOpen = !P.moreOpen; renderPeople(); }; });
+  var lgc = $('#lgCopy'); if (lgc) lgc.onclick = function () { var LG = (P.detail || {}).login || {}; copyText('Учебный портал ПРОСТАФ\nСайт: ' + siteUrl() + '\nФИО: ' + LG.fio + '\nКод: ' + LG.code + '\n\nНа сайте выберите «Слушатель», впишите ФИО полностью и код в поле «Код группы».'); };
   app.querySelectorAll('[data-gostudent]').forEach(function (b) { b.onclick = function () { P.backTo = { kind: P.kind, id: P.open, title: itemTitle().title }; P.data.s = P.data.s || null; openItem('s', b.dataset.gostudent); }; });
   app.querySelectorAll('[data-jf]').forEach(function (b) { b.onclick = function () { P.jf = b.dataset.jf; renderPeople(); }; });
   var gas = $('#gAddSt'); if (gas) gas.onclick = function () { addListForm('', P.open); };
@@ -1420,6 +1528,12 @@ function slBlock(D, title, keys, opt) {
   var more = rest.length ? (P.moreOpen ? rest.map(function (f) { return slRow(f); }).join('') : '') + '<button class="linkbtn more" data-more="1">' + (P.moreOpen ? 'свернуть ▴' : 'ещё ' + rest.length + ' настроек ▾') + '</button>' : '';
   return '<div class="ob side2"><div class="oh"><h3>' + title + '</h3></div>' + (opt.top || '') + main + more + '</div>';
 }
+function siteUrl() { var u = String(location.href).replace(/[#?].*$/, '').replace(/[^\/]*$/, ''); return /^https?:/.test(u) ? u : 'https://polati-sim.github.io/portal/'; }
+function copyText(t) {
+  var ok = function () { toast('Скопировано — вставьте в сообщение'); };
+  if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t).then(ok, function () { modal('Скопируйте текст', t, [['Готово', '', null]]); });
+  modal('Скопируйте текст', t, [['Готово', '', null]]);
+}
 function ob(title, link, body) { return '<div class="ob"><div class="oh"><h3>' + title + '</h3>' + (link || '') + '</div>' + body + '</div>'; }
 function dot(st) { st = norm(st || ''); return '<span class="dot ' + (/ид[её]т/.test(st) ? '' : st === 'набор' ? 'o' : 'g') + '"></span>'; }
 function stateWord(a) {
@@ -1476,9 +1590,16 @@ function renderOverview(D, d) {
         var broken = !String(a.name || '').replace(/^(test|course|mat):/, '').trim() || /^(test|course|mat):/.test(a.name);
         return '<div class="orow s"><span class="oi">' + (broken ? '×' : '○') + '</span><span class="t">' + (broken ? '<span class="nil">тест удалён</span>' : esc(a.name)) + ' <small>· ' + esc(String(a.type || '').replace(/^лично · /, 'открыл(а) ')) + '</small></span><span class="sw mute">' + esc(a.status || '') + ' <button class="linkbtn" data-cancel="' + esc(a.assignId) + '">' + (broken ? 'убрать' : 'отменить') + '</button></span></div>';
       }).join('') : '');
+    var LG = D.login || {}, site = siteUrl();
+    var lgBox = ob('Вход на сайт', '', '<div class="lgk"><small>Сайт</small><b>' + esc(site.replace(/^https?:\/\//, '')) + '</b>' +
+      '<small>ФИО (логин)</small><b>' + esc(LG.fio || '—') + '</b>' +
+      '<small>Код (пароль)</small><b class="num">' + (LG.code ? esc(LG.code) + ' <span class="muted small">· ' + esc(LG.how) + '</span>' : '<span class="nil">нет кода — ' + (LG.how ? esc(LG.how) + ' без кода входа' : 'не указана группа или курс') + '</span>') + '</b>' +
+      '<small>Входил(а)</small><b>' + (LG.last ? 'последний раз ' + esc(LG.last) : '<span class="nil">ещё не входил(а)</span>') + '</b></div>' +
+      (LG.blocked ? '<div class="warnbox">Статус «' + esc((D.fields.filter(function (f) { return f.k === 'Статус'; })[0] || {}).v || '') + '» — войти не сможет.</div>' : LG.note ? '<div class="warnbox">' + esc(LG.note) + '</div>' : '') +
+      (LG.code ? '<button class="chipb" id="lgCopy">⧉ Скопировать для отправки</button>' : ''));
     cols = ob('Обучение', '<button class="linkbtn" data-sub="progress">успеваемость ›</button>', learn || '<div class="nil small">Ничего не назначено.</div>') +
-      slBlock(D, 'О человеке', ['ФИО', ['Должность (категория)', 'Должность'], 'Телефон', 'Гражданство', 'Родной язык', 'Язык теста', 'Объекты', 'О себе']) +
-      slBlock(D, 'Где учится и вход', ['Группа', 'Курс', ['Учебный центр (сейчас)', 'Учебный центр'], ['Инструктор (сейчас)', 'Инструктор'], 'Общежитие', 'Статус', 'Первый вход', 'Последний вход', 'Крупный шрифт'], { rest: true, skip: ['Фото'] });
+      slBlock(D, 'О человеке', ['ФИО', ['Должность (категория)', 'Должность'], 'Телефон', 'Гражданство', 'Родной язык', 'Язык теста', 'Объекты', 'О себе']) + lgBox +
+      slBlock(D, 'Где учится', ['Группа', 'Курс', ['Учебный центр (сейчас)', 'Учебный центр'], ['Инструктор (сейчас)', 'Инструктор'], 'Общежитие', 'Статус', 'Первый вход', 'Последний вход', 'Крупный шрифт'], { rest: true, skip: ['Фото'] });
   } else if (k === 'g') {
     var st2 = (D.access || []);
     cols = ob('Слушатели', '<button class="linkbtn" data-sub="access">все ' + st2.length + ' ›</button>', st2.slice(0, 8).map(function (a) {
@@ -1873,7 +1994,7 @@ function renderItems(D, d) {
   var L = P.items.list;
   var rows = L.map(function (x, i) {
     return '<div class="citem"><span class="num idx">' + (i + 1) + '</span><span class="badge ' + (x.type === 'Материал' ? 'b-mute' : 'b-ok') + '">' + esc(x.type) + '</span><span class="nm"><button class="linkbtn nmb" data-goitem="' + esc(x.key) + '">' + esc(x.name) + '</button>' +
-      (x.course && !x.own ? ' <small>· из курса «' + esc(x.course) + '»</small>' : '') + (x.own ? ' <small>· ' + (x.type === 'Материал' ? 'привязан к курсу' : 'свой тест курса') + '</small>' : '') + '</span>' +
+      (x.course && !x.own ? ' <small>· из курса «' + esc(x.course) + '»</small>' : '') + (x.own ? ' <small>· ' + (x.type === 'Материал' ? 'привязан к курсу' : 'свой тест курса') + '</small>' : '') + (x.hid ? ' <span class="tag warn" title="Слушатели этот элемент не видят">слушатели не видят: ' + esc(x.hid) + '</span>' : '') + '</span>' +
       '<button class="linkbtn" data-goitem="' + esc(x.key) + '">открыть ›</button>' +
       (can ? '<button data-mv="' + i + ':-1"' + (i ? '' : ' disabled') + ' aria-label="Выше">↑</button><button data-mv="' + i + ':1"' + (i < L.length - 1 ? '' : ' disabled') + ' aria-label="Ниже">↓</button>' +
         '<button data-rm="' + i + '"' + (x.own ? ' disabled title="Этот тест привязан к курсу в листе «Тесты» → «Курс». Чтобы убрать — поменяйте там курс."' : '') + ' aria-label="Убрать">✕</button>' : '') + '</div>';
@@ -1887,7 +2008,7 @@ function renderItems(D, d) {
         return '<label><input type="checkbox" data-cadd="' + esc(c.key) + '"> <span>' + esc(c.name) + '</span><small>' + esc(c.type + (c.course ? ' · ' + c.course : '')) + '</small></label>';
       }).join('') + '</div>';
   }
-  return '<div class="lbl">Содержание курса ' + tipBtn('items') + '</div>' + tipBox('items') + rows + add +
+  return '<div class="lbl">Содержание курса ' + tipBtn('items') + '</div>' + tipBox('items') + (D.draftCourse ? '<div class="warnbox">Курс в статусе «Черновик» — слушатели не видят его содержание. Поменяйте статус в «Обзоре», когда курс будет готов.</div>' : '') + rows + add +
     (can ? '<div class="drow-acts">' + (P.items.adding ? '' : '<button class="chipb" id="ciAdd">+ Добавить элемент</button><button class="chipb" id="ciNewTest">+ Новый тест</button><button class="chipb" id="ciNewMat">+ Новый материал</button>') + (P.items.dirty ? '<button class="btn ghost" id="ciCancel">Отмена</button><button class="btn" id="ciSave">Сохранить состав</button>' : '') + '</div>'
       : '<div class="muted small">Менять состав может администратор или инструктор с правом «Настройки тестов».</div>');
 }
@@ -2195,14 +2316,9 @@ function bindPeople(rows) {
   }; });
   app.querySelectorAll('[data-act]').forEach(function (b) { b.onclick = function () { peopleAction(b.dataset.act); }; });
   app.querySelectorAll('[data-export]').forEach(function (b) { b.onclick = function () { P.pop = ''; exportPeople(b.dataset.export, false); }; });
-  var add = $('#padd'); if (add) add.onclick = function () { if (P.kind === 'g') addGroupForm(); else if (P.kind === 's' || P.kind === 'i') addPersonForm(); else createForm(P.kind); };
-  app.querySelectorAll('[data-addp]').forEach(function (b) { b.onclick = function () {
-    var i = +b.dataset.addp;
-    if (P.kind === 's' && i === 1) return addListForm('', '');
-    if (P.kind === 'm' && i === 0) return pickAndUpload('', function (r) { createForm('m'); var m = document.querySelectorAll('.modal'); m = m[m.length - 1]; if (!m) return; var set = function (k, v) { var e = m.querySelector('[name="' + k + '"]'); if (e) e.value = v; }; set('Название', String(r.name || '').replace(/\.[^.]+$/, '')); set('Ссылка', r.url); set('Тип', r.video ? 'Видео' : 'PDF'); });
-    if (P.kind === 'b' && i === 1) return bankLinkForm();
-    if (add) add.onclick();
-  }; });
+  var add = $('#padd'); if (add) add.onclick = function (e) { e.stopPropagation(); if ((ADD_OPTS[P.kind] || []).length > 1) { P.pop = P.pop === 'add' ? '' : 'add'; renderPeople(); } else doAdd(0); };
+  var pa = $('#parch'); if (pa) pa.onclick = function () { P.showArch = P.showArch || {}; P.showArch[P.kind] = !P.showArch[P.kind]; renderPeople(); };
+  app.querySelectorAll('[data-addp]').forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); var i = +b.dataset.addp; P.pop = ''; renderPeople(); doAdd(i); }; });
   app.querySelectorAll('[data-cancel]').forEach(function (b) { b.onclick = function () {
     modal('Отменить назначение?', 'Слушатели перестанут видеть этот блок, если он не открыт им по-другому. Уже пройденные результаты останутся.', [['Нет', 'ghost', null], ['Отменить', 'sun', function () {
       busy(true); call('cancelAssignment', S.token, b.dataset.cancel).then(function () { busy(false); toast('Назначение отменено'); loadDetail(P.open); }).catch(handle);
@@ -2520,8 +2636,8 @@ function renderTest() {
   var chips = t.questions.map(function (x, i) {
     var done = String(S.answers[x.slot] || '').trim() !== '';
     var dis = t.navigation === 'seq' && i > S.cur;
-    return '<button class="chip num' + (done ? ' done' : '') + (i === S.cur ? ' cur' : '') + (S.flags[x.slot] ? ' flag' : '') + '" data-i="' + i + '"' + (dis ? ' disabled' : '') + '>' + (i + 1) + '</button>';
-  }).join('');
+    return '<button class="chip num' + (done ? ' done' : i < S.cur ? ' miss' : '') + (i === S.cur ? ' cur' : '') + (S.flags[x.slot] ? ' flag' : '') + '" data-i="' + i + '"' + (dis ? ' disabled' : '') + '>' + (i + 1) + '</button>';
+  }).join('') + (S.cur < N - 1 ? '<button class="earlyfin" id="finish">' + tr('Завершить досрочно') + '</button>' : '');
   var body;
   if (q.type === 'Б') {
     body = '<textarea class="open" id="openAns" placeholder="' + tr('Напишите ответ своими словами') + '">' + esc(ans) + '</textarea>';
@@ -2533,7 +2649,7 @@ function renderTest() {
   var kz = t.lang === 'KZ';
   app.innerHTML =
     '<div class="tbar"><div class="row"><div class="ttl">' + esc(t.title) + '</div>' +
-    '<div style="display:flex;align-items:center;gap:10px">' + CONN + '<span class="timer num" id="timer"></span></div></div>' +
+    '<div style="display:flex;align-items:center;gap:10px"><span class="acnt">' + tr('Отвечено') + ' <b class="num" id="acnt">' + answeredCount() + '</b> ' + tr('из') + ' <span class="num">' + N + '</span></span>' + CONN + '<span class="timer num" id="timer"></span></div></div>' +
     '<div class="prog"><i style="width:' + Math.round(answeredCount() / N * 100) + '%"></i></div></div>' +
     '<div class="wrap">' +
     '<div class="chips">' + chips + '</div>' +
@@ -2547,9 +2663,7 @@ function renderTest() {
     (ttsOk(t.lang) ? '<p style="margin:-6px 0 14px"><button class="tts" id="tts">' + tr('🔊 прочитать вслух') + '</button></p>' : '') +
     body +
     '<div class="navrow"><button class="btn ghost" id="prev"' + (S.cur === 0 || t.navigation === 'seq' ? ' disabled' : '') + '>' + tr('← Назад') + '</button>' +
-    (S.cur < N - 1 ? '<button class="btn" id="next">' + tr('Далее →') + '</button>' : '') + '</div></div></div>' +
-    '<div class="finishbar"><div class="row"><span>' + tr('Отвечено') + ' <b class="num">' + answeredCount() + '</b> ' + tr('из') + ' <span class="num">' + N + '</span></span>' +
-    '<button class="btn sun" id="finish">' + tr('Закончить тест') + '</button></div></div>';
+    (S.cur < N - 1 ? '<button class="btn" id="next">' + tr('Далее →') + '</button>' : '<button class="btn sun" id="finish">' + tr('Закончить тест') + '</button>') + '</div></div></div>';
 
   tick(); setConn(S.dirty ? 'saving' : 'ok');
   if (q.img && !IMG[q.img] && !IMGP[q.img]) {
@@ -2584,7 +2698,7 @@ function renderTest() {
 function refreshCounters() {
   var N = S.test.questions.length, a = answeredCount();
   var bar = app.querySelector('.prog i'); if (bar) bar.style.width = Math.round(a / N * 100) + '%';
-  var b = app.querySelector('.finishbar b'); if (b) b.textContent = a;
+  var b = $('#acnt'); if (b) b.textContent = a;
   var q = S.test.questions[S.cur], chip = app.querySelector('.chip[data-i="' + S.cur + '"]');
   if (chip) chip.classList.toggle('done', String(S.answers[q.slot] || '').trim() !== '');
 }
@@ -2654,8 +2768,10 @@ function tick() {
 
 function confirmFinish() {
   var N = S.test.questions.length, a = answeredCount();
-  var txt = a < N ? tr('Без ответа осталось вопросов: ') + (N - a) + '.\n' + tr('После завершения изменить ответы будет нельзя.') : tr('После завершения изменить ответы будет нельзя.');
-  modal(tr('Закончить тест?'), txt, [[tr('Вернуться'), 'ghost', null], [tr('Закончить'), 'sun', doFinish]]);
+  var miss = []; S.test.questions.forEach(function (q, i) { if (!String(S.answers[q.slot] || '').trim()) miss.push(i + 1); });
+  if (!miss.length) return modal(tr('Закончить тест?'), tr('Вы ответили на все вопросы.') + '\n' + tr('После завершения изменить ответы будет нельзя.'), [[tr('Вернуться'), 'ghost', null], [tr('Закончить'), 'sun', doFinish]]);
+  modal(tr('Закончить тест?'), tr('Вы ответили на') + ' ' + a + ' ' + tr('из') + ' ' + N + '.\n' + tr('Без ответа: ') + miss.join(', ') + '.\n' + tr('После завершения изменить ответы будет нельзя.'),
+    [[tr('Да, закончить'), 'ghost', doFinish], [tr('Вернуться к вопросам'), 'sun', function () { go(miss[0] - 1); }]]);
 }
 
 var finishing = false;

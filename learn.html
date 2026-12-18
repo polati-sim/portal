@@ -125,8 +125,23 @@ textarea.open{width:100%;min-height:170px;border:1px solid var(--line);border-ra
 textarea.open:focus{border-color:var(--teal)}
 .navrow{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
 .tts{border:1px solid var(--line);background:#fff;border-radius:6px;padding:6px 12px;font-size:.75em;cursor:pointer}
-.finishbar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 16px;z-index:6}
-.finishbar .row{max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.85em}
+.rtabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}.rtabs button{height:36px;border:1px solid var(--line);background:#fff;border-radius:6px;padding:0 12px;font:inherit;font-size:.82em;font-weight:600;cursor:pointer}.rtabs button b{font-weight:600;color:var(--mute);margin-left:2px}.rtabs button.on{background:var(--steel);border-color:var(--steel);color:#fff}.rtabs button.on b{color:#C8C8C8}.rtabs button.hot b{color:var(--sun)}
+.tag.rre{color:#2C6FB7}.tag.rdisp{color:var(--sun)}
+.rcard{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin-top:8px;display:flex;flex-direction:column;gap:10px}
+.rhead{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}.rcard .aname{font-size:1em}
+.rq2{font-size:.95em;line-height:1.4;white-space:pre-wrap}.rq2 .lbl{display:block;margin:0 0 2px}
+.rcard .lbl{margin:0 0 3px}.rcard .answer,.rcard .etalon{padding:8px 10px;font-size:.92em}
+.r2col{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.r2col{grid-template-columns:1fr}}
+.rgrade{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}@media(max-width:700px){.rgrade{grid-template-columns:1fr}}
+.rgrade .sbtn{height:40px;min-width:50px}.rcm textarea.open{min-height:44px;height:44px;padding:8px 10px}
+.rcard .navrow{margin-top:0}
+.rdone{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;font-size:.85em;background:var(--bg);padding:8px 10px;border-radius:6px}
+.racts{display:flex;gap:6px;flex-wrap:wrap}.rbox{border-radius:6px;padding:8px 10px;font-size:.88em;display:flex;flex-direction:column;gap:6px}.rbox.disp{background:#FFF1E8;border-left:2px solid var(--sun)}.rbox.re{background:#EAF2FB;border-left:2px solid #2C6FB7}
+.rhist{font-size:.82em}.rhist summary{cursor:pointer;color:var(--mute);font-weight:600}.rhist div{padding:4px 0;border-bottom:1px solid var(--line)}
+.acnt{font-size:.78em;color:var(--mute);white-space:nowrap}.acnt b{color:var(--steel)}
+.chip.miss{border-color:var(--sun);color:var(--sun)}
+.earlyfin{margin-left:auto;border:1px solid var(--line);background:#fff;color:var(--mute);border-radius:6px;height:36px;padding:0 12px;font-size:.75em;cursor:pointer}.earlyfin:hover{color:var(--steel);border-color:var(--soft)}
+.navrow .btn{min-width:150px}
 
 /* ---------- окна и финиш ---------- */
 .modal{position:fixed;inset:0;background:rgba(58,58,58,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:20}
@@ -469,7 +484,8 @@ button.mrow{width:100%;border:0;font:inherit;text-align:left;cursor:pointer;colo
 
 .specbtn{border:1px solid var(--line);background:#fff;border-radius:6px;padding:6px 8px;font:inherit;font-size:13px;text-align:left;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.specbtn:hover{border-color:var(--sun)}.specbtn:disabled{opacity:.6;cursor:default}
 
-.addp{border-style:dashed !important;background:transparent !important;display:flex;gap:8px;flex-wrap:wrap;padding:8px !important}.addp .padd{flex:1;min-width:140px;border:0}.gcard.addp{justify-content:center;min-height:120px}
+.lgk{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:baseline;margin-bottom:8px}.lgk small{color:var(--muted,#777);font-size:12px}.lgk b{font-weight:600;word-break:break-word}
+.addw{position:relative;margin-left:auto}.pblk.addb{border-color:var(--sun);color:var(--sun)}.pblk.addb .pic{font-size:22px;font-weight:600;line-height:1}.pblk.addb small{color:var(--steel)}.addpop{right:0;top:56px;min-width:230px}.addpop button{border:0;background:none;text-align:left;padding:8px 6px;font:inherit;font-size:14px;cursor:pointer;border-radius:4px}.addpop button:hover{background:#F2F2F2}.addpop .danger{color:#C0392B}.imw{margin-left:0}.imw .addpop{top:46px}
 </style>
 </head>
 <body>
@@ -623,6 +639,12 @@ var KZ = {
 "Без ответа осталось вопросов: ": "Жауапсыз қалған сұрақтар: ",
 "После завершения изменить ответы будет нельзя.": "Аяқтағаннан кейін жауаптарды өзгерту мүмкін болмайды.",
 "Закончить тест?": "Тестті аяқтайсыз ба?",
+"Завершить досрочно": "Мерзімінен бұрын аяқтау",
+"Вы ответили на все вопросы.": "Сіз барлық сұрақтарға жауап бердіңіз.",
+"Вы ответили на": "Жауап берілді:",
+"Без ответа: ": "Жауапсыз: ",
+"Да, закончить": "Иә, аяқтау",
+"Вернуться к вопросам": "Сұрақтарға оралу",
 "Вернуться": "Қайту",
 "Закончить": "Аяқтау",
 "Нет связи": "Байланыс жоқ",
@@ -1133,8 +1155,8 @@ function renderTest() {
   var chips = t.questions.map(function (x, i) {
     var done = String(S.answers[x.slot] || '').trim() !== '';
     var dis = t.navigation === 'seq' && i > S.cur;
-    return '<button class="chip num' + (done ? ' done' : '') + (i === S.cur ? ' cur' : '') + (S.flags[x.slot] ? ' flag' : '') + '" data-i="' + i + '"' + (dis ? ' disabled' : '') + '>' + (i + 1) + '</button>';
-  }).join('');
+    return '<button class="chip num' + (done ? ' done' : i < S.cur ? ' miss' : '') + (i === S.cur ? ' cur' : '') + (S.flags[x.slot] ? ' flag' : '') + '" data-i="' + i + '"' + (dis ? ' disabled' : '') + '>' + (i + 1) + '</button>';
+  }).join('') + (S.cur < N - 1 ? '<button class="earlyfin" id="finish">' + tr('Завершить досрочно') + '</button>' : '');
   var body;
   if (q.type === 'Б') {
     body = '<textarea class="open" id="openAns" placeholder="' + tr('Напишите ответ своими словами') + '">' + esc(ans) + '</textarea>';
@@ -1146,7 +1168,7 @@ function renderTest() {
   var kz = t.lang === 'KZ';
   app.innerHTML =
     '<div class="tbar"><div class="row"><div class="ttl">' + esc(t.title) + '</div>' +
-    '<div style="display:flex;align-items:center;gap:10px">' + CONN + '<span class="timer num" id="timer"></span></div></div>' +
+    '<div style="display:flex;align-items:center;gap:10px"><span class="acnt">' + tr('Отвечено') + ' <b class="num" id="acnt">' + answeredCount() + '</b> ' + tr('из') + ' <span class="num">' + N + '</span></span>' + CONN + '<span class="timer num" id="timer"></span></div></div>' +
     '<div class="prog"><i style="width:' + Math.round(answeredCount() / N * 100) + '%"></i></div></div>' +
     '<div class="wrap">' +
     '<div class="chips">' + chips + '</div>' +
@@ -1160,9 +1182,7 @@ function renderTest() {
     (ttsOk(t.lang) ? '<p style="margin:-6px 0 14px"><button class="tts" id="tts">' + tr('🔊 прочитать вслух') + '</button></p>' : '') +
     body +
     '<div class="navrow"><button class="btn ghost" id="prev"' + (S.cur === 0 || t.navigation === 'seq' ? ' disabled' : '') + '>' + tr('← Назад') + '</button>' +
-    (S.cur < N - 1 ? '<button class="btn" id="next">' + tr('Далее →') + '</button>' : '') + '</div></div></div>' +
-    '<div class="finishbar"><div class="row"><span>' + tr('Отвечено') + ' <b class="num">' + answeredCount() + '</b> ' + tr('из') + ' <span class="num">' + N + '</span></span>' +
-    '<button class="btn sun" id="finish">' + tr('Закончить тест') + '</button></div></div>';
+    (S.cur < N - 1 ? '<button class="btn" id="next">' + tr('Далее →') + '</button>' : '<button class="btn sun" id="finish">' + tr('Закончить тест') + '</button>') + '</div></div></div>';
 
   tick(); setConn(S.dirty ? 'saving' : 'ok');
   if (q.img && !IMG[q.img] && !IMGP[q.img]) {
@@ -1197,7 +1217,7 @@ function renderTest() {
 function refreshCounters() {
   var N = S.test.questions.length, a = answeredCount();
   var bar = app.querySelector('.prog i'); if (bar) bar.style.width = Math.round(a / N * 100) + '%';
-  var b = app.querySelector('.finishbar b'); if (b) b.textContent = a;
+  var b = $('#acnt'); if (b) b.textContent = a;
   var q = S.test.questions[S.cur], chip = app.querySelector('.chip[data-i="' + S.cur + '"]');
   if (chip) chip.classList.toggle('done', String(S.answers[q.slot] || '').trim() !== '');
 }
@@ -1267,8 +1287,10 @@ function tick() {
 
 function confirmFinish() {
   var N = S.test.questions.length, a = answeredCount();
-  var txt = a < N ? tr('Без ответа осталось вопросов: ') + (N - a) + '.\n' + tr('После завершения изменить ответы будет нельзя.') : tr('После завершения изменить ответы будет нельзя.');
-  modal(tr('Закончить тест?'), txt, [[tr('Вернуться'), 'ghost', null], [tr('Закончить'), 'sun', doFinish]]);
+  var miss = []; S.test.questions.forEach(function (q, i) { if (!String(S.answers[q.slot] || '').trim()) miss.push(i + 1); });
+  if (!miss.length) return modal(tr('Закончить тест?'), tr('Вы ответили на все вопросы.') + '\n' + tr('После завершения изменить ответы будет нельзя.'), [[tr('Вернуться'), 'ghost', null], [tr('Закончить'), 'sun', doFinish]]);
+  modal(tr('Закончить тест?'), tr('Вы ответили на') + ' ' + a + ' ' + tr('из') + ' ' + N + '.\n' + tr('Без ответа: ') + miss.join(', ') + '.\n' + tr('После завершения изменить ответы будет нельзя.'),
+    [[tr('Да, закончить'), 'ghost', doFinish], [tr('Вернуться к вопросам'), 'sun', function () { go(miss[0] - 1); }]]);
 }
 
 var finishing = false;

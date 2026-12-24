@@ -139,7 +139,8 @@ textarea.open:focus{border-color:var(--teal)}
 .racts{display:flex;gap:6px;flex-wrap:wrap}.rbox{border-radius:6px;padding:8px 10px;font-size:.88em;display:flex;flex-direction:column;gap:6px}.rbox.disp{background:#FFF1E8;border-left:2px solid var(--sun)}.rbox.re{background:#EAF2FB;border-left:2px solid #2C6FB7}
 .rhist{font-size:.82em}.rhist summary{cursor:pointer;color:var(--mute);font-weight:600}.rhist div{padding:4px 0;border-bottom:1px solid var(--line)}
 .tracts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.tracts .chipb{text-decoration:none;display:inline-flex;align-items:center}
-.lgk.sees b{font-weight:500;font-size:.88em}.tag.kz{color:#0B7A74;border-color:#0B7A74}.trfix{font-style:italic}
+.lgk.sees b{font-weight:500;font-size:.88em}.arw{display:flex;gap:8px;align-items:center}.arw .arow{flex:1}.chipb.sun{border-color:var(--sun);color:var(--sun);font-weight:600;white-space:nowrap}
+.tag.kz{color:#0B7A74;border-color:#0B7A74}.trfix{font-style:italic}
 .pcard.pwarn,.acard.pwarn{border-color:var(--sun);background:#FFF7F1;display:flex;flex-direction:column;gap:4px;align-items:flex-start}.pcard.pwarn .linkbtn{padding:0;text-align:left}
 .matline{display:flex;gap:6px;align-items:center;width:100%;margin:8px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:6px;background:#fff;font:inherit;font-size:.9em;cursor:pointer;text-align:left}.matline span{margin-left:auto;color:var(--sun);font-weight:600}
 .acnt{font-size:.78em;color:var(--mute);white-space:nowrap}.acnt b{color:var(--steel)}
@@ -644,6 +645,13 @@ var KZ = {
 "После завершения изменить ответы будет нельзя.": "Аяқтағаннан кейін жауаптарды өзгерту мүмкін болмайды.",
 "Закончить тест?": "Тестті аяқтайсыз ба?",
 "Завершить досрочно": "Мерзімінен бұрын аяқтау",
+"Материал пока недоступен": "Материал әзірге қолжетімсіз",
+"Сообщите инструктору — ссылка на материал указана неверно.": "Нұсқаушыға хабарлаңыз — материалға сілтеме қате көрсетілген.",
+"Понятно": "Түсінікті",
+"Материал откроется в новой вкладке": "Материал жаңа бетте ашылады",
+"Материал находится на другом сайте.": "Материал басқа сайтта орналасқан.",
+"Открыть": "Ашу",
+"курс уточняется — обратитесь к инструктору": "курс нақтылануда — нұсқаушыға хабарласыңыз",
 "Материалы курса": "Курс материалдары",
 "открыть": "ашу",
 "Вы ответили на все вопросы.": "Сіз барлық сұрақтарға жауап бердіңіз.",
@@ -815,7 +823,7 @@ function renderStaff(h) {
   }).join('') || '<div class="empty wmbg"><span>Групп пока нет.' + (h.canCreateGroup ? ' Создайте первую: «+ Группа».' : '') + '</span></div>';
   var due = (h.due || []).length ? '<div class="dbox"><ul class="tri">' + h.due.map(function (x) { return '<li><b class="num">' + esc(x.due) + '</b> · ' + esc(x.what) + ' <span class="muted">— ' + esc(x.to) + '</span></li>'; }).join('') + '</ul></div>' : '<div class="dbox muted small">На ближайшую неделю сроков нет.</div>';
   var feed = (h.feed || []).length ? '<div class="feed">' + h.feed.map(function (f) { return '<div><span class="muted small num">' + esc(f.when) + '</span> ' + esc(f.text) + '</div>'; }).join('') + '</div>' : '<div class="dbox muted small">Пока тихо.</div>';
-  var att = admin && (h.attention || []).length ? '<div class="attn"><h2 class="sh">Требует <em>внимания</em></h2>' + h.attention.map(function (a, i) { return '<button class="arow" data-att="' + i + '"><span>' + esc(a.text) + '</span>' + (a.kind ? '<b>исправить ›</b>' : '') + '</button>'; }).join('') + '</div>' : '';
+  var att = admin && (h.attention || []).length ? '<div class="attn"><h2 class="sh">Требует <em>внимания</em></h2>' + h.attention.map(function (a, i) { return '<div class="arw"><button class="arow" data-att="' + i + '"><span>' + esc(a.text) + '</span>' + (a.kind ? '<b>исправить ›</b>' : '') + '</button>' + (a.fixTo ? '<button class="chipb sun" data-attfix="' + i + '" title="Старое название запомнится у курса, все листы исправятся">Это курс «' + esc(a.fixName) + '»</button>' : '') + '</div>'; }).join('') + '</div>' : '';
   app.innerHTML = topBar(h.name, admin ? 'Администратор' : 'Инструктор') + staffNav('home', h.pending) +
     '<div class="wrap wide"><h1>Кабинет <em>' + (admin ? 'администратора' : 'инструктора') + '</em></h1>' +
     '<h2 class="sh">Сделать <em>сейчас</em></h2>' + tiles + quick + att +
@@ -832,6 +840,8 @@ function renderStaff(h) {
   };
   app.querySelectorAll('.gcard, .ccg [data-g]').forEach(function (b) { b.onclick = function () { openItem('g', b.dataset.g); }; });
   app.querySelectorAll('[data-att]').forEach(function (b) { b.onclick = function () { var a = h.attention[+b.dataset.att]; if (a.kind) openItem(a.kind, a.id); }; });
+  app.querySelectorAll('[data-attfix]').forEach(function (b) { b.onclick = function () { var a = h.attention[+b.dataset.attfix];
+    modal('Это курс «' + a.fixName + '»?', '«' + a.oldCourse + '» запомнится как прежнее название курса «' + a.fixName + '». Везде, где оно записано (группы, тесты, материалы, слушатели), портал поставит «' + a.fixName + '».', [['Отмена', 'ghost', null], ['Да, исправить', 'sun', function () { busy(true); call('fixOrphanCourse', S.token, a.oldCourse, a.fixTo).then(function () { busy(false); toast('Исправлено'); DCACHE = {}; P.data = {}; loadHome(); }).catch(handle); }]]); }; });
   app.querySelectorAll('[data-q]').forEach(function (b) { b.onclick = function () {
     var q = b.dataset.q;
     if (q === 'review') return openReview();
@@ -1400,7 +1410,9 @@ function bindItemExtras() {
   var pv = $('#pview'); if (pv) pv.onclick = function () {
     if (P.kind === 'k') return previewAsk(P.open.replace(/^course:/, ''));
     if (P.kind === 't') return startPreviewTest(P.open.replace(/^test:/, ''), 'RU');
-    if (P.kind === 'm') return openViewer({ url: matUrl, title: itemTitle().title, dl: /^да$/i.test((fOf(D, 'Можно скачивать') || {}).v || '') });
+    if (P.kind === 'm') { var go = function () { openViewer({ url: matUrl, title: itemTitle().title, dl: /^да$/i.test((fOf(D, 'Можно скачивать') || {}).v || '') }); };
+      if (linkKind(matUrl) || !/drive\.google|docs\.google/.test(matUrl)) return go();
+      busy(true); return call('checkLink', S.token, matUrl).then(function (r) { busy(false); if (!r.problem) return go(); modal('Слушатели не увидят файл', r.problem + '.', [['Всё равно открыть', 'ghost', go], ['Понятно', 'sun', null]]); }).catch(function () { busy(false); go(); }); }
   };
   app.querySelectorAll('[data-peek]').forEach(function (b) { b.onclick = function () {
     var k = b.dataset.peek, it = (D.items || []).filter(function (x) { return x.key === k; })[0] || {};
@@ -1617,6 +1629,7 @@ function renderOverview(D, d) {
       (LG.code ? '<button class="chipb" id="lgCopy">⧉ Скопировать для отправки</button>' : ''));
     var SW = D.sees, swBox = SW ? ob('Что видит слушатель', '', (SW.problem ? '<div class="warnbox">' + esc(SW.problem) + '</div>' : '') +
       '<div class="lgk sees"><small>Курс</small><b>' + (SW.courseId ? '<button class="linkbtn" data-goitem="course:' + esc(SW.courseId) + '">' + esc(SW.course) + ' ›</button>' : '<span class="nil">не определён</span>') + '</b>' +
+      ((SW.extra || []).length ? '<small>Ещё курсы</small><b>' + esc(SW.extra.join(', ')) + ' <span class="muted">(открыты через «Назначить»)</span></b>' : '') +
       '<small>Тесты</small><b>' + (SW.tests.length ? SW.tests.map(function (t) { return esc(t[1]); }).join(', ') : '<span class="nil">нет</span>') + '</b>' +
       '<small>Материалы</small><b>' + (SW.mats.length ? SW.mats.map(function (t) { return esc(t[1]); }).join(', ') : '<span class="nil">нет</span>') + '</b></div>') : '';
     cols = ob('Обучение', '<button class="linkbtn" data-sub="progress">успеваемость ›</button>', learn || '<div class="nil small">Ничего не назначено.</div>') + swBox +
@@ -1830,10 +1843,20 @@ function embedOf(url) {
   if (/\.pdf(\?|$)/i.test(url)) return url;
   return '';
 }
+/* что не так со ссылкой (видно сразу, без сервера) */
+function linkKind(u) {
+  u = String(u || '').trim();
+  if (!u) return 'нет ссылки на файл';
+  if (/drive\.google\.com\/drive\/(u\/\d+\/)?(folders|my-drive|home|shared)/.test(u)) return 'это ссылка на папку Диска, а нужна ссылка на сам файл: откройте файл → «Поделиться» → «Копировать ссылку»';
+  if (!/^https?:\/\//.test(u)) return 'это не ссылка — она должна начинаться с https://';
+  return '';
+}
 function openViewer(o) {
+  var bad = linkKind(o.url), staff = S.role !== 'student' || S.preview;
+  if (bad) return modal(staff ? 'Материал не откроется' : tr('Материал пока недоступен'), staff ? 'Слушатели не увидят этот материал: ' + bad + '.' : tr('Сообщите инструктору — ссылка на материал указана неверно.'), [[tr('Понятно'), 'sun', null]]);
   var src = embedOf(o.url);
   if (o.key && S.role === 'student' && !S.preview) call('markOpened', S.token, o.key).catch(function () {});
-  if (!src) { window.open(o.url, '_blank', 'noopener'); return; }
+  if (!src) return modal(tr('Материал откроется в новой вкладке'), staff ? 'Эту ссылку нельзя показать внутри портала (это не файл Google Диска, не PDF и не YouTube). Слушатель увидит такое же окно и откроет её в новой вкладке.' : tr('Материал находится на другом сайте.'), [[tr('Отмена'), 'ghost', null], [tr('Открыть'), 'sun', function () { window.open(o.url, '_blank', 'noopener'); }]]);
   var m = document.createElement('div'); m.className = 'viewer';
   m.innerHTML = '<div class="vbar"><button class="btn ghost" id="vX">← ' + tr('Назад') + '</button><b>' + esc(o.title || '') + '</b>' +
     (o.dl ? '<a class="btn ghost" href="' + esc(o.url) + '" target="_blank" rel="noopener">' + tr('Скачать') + ' ↓</a>' : '<span></span>') + '</div>' +
@@ -2421,6 +2444,7 @@ function linkHelpers(m) {
   var chk = box.querySelector('.lchk');
   var check = function () {
     var u = inp.value.trim(); chk.innerHTML = '';
+    var lp = linkKind(u); if (lp) { chk.innerHTML = '<span class="sw warn">! ' + esc(lp) + '</span>'; return; }
     if (!/drive\.google|docs\.google/.test(u)) return;
     chk.textContent = 'проверяю доступ…';
     call('checkFileAccess', S.token, u).then(function (a) {

@@ -139,7 +139,8 @@ textarea.open:focus{border-color:var(--teal)}
 .racts{display:flex;gap:6px;flex-wrap:wrap}.rbox{border-radius:6px;padding:8px 10px;font-size:.88em;display:flex;flex-direction:column;gap:6px}.rbox.disp{background:#FFF1E8;border-left:2px solid var(--sun)}.rbox.re{background:#EAF2FB;border-left:2px solid #2C6FB7}
 .rhist{font-size:.82em}.rhist summary{cursor:pointer;color:var(--mute);font-weight:600}.rhist div{padding:4px 0;border-bottom:1px solid var(--line)}
 .tracts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.tracts .chipb{text-decoration:none;display:inline-flex;align-items:center}
-.lgk.sees b{font-weight:500;font-size:.88em}.tag.kz{color:#0B7A74;border-color:#0B7A74}.trfix{font-style:italic}
+.lgk.sees b{font-weight:500;font-size:.88em}.arw{display:flex;gap:8px;align-items:center}.arw .arow{flex:1}.chipb.sun{border-color:var(--sun);color:var(--sun);font-weight:600;white-space:nowrap}
+.tag.kz{color:#0B7A74;border-color:#0B7A74}.trfix{font-style:italic}
 .pcard.pwarn,.acard.pwarn{border-color:var(--sun);background:#FFF7F1;display:flex;flex-direction:column;gap:4px;align-items:flex-start}.pcard.pwarn .linkbtn{padding:0;text-align:left}
 .matline{display:flex;gap:6px;align-items:center;width:100%;margin:8px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:6px;background:#fff;font:inherit;font-size:.9em;cursor:pointer;text-align:left}.matline span{margin-left:auto;color:var(--sun);font-weight:600}
 .acnt{font-size:.78em;color:var(--mute);white-space:nowrap}.acnt b{color:var(--steel)}
@@ -644,6 +645,13 @@ var KZ = {
 "После завершения изменить ответы будет нельзя.": "Аяқтағаннан кейін жауаптарды өзгерту мүмкін болмайды.",
 "Закончить тест?": "Тестті аяқтайсыз ба?",
 "Завершить досрочно": "Мерзімінен бұрын аяқтау",
+"Материал пока недоступен": "Материал әзірге қолжетімсіз",
+"Сообщите инструктору — ссылка на материал указана неверно.": "Нұсқаушыға хабарлаңыз — материалға сілтеме қате көрсетілген.",
+"Понятно": "Түсінікті",
+"Материал откроется в новой вкладке": "Материал жаңа бетте ашылады",
+"Материал находится на другом сайте.": "Материал басқа сайтта орналасқан.",
+"Открыть": "Ашу",
+"курс уточняется — обратитесь к инструктору": "курс нақтылануда — нұсқаушыға хабарласыңыз",
 "Материалы курса": "Курс материалдары",
 "открыть": "ашу",
 "Вы ответили на все вопросы.": "Сіз барлық сұрақтарға жауап бердіңіз.",
@@ -878,7 +886,7 @@ function showReason(t) {
 function courseCardHtml(h) {
   var c = h.course || {}, pct = c.total ? Math.round(c.done / c.total * 100) : 0;
   return '<button class="ccourse" id="openCourse"><span class="cimg" data-cimg="' + esc(c.img || '') + '">' + (c.img && IMG[c.img] ? '<img alt="" src="' + IMG[c.img] + '">' : TRI('wm')) + '</span>' +
-    '<span class="ctext"><span class="tag">' + tr('Курс') + '</span><b>' + esc(c.title || h.courseTitle || '') + '</b>' +
+    '<span class="ctext"><span class="tag">' + tr('Курс') + '</span><b>' + esc(c.title || h.courseTitle || '') + '</b>' + (c.missing ? '<small class="muted">' + tr('курс уточняется — обратитесь к инструктору') + '</small>' : '') +
     '<small>' + esc([h.group, c.from && c.to ? c.from + '–' + c.to : ''].filter(Boolean).join(' · ')) + '</small>' +
     '<span class="pbar"><i style="width:' + pct + '%"></i></span><small>' + tr('пройдено') + ' ' + (c.done || 0) + ' ' + tr('из') + ' ' + (c.total || 0) + '</small>' +
     '<span class="go">' + tr('Открыть курс') + ' →</span></span></button>';
@@ -945,7 +953,7 @@ function renderStuTab() {
     var pct = C.total ? Math.round(C.done / C.total * 100) : 0, mod = null;
     body = '<button class="linkbtn" id="toHome">← ' + tr('Моё обучение') + '</button>' +
       '<div class="chead"><span class="cimg" data-cimg="' + esc(C.img || h.course.img || '') + '">' + ((C.img || h.course.img) && IMG[C.img || h.course.img] ? '<img alt="" src="' + IMG[C.img || h.course.img] + '">' : TRI('wm')) + '</span>' +
-      '<div><span class="tag">' + tr('Курс') + '</span><h1>' + esc(C.title) + '</h1><div class="muted">' + esc([C.group, C.from && C.to ? C.from + '–' + C.to : '', C.center].filter(Boolean).join(' · ')) + '</div>' +
+      '<div><span class="tag">' + tr('Курс') + '</span><h1>' + esc(C.title || tr('Курс')) + '</h1>' + (C.missing ? '<div class="warnbox">' + tr('курс уточняется — обратитесь к инструктору') + '</div>' : '') + '<div class="muted">' + esc([C.group, C.from && C.to ? C.from + '–' + C.to : '', C.center].filter(Boolean).join(' · ')) + '</div>' +
       '<div class="pbar"><i style="width:' + pct + '%"></i></div><small class="muted">' + tr('пройдено') + ' ' + C.done + ' ' + tr('из') + ' ' + C.total + '</small></div></div>' +
       (C.instructors.length ? '<h2 class="sh">' + tr('Кто') + ' <em>' + tr('ведёт') + '</em></h2><div class="tlist">' + C.instructors.map(function (i) {
         return '<div class="ccard"><div class="n">' + esc(i.name) + '</div>' + (i.blocks.length ? '<div class="muted small">' + tr('Ведёт') + ': ' + esc(i.blocks.join(', ')) + '</div>' : '') + (i.phone ? '<a href="tel:' + esc(i.phone.replace(/[^\d+]/g, '')) + '">' + esc(i.phone) + '</a>' : '') + '</div>';
@@ -1037,10 +1045,20 @@ function embedOf(url) {
   if (/\.pdf(\?|$)/i.test(url)) return url;
   return '';
 }
+/* что не так со ссылкой (видно сразу, без сервера) */
+function linkKind(u) {
+  u = String(u || '').trim();
+  if (!u) return 'нет ссылки на файл';
+  if (/drive\.google\.com\/drive\/(u\/\d+\/)?(folders|my-drive|home|shared)/.test(u)) return 'это ссылка на папку Диска, а нужна ссылка на сам файл: откройте файл → «Поделиться» → «Копировать ссылку»';
+  if (!/^https?:\/\//.test(u)) return 'это не ссылка — она должна начинаться с https://';
+  return '';
+}
 function openViewer(o) {
+  var bad = linkKind(o.url), staff = S.role !== 'student' || S.preview;
+  if (bad) return modal(staff ? 'Материал не откроется' : tr('Материал пока недоступен'), staff ? 'Слушатели не увидят этот материал: ' + bad + '.' : tr('Сообщите инструктору — ссылка на материал указана неверно.'), [[tr('Понятно'), 'sun', null]]);
   var src = embedOf(o.url);
   if (o.key && S.role === 'student' && !S.preview) call('markOpened', S.token, o.key).catch(function () {});
-  if (!src) { window.open(o.url, '_blank', 'noopener'); return; }
+  if (!src) return modal(tr('Материал откроется в новой вкладке'), staff ? 'Эту ссылку нельзя показать внутри портала (это не файл Google Диска, не PDF и не YouTube). Слушатель увидит такое же окно и откроет её в новой вкладке.' : tr('Материал находится на другом сайте.'), [[tr('Отмена'), 'ghost', null], [tr('Открыть'), 'sun', function () { window.open(o.url, '_blank', 'noopener'); }]]);
   var m = document.createElement('div'); m.className = 'viewer';
   m.innerHTML = '<div class="vbar"><button class="btn ghost" id="vX">← ' + tr('Назад') + '</button><b>' + esc(o.title || '') + '</b>' +
     (o.dl ? '<a class="btn ghost" href="' + esc(o.url) + '" target="_blank" rel="noopener">' + tr('Скачать') + ' ↓</a>' : '<span></span>') + '</div>' +

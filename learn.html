@@ -138,6 +138,10 @@ textarea.open:focus{border-color:var(--teal)}
 .rdone{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;font-size:.85em;background:var(--bg);padding:8px 10px;border-radius:6px}
 .racts{display:flex;gap:6px;flex-wrap:wrap}.rbox{border-radius:6px;padding:8px 10px;font-size:.88em;display:flex;flex-direction:column;gap:6px}.rbox.disp{background:#FFF1E8;border-left:2px solid var(--sun)}.rbox.re{background:#EAF2FB;border-left:2px solid #2C6FB7}
 .rhist{font-size:.82em}.rhist summary{cursor:pointer;color:var(--mute);font-weight:600}.rhist div{padding:4px 0;border-bottom:1px solid var(--line)}
+.tracts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.tracts .chipb{text-decoration:none;display:inline-flex;align-items:center}
+.lgk.sees b{font-weight:500;font-size:.88em}.tag.kz{color:#0B7A74;border-color:#0B7A74}.trfix{font-style:italic}
+.pcard.pwarn,.acard.pwarn{border-color:var(--sun);background:#FFF7F1;display:flex;flex-direction:column;gap:4px;align-items:flex-start}.pcard.pwarn .linkbtn{padding:0;text-align:left}
+.matline{display:flex;gap:6px;align-items:center;width:100%;margin:8px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:6px;background:#fff;font:inherit;font-size:.9em;cursor:pointer;text-align:left}.matline span{margin-left:auto;color:var(--sun);font-weight:600}
 .acnt{font-size:.78em;color:var(--mute);white-space:nowrap}.acnt b{color:var(--steel)}
 .chip.miss{border-color:var(--sun);color:var(--sun)}
 .earlyfin{margin-left:auto;border:1px solid var(--line);background:#fff;color:var(--mute);border-radius:6px;height:36px;padding:0 12px;font-size:.75em;cursor:pointer}.earlyfin:hover{color:var(--steel);border-color:var(--soft)}
@@ -640,6 +644,8 @@ var KZ = {
 "После завершения изменить ответы будет нельзя.": "Аяқтағаннан кейін жауаптарды өзгерту мүмкін болмайды.",
 "Закончить тест?": "Тестті аяқтайсыз ба?",
 "Завершить досрочно": "Мерзімінен бұрын аяқтау",
+"Материалы курса": "Курс материалдары",
+"открыть": "ашу",
 "Вы ответили на все вопросы.": "Сіз барлық сұрақтарға жауап бердіңіз.",
 "Вы ответили на": "Жауап берілді:",
 "Без ответа: ": "Жауапсыз: ",
@@ -882,12 +888,14 @@ function renderHome(h) {
   var now = h.tests.filter(function (t) { return t.state === 'continue' || t.state === 'available'; }).slice(0, 3);
   app.innerHTML = topBar(h.name, [h.group, h.courseTitle].filter(Boolean).join(' · ')) + stuNav('home') +
     '<div class="wrap"><h1>' + tr('Моё') + ' <em>' + tr('обучение') + '</em></h1>' + courseCardHtml(h) +
+    ((h.course || {}).mats ? '<button class="matline" id="openMats">📄 ' + tr('Материалы курса') + ': <b class="num">' + h.course.mats + '</b> <span>' + tr('открыть') + ' →</span></button>' : '') +
     '<h2 class="sh">' + tr('Сейчас нужно') + ' <em>' + tr('сделать') + '</em></h2>' +
     (now.length ? '<div class="grid">' + now.map(function (t) { return testCard(h, t); }).join('') + '</div>'
       : '<div class="empty wmbg"><span>' + (h.tests.length ? tr('Всё сдано или ещё не открыто. Все тесты — на странице курса.') : t('Тестов пока нет. Инструктор откроет их, когда придёт время.')) + '</span></div>') +
     '</div>';
   bindTop(); bindStuNav(); bindCards(h);
   $('#openCourse').onclick = function () { openStuTab('course'); };
+  var om = $('#openMats'); if (om) om.onclick = function () { openStuTab('course'); };
   if (h.survey && !LS.get('survey_' + h.id)) showSurvey(h.survey);
 }
 

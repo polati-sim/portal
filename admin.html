@@ -138,6 +138,10 @@ textarea.open:focus{border-color:var(--teal)}
 .rdone{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;font-size:.85em;background:var(--bg);padding:8px 10px;border-radius:6px}
 .racts{display:flex;gap:6px;flex-wrap:wrap}.rbox{border-radius:6px;padding:8px 10px;font-size:.88em;display:flex;flex-direction:column;gap:6px}.rbox.disp{background:#FFF1E8;border-left:2px solid var(--sun)}.rbox.re{background:#EAF2FB;border-left:2px solid #2C6FB7}
 .rhist{font-size:.82em}.rhist summary{cursor:pointer;color:var(--mute);font-weight:600}.rhist div{padding:4px 0;border-bottom:1px solid var(--line)}
+.tracts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.tracts .chipb{text-decoration:none;display:inline-flex;align-items:center}
+.lgk.sees b{font-weight:500;font-size:.88em}.tag.kz{color:#0B7A74;border-color:#0B7A74}.trfix{font-style:italic}
+.pcard.pwarn,.acard.pwarn{border-color:var(--sun);background:#FFF7F1;display:flex;flex-direction:column;gap:4px;align-items:flex-start}.pcard.pwarn .linkbtn{padding:0;text-align:left}
+.matline{display:flex;gap:6px;align-items:center;width:100%;margin:8px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:6px;background:#fff;font:inherit;font-size:.9em;cursor:pointer;text-align:left}.matline span{margin-left:auto;color:var(--sun);font-weight:600}
 .acnt{font-size:.78em;color:var(--mute);white-space:nowrap}.acnt b{color:var(--steel)}
 .chip.miss{border-color:var(--sun);color:var(--sun)}
 .earlyfin{margin-left:auto;border:1px solid var(--line);background:#fff;color:var(--mute);border-radius:6px;height:36px;padding:0 12px;font-size:.75em;cursor:pointer}.earlyfin:hover{color:var(--steel);border-color:var(--soft)}
@@ -640,6 +644,8 @@ var KZ = {
 "После завершения изменить ответы будет нельзя.": "Аяқтағаннан кейін жауаптарды өзгерту мүмкін болмайды.",
 "Закончить тест?": "Тестті аяқтайсыз ба?",
 "Завершить досрочно": "Мерзімінен бұрын аяқтау",
+"Материалы курса": "Курс материалдары",
+"открыть": "ашу",
 "Вы ответили на все вопросы.": "Сіз барлық сұрақтарға жауап бердіңіз.",
 "Вы ответили на": "Жауап берілді:",
 "Без ответа: ": "Жауапсыз: ",
@@ -860,7 +866,7 @@ function renderReview(res) {
   var rows = res.items.map(function (it, i) {
     return '<button class="rrow' + (it.lockedBy ? ' locked' : '') + '" data-i="' + i + '">' +
       '<div class="rtop"><b>' + esc(it.student) + '</b><span class="muted">' + esc(it.group) + ' · ' + esc(it.test) + '</span>' +
-      (it.lang === 'KZ' ? '<span class="tag">KZ</span>' : '') + (it.flagged ? '<span class="tag warn">непонятный</span>' : '') + rTag(it) + (it.toMe ? '' : it.forMe ? '<span class="tag fill">ведёте вы</span>' : it.lead ? '<span class="tag">ведёт ' + esc(it.lead.name.split(' ')[0]) + '</span>' : '') + '</div>' +
+      (it.kz === 'kz' ? '<span class="tag kz" title="Ответ на казахском">KZ</span>' : it.kz === 'kz?' ? '<span class="tag kz" title="Вероятно, на казахском (русскими буквами)">KZ?</span>' : it.lang === 'KZ' ? '<span class="tag" title="Тест на казахском">тест KZ</span>' : '') + (it.flagged ? '<span class="tag warn">непонятный</span>' : '') + rTag(it) + (it.toMe ? '' : it.forMe ? '<span class="tag fill">ведёте вы</span>' : it.lead ? '<span class="tag">ведёт ' + esc(it.lead.name.split(' ')[0]) + '</span>' : '') + '</div>' +
       '<div class="rq">' + esc(it.question) + '</div><div class="ra">«' + esc(it.answer) + '»</div>' +
       '<div class="rmeta">' + (it.lockedBy ? '<span class="lock">● проверяет ' + esc(it.lockedBy) + '</span>' : (it.score !== '' ? '<span class="num">' + it.score + ' / ' + it.max + '</span>' : '<span>ждёт с ' + esc(it.since) + '</span>')) + '</div></button>';
   }).join('') || '<div class="empty">' + ({ wait: 'Всё проверено. Новые ответы появятся здесь сами.', re: 'Повторных проверок нет.', disp: 'Спорных оценок нет.', me: 'Вам ничего не отправляли.', done: 'Проверенных ответов пока нет.' }[f.tab]) + '</div>';
@@ -899,6 +905,11 @@ function openAnswerCard(i) {
   }).catch(handle);
 }
 
+function trBoxHtml(t) {
+  if (!t || !t.text) return '';
+  return (t.fixed ? '<div class="lbl">Как понял переводчик</div><div class="orig trfix">' + esc(t.fixed) + '</div>' : '') +
+    '<div class="lbl">Перевод <span class="muted">(машинный' + (t.kz ? ', с казахского' : '') + ')</span></div><div class="orig">' + esc(t.text) + '</div>';
+}
 function fmtSc(v) { return String(v).replace('.', ','); }
 function renderAnswerCard(a) {
   var graded = a.score !== '' && a.score !== null && a.score !== undefined, rv = a.review;
@@ -923,8 +934,11 @@ function renderAnswerCard(a) {
     '<div class="rhead"><span class="aname">' + esc(a.student) + (a.lang === 'KZ' ? ' <span class="tag">KZ</span>' : '') + '</span><span class="muted small">' + esc(a.group) + ' · ' + esc(a.test) + '</span></div>' +
     (a.flagged ? '<div class="note">Слушатель отметил вопрос как непонятный.</div>' : '') +
     '<div class="rq2"><span class="lbl">Вопрос</span>' + esc(a.question) + '</div>' +
-    '<div class="r2col"><div><div class="lbl">Ответ слушателя</div><div class="answer">' + esc(a.answer) + '</div>' +
-      '<div id="trBox">' + (a.translation ? '<div class="lbl">Перевод (машинный)</div><div class="orig">' + esc(a.translation) + '</div>' : (a.lang === 'KZ' ? '<button class="linkbtn" id="trBtn">Перевести на русский</button>' : '')) + '</div>' +
+    '<div class="r2col"><div><div class="lbl">Ответ слушателя' + (a.kz === 'kz' ? ' <span class="tag kz">ответ на казахском</span>' : a.kz === 'kz?' ? ' <span class="tag kz">вероятно, на казахском</span>' : '') + '</div><div class="answer">' + esc(a.answer) + '</div>' +
+      '<div id="trBox">' + trBoxHtml(a.translation ? { text: a.translation, fixed: a.trFixed, kz: a.kz } : null) + '</div>' +
+      '<div class="tracts">' + (a.translation ? '' : '<button class="chipb" id="trBtn">Перевести</button>') +
+      '<a class="chipb" target="_blank" rel="noopener" href="https://translate.google.com/?sl=' + (a.kz ? 'kk' : 'auto') + '&tl=ru&op=translate&text=' + encodeURIComponent(a.answer || '') + '">Открыть в переводчике ↗</a>' +
+      '<button class="chipb" id="trCopy">⧉ Скопировать</button></div>' +
       (a.photo ? '<a class="small" href="' + esc(a.photo) + '" target="_blank" rel="noopener">Фото ответа ↗</a>' : '') + '</div>' +
     '<div><div class="lbl">Эталон / критерии</div>' + (a.etalon ? '<div class="etalon">' + esc(a.etalon) + '</div>' : '<div class="muted small">Эталона нет — оценивайте по шкале.</div>') + '</div></div>' +
     rvBox + who +
@@ -941,11 +955,14 @@ function renderAnswerCard(a) {
   var cm = $('#cmt'); if (cm && graded) cm.oninput = function () { var sv = $('#save'); if (sv) sv.disabled = false; };
   var tb = $('#trBtn');
   if (tb) tb.onclick = function () {
-    tb.textContent = 'перевожу…';
+    tb.textContent = 'перевожу…'; tb.disabled = true;
     call('translateAnswer', S.token, a.id).then(function (t) {
-      $('#trBox').innerHTML = '<div class="lbl">Перевод (машинный)</div><div class="orig">' + esc(t) + '</div>';
-    }).catch(function (e) { tb.textContent = 'Перевести на русский'; handle(e); });
+      if (typeof t === 'string') t = { text: t };
+      a.translation = t.text; a.trFixed = t.fixed;
+      $('#trBox').innerHTML = trBoxHtml(t); tb.remove();
+    }).catch(function (e) { tb.textContent = 'Перевести'; tb.disabled = false; handle(e); });
   };
+  var tc = $('#trCopy'); if (tc) tc.onclick = function () { copyText(a.answer || ''); };
   var release = function () { call('releaseAnswer', S.token, a.id).catch(function () {}); };
   var back = function () { release(); if (R.pre) { call('releaseAnswer', S.token, R.pre.a.id).catch(function () {}); R.pre = null; } openReview(); };
   setTimeout(prefetchNext_, 800);
@@ -1375,6 +1392,7 @@ function bindItemExtras() {
   var wc = $('#wAddCourse'); if (wc) wc.onclick = addToCourseDialog;
   var cag = $('#cpAddGroup'); if (cag) cag.onclick = courseGroupDialog;
   var cai = $('#cpAddInst'); if (cai) cai.onclick = courseInstDialog;
+  app.querySelectorAll('[data-giveacc]').forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); busy(true); call('setCourseInstructor', S.token, P.open.replace(/^course:/, ''), b.dataset.giveacc, true).then(function () { busy(false); toast('Доступ к курсу выдан — инструктору нужно выйти и войти заново'); DCACHE = {}; loadDetail(P.open); }).catch(handle); }; });
   var cas = $('#cpAddSt'); if (cas) cas.onclick = function () { addListForm(cas.dataset.course, ''); };
   var matUrl = (fOf(D, 'Ссылка') || {}).v || '';
   var mo = $('#mOpen'); if (mo) mo.onclick = function () { openViewer({ url: matUrl, title: itemTitle().title, dl: true }); };
@@ -1597,7 +1615,11 @@ function renderOverview(D, d) {
       '<small>Входил(а)</small><b>' + (LG.last ? 'последний раз ' + esc(LG.last) : '<span class="nil">ещё не входил(а)</span>') + '</b></div>' +
       (LG.blocked ? '<div class="warnbox">Статус «' + esc((D.fields.filter(function (f) { return f.k === 'Статус'; })[0] || {}).v || '') + '» — войти не сможет.</div>' : LG.note ? '<div class="warnbox">' + esc(LG.note) + '</div>' : '') +
       (LG.code ? '<button class="chipb" id="lgCopy">⧉ Скопировать для отправки</button>' : ''));
-    cols = ob('Обучение', '<button class="linkbtn" data-sub="progress">успеваемость ›</button>', learn || '<div class="nil small">Ничего не назначено.</div>') +
+    var SW = D.sees, swBox = SW ? ob('Что видит слушатель', '', (SW.problem ? '<div class="warnbox">' + esc(SW.problem) + '</div>' : '') +
+      '<div class="lgk sees"><small>Курс</small><b>' + (SW.courseId ? '<button class="linkbtn" data-goitem="course:' + esc(SW.courseId) + '">' + esc(SW.course) + ' ›</button>' : '<span class="nil">не определён</span>') + '</b>' +
+      '<small>Тесты</small><b>' + (SW.tests.length ? SW.tests.map(function (t) { return esc(t[1]); }).join(', ') : '<span class="nil">нет</span>') + '</b>' +
+      '<small>Материалы</small><b>' + (SW.mats.length ? SW.mats.map(function (t) { return esc(t[1]); }).join(', ') : '<span class="nil">нет</span>') + '</b></div>') : '';
+    cols = ob('Обучение', '<button class="linkbtn" data-sub="progress">успеваемость ›</button>', learn || '<div class="nil small">Ничего не назначено.</div>') + swBox +
       slBlock(D, 'О человеке', ['ФИО', ['Должность (категория)', 'Должность'], 'Телефон', 'Гражданство', 'Родной язык', 'Язык теста', 'Объекты', 'О себе']) + lgBox +
       slBlock(D, 'Где учится', ['Группа', 'Курс', ['Учебный центр (сейчас)', 'Учебный центр'], ['Инструктор (сейчас)', 'Инструктор'], 'Общежитие', 'Статус', 'Первый вход', 'Последний вход', 'Крупный шрифт'], { rest: true, skip: ['Фото'] });
   } else if (k === 'g') {
@@ -1724,7 +1746,9 @@ function renderCoursePeople(D) {
   var grp = PP.groups.map(function (g) { return '<button class="pcard" data-gogroup="' + esc(g.id) + '"><b>' + esc(g.id) + '</b><small>' + esc([g.dates, g.n + ' чел.', g.via === 'отдельно' ? 'курс открыт отдельно' : ''].filter(Boolean).join(' · ')) + '</small><span class="badge ' + badgeCls(g.status) + '">' + esc(g.status || '—') + '</span></button>'; }).join('');
   var sl = solo.map(function (x) { return '<button class="pcard" data-gostudent="' + esc(x.id) + '"><b>' + esc(x.name) + '</b><small>без группы</small><span class="badge ' + badgeCls(x.status) + '">' + esc(x.status || '') + '</span></button>'; }).join('');
   var ins = PP.instructors.map(function (u) {
-    return '<button class="pcard" data-goinst="' + esc(u.login) + '"><b>' + esc(u.name) + '</b><small>' + (u.hasRow ? (u.full ? '✓ полный доступ' : 'настроено: ' + u.perms + ' из 9' + (u.groups.length ? ' · ' + esc(u.groups.join(', ')) : '')) : 'через группы: ' + esc(u.viaGroups.join(', '))) + '</small></button>';
+    if (!u.hasRow) return '<div class="pcard pwarn"><button class="linkbtn" data-goinst="' + esc(u.login) + '"><b>' + esc(u.name) + '</b></button><small>через группу ' + esc(u.viaGroups.join(', ')) + ' — доступа к курсу нет: курс и его тесты в «Материалах» не видит</small>' +
+      (PP.canEdit ? '<button class="chipb" data-giveacc="' + esc(u.login) + '">Дать доступ к курсу</button>' : '') + '</div>';
+    return '<button class="pcard" data-goinst="' + esc(u.login) + '"><b>' + esc(u.name) + '</b><small>' + (u.full ? '✓ полный доступ' : 'настроено: ' + u.perms + ' из 9' + (u.groups.length ? ' · ' + esc(u.groups.join(', ')) : '')) + '</small></button>';
   }).join('');
   var canG = PP.canEdit || (P.data.k && P.data.k.canCreateGroup) || true;
   return '<div class="pcols">' +
@@ -1946,7 +1970,11 @@ function renderAccess() {
         '<div class="small" style="margin-top:8px"><label><input type="checkbox" data-accall="' + i + '"' + (r.allGroups ? ' checked' : '') + '> все группы курса, включая новые</label>' +
         (r.allGroups ? '' : '<div class="ack">' + gl.map(function (g) { return '<label><input type="checkbox" data-accg="' + i + '" value="' + esc(g[0]) + '"' + (r.groups.indexOf(g[0]) >= 0 ? ' checked' : '') + '> ' + esc(g[0]) + ' <small class="muted">' + esc(g[1]) + '</small></label>'; }).join('') + '</div>') +
         ' <button class="linkbtn" data-accfull="' + i + '">вернуть полный доступ</button></div></div>' : '') + '</div>';
-  }).join('') || '<div class="nil small" style="margin-bottom:10px">Курсов пока нет.' + (A.legacy.length ? ' Старые группы из таблицы: ' + esc(A.legacy.join(', ')) + '.' : '') + '</div>';
+  }).join('') || ((A.viaGroups || []).length ? '' : '<div class="nil small" style="margin-bottom:10px">Курсов пока нет.' + (A.legacy.length ? ' Старые группы из таблицы: ' + esc(A.legacy.join(', ')) + ' — их курсы не найдены.' : '') + '</div>');
+  html = (A.viaGroups || []).map(function (v) {
+    return '<div class="acard pwarn"><div class="ach"><b>' + esc(v.name) + '</b> <button class="linkbtn small" data-goitem="course:' + esc(v.course) + '">курс ›</button>' +
+      '<span class="sw warn">через группу ' + esc(v.groups.join(', ')) + ' — доступа к курсу нет</span><button class="chipb" data-accvia="' + esc(v.course) + '">Дать доступ к курсу</button></div></div>';
+  }).join('') + html;
   var free = A.courses.filter(function (c) { return !A.rows.some(function (r) { return r.course === c[0]; }); });
   html += '<div class="addbank" style="text-align:left;cursor:default">+ Добавить курс — сразу с полным доступом: <select id="accNew"><option value="">— выберите курс —</option>' + free.map(function (c) { return '<option value="' + esc(c[0]) + '">' + esc(c[1]) + '</option>'; }).join('') + '</select></div>' +
     '<label class="acc-sw"><input type="checkbox" id="accCreate"' + (A.canCreate ? ' checked' : '') + '> <b>Может создавать курсы</b> <span class="small muted">— новые курсы, группы, банки вопросов</span></label>' +
@@ -1964,6 +1992,7 @@ function bindAccess() {
   app.querySelectorAll('[data-accfull]').forEach(function (b) { b.onclick = function () { var r = A.rows[+b.dataset.accfull]; r.perms = A.perms.map(function (p) { return p[0]; }); r.allGroups = true; dirty(); }; });
   var nw = $('#accNew'); if (nw) nw.onchange = function () { if (!nw.value) return; A.rows.push({ course: nw.value, allGroups: true, groups: [], perms: A.perms.map(function (p) { return p[0]; }) }); dirty(); };
   var cr = $('#accCreate'); if (cr) cr.onchange = function () { A.canCreate = cr.checked; dirty(); };
+  app.querySelectorAll('[data-accvia]').forEach(function (b) { b.onclick = function () { busy(true); call('setCourseInstructor', S.token, b.dataset.accvia, A.login, true).then(function () { busy(false); toast('Доступ к курсу выдан — инструктору нужно выйти и войти заново'); P.access = null; DCACHE = {}; renderPeople(); }).catch(handle); }; });
   var x = $('#accX'); if (x) x.onclick = function () { P.access = null; renderPeople(); };
   var sv = $('#accSave'); if (sv) sv.onclick = function () { busy(true); call('saveInstructorAccess', S.token, A.login, A.rows, A.canCreate).then(function () { busy(false); toast('Доступ сохранён. Инструктор увидит изменения после повторного входа'); P.access = null; renderPeople(); }).catch(handle); };
 }

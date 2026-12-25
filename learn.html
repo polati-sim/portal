@@ -73,7 +73,11 @@ h1 em{font-style:normal;color:var(--sun)}
 .card.available,.card.continue{background:var(--teal);color:#fff}
 .card.review{background:var(--steel);color:#fff}
 .card.checked{background:var(--blue);color:var(--steel)}
-.card.locked,.card.closed{background:var(--steel);color:#fff;opacity:.45;cursor:default}
+.card.locked,.card.closed{background:#8C8C8C;color:#fff;cursor:default}
+.card.course{background:var(--soft);color:var(--steel)}.card.course.done{background:var(--blue)}.card.course .wm{color:var(--steel);opacity:.12}
+.card.mat{background:#00756F;color:#fff}.card.mat .tag{border-color:rgba(255,255,255,.7);color:#fff}
+.card .cnums{font-size:.8em;position:relative;z-index:1;opacity:.9}.card .pbar{max-width:62%;position:relative;z-index:1;background:rgba(58,58,58,.15)}.card.course .pbar i{background:var(--steel)}
+.card .warnline{font-size:.8em;font-weight:600;color:#B23B00;position:relative;z-index:1}
 .card .title{font-weight:700;font-size:1.08em;line-height:1.25;max-width:70%;position:relative;z-index:1}
 .card .meta{font-size:.8em;opacity:.85;position:relative;z-index:1}
 .card .status{margin-top:auto;font-size:.82em;font-weight:600;position:relative;z-index:1}
@@ -140,8 +144,8 @@ textarea.open:focus{border-color:var(--teal)}
 .rhist{font-size:.82em}.rhist summary{cursor:pointer;color:var(--mute);font-weight:600}.rhist div{padding:4px 0;border-bottom:1px solid var(--line)}
 .tracts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.tracts .chipb{text-decoration:none;display:inline-flex;align-items:center}
 .lgk.sees b{font-weight:500;font-size:.88em}.arw{display:flex;gap:8px;align-items:center}.arw .arow{flex:1}.chipb.sun{border-color:var(--sun);color:var(--sun);font-weight:600;white-space:nowrap}
-.tiles.t5{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.6fr);gap:10px;margin-bottom:12px}.tiles.t5 .tile{padding:10px 12px;gap:2px}.tiles.t5 .tile .num{font-size:1.5em;line-height:1.1}.tiles.t5 .tile b{font-size:.85em}.tiles.t5 .tile small{font-size:.75em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media(max-width:900px){.tiles.t5{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles.t5 .aptile{grid-column:1/-1}}
+.tiles.t5{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}.tiles.t5 .tile{padding:10px 12px;gap:2px}.tiles.t5 .tile .num{font-size:1.5em;line-height:1.1}.tiles.t5 .tile b{font-size:.85em}.tiles.t5 .tile small{font-size:.75em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:900px){.tiles.t5{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .aptile{border-color:var(--teal) !important}.aptile.hot2{background:#EAF7F6}
 .dash3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start;margin-top:6px}.dash3 .dcol{min-width:0;max-height:calc(100vh - 330px);overflow:auto;padding-right:4px}.dash3 .attn{margin:0}.dash3 .ccards{grid-template-columns:1fr !important}
 @media(max-width:1000px){.dash3{grid-template-columns:1fr}.dash3 .dcol{max-height:none}}
@@ -154,6 +158,14 @@ textarea.open:focus{border-color:var(--teal)}
 .vwrap{position:relative;flex:1;display:flex}.vwrap iframe{flex:1}.vcover{position:absolute;top:0;right:0;width:76px;height:64px;background:transparent;z-index:2}
 .modal .box.apbox{max-width:760px;width:94vw;max-height:88vh;overflow:auto}.aprow .linkbtn{align-self:flex-start;text-align:left}.aph{display:flex;justify-content:space-between;align-items:center}.aprow{border-top:1px solid var(--line);padding:10px 0;display:flex;flex-direction:column;gap:4px}.aptop{display:flex;gap:6px;flex-wrap:wrap;align-items:baseline}.aptext{white-space:pre-wrap;font-size:.92em}.apreply{background:#EAF7F6;border-radius:6px;padding:6px 8px;font-size:.88em}.apacts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.apacts input{flex:1;min-width:180px;height:34px;border:1px solid var(--line);border-radius:6px;padding:0 8px;font:inherit;font-size:.88em}
 label.rad{display:flex;gap:8px;align-items:center;margin:6px 0;font-size:.92em}
+.dash2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:6px}.dash2 .dcol{min-width:0}
+@media(max-width:1000px){.dash2{grid-template-columns:1fr}}
+.linkrow{border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}.linkrow:hover{color:var(--sun)}
+.attile{border-color:var(--sun) !important}.attile.hot3{background:#FFF1E8}
+.subsec{margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
+.hfull{grid-column:1/-1;margin:6px 0 0}
+.sees-box{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:12px}
+.card .cimgx{position:absolute;inset:auto 0 0 auto;pointer-events:none}.card .cimgx img{position:absolute}
 .tag.kz{color:#0B7A74;border-color:#0B7A74}.trfix{font-style:italic}
 .pcard.pwarn,.acard.pwarn{border-color:var(--sun);background:#FFF7F1;display:flex;flex-direction:column;gap:4px;align-items:flex-start}.pcard.pwarn .linkbtn{padding:0;text-align:left}
 .matline{display:flex;gap:6px;align-items:center;width:100%;margin:8px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:6px;background:#fff;font:inherit;font-size:.9em;cursor:pointer;text-align:left}.matline span{margin-left:auto;color:var(--sun);font-weight:600}
@@ -505,6 +517,23 @@ button.mrow{width:100%;border:0;font:inherit;text-align:left;cursor:pointer;colo
 
 .lgk{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:baseline;margin-bottom:8px}.lgk small{color:var(--muted,#777);font-size:12px}.lgk b{font-weight:600;word-break:break-word}
 .addw{position:relative;margin-left:auto}.pblk.addb{border-color:var(--sun);color:var(--sun)}.pblk.addb .pic{font-size:22px;font-weight:600;line-height:1}.pblk.addb small{color:var(--steel)}.addpop{right:0;top:56px;min-width:230px}.addpop button{border:0;background:none;text-align:left;padding:8px 6px;font:inherit;font-size:14px;cursor:pointer;border-radius:4px}.addpop button:hover{background:#F2F2F2}.addpop .danger{color:#C0392B}.imw{margin-left:0}.imw .addpop{top:46px}
+
+/* ===== телефон ===== */
+@media(max-width:600px){
+  .wrap,.wrap.wide{padding-left:12px;padding-right:12px}
+  .snav,.dtabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}.snav button,.dtabs button{flex:none;white-space:nowrap}
+  .quick{flex-wrap:nowrap;overflow-x:auto;margin-bottom:14px;padding-bottom:4px}.quick .chipb{flex:none;white-space:nowrap}
+  .qchips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.qchips .chip{flex:none}.qchips .earlyfin{flex:none}
+  .hgrid{grid-template-columns:1fr;gap:10px}
+  .card{min-height:150px}.card img{width:112px !important;right:-22px !important;bottom:-24px !important}.card .title{max-width:74%}.card .pbar{max-width:70%}
+  .tiles.t5 .tile{padding:8px 10px}.tiles.t5 .tile .num{font-size:1.3em}
+  .modal{padding:0;align-items:stretch}.modal .box,.modal .box.apbox{max-width:none !important;width:100% !important;max-height:none;min-height:100%;border-radius:0;overflow:auto;padding:18px 14px 90px}
+  .modal .btns{position:fixed;left:0;right:0;bottom:0;background:#fff;padding:10px 14px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end}.modal .btns .btn{flex:1;min-height:46px}
+  .navrow .btn{min-width:0;flex:1;min-height:48px}
+  .r2col,.rgrade{grid-template-columns:1fr}
+  .lrow{flex-wrap:wrap}
+  h1{font-size:1.45em}
+}
 </style>
 </head>
 <body>
@@ -659,6 +688,9 @@ var KZ = {
 "После завершения изменить ответы будет нельзя.": "Аяқтағаннан кейін жауаптарды өзгерту мүмкін болмайды.",
 "Закончить тест?": "Тестті аяқтайсыз ба?",
 "Завершить досрочно": "Мерзімінен бұрын аяқтау",
+"пройден": "өтті",
+"можно скачать": "жүктеуге болады",
+"только читать": "тек оқу",
 "Материал временно недоступен": "Материал уақытша қолжетімсіз",
 "Мы уже сообщили инструктору. Попробуйте позже.": "Біз нұсқаушыға хабарладық. Кейінірек көріңіз.",
 "Сообщить о проблеме": "Мәселе туралы хабарлау",
@@ -925,19 +957,31 @@ function showReason(t) {
   };
   if ((r.kind === 'until' || r.kind === 'group') && !S.cab) call('getStudentCabinet', S.token).then(function (c) { S.cab = c; if (document.body.contains(m)) { m.remove(); showReason(t); } }).catch(function () {});
 }
+/* плашка курса — одна и та же у слушателя, инструктора и администратора */
+function courseCardX(o) {
+  return '<button class="card course' + (o.done ? ' done' : '') + '" ' + o.attr + '>' +
+    '<span><span class="tag">' + tr('Курс') + '</span></span>' +
+    '<div class="title">' + esc(o.title || tr('Курс')) + '</div>' + (o.meta ? '<div class="meta">' + esc(o.meta) + '</div>' : '') +
+    (o.nums ? '<div class="cnums">' + o.nums + '</div>' : '') + (o.pct !== undefined ? '<span class="pbar"><i style="width:' + o.pct + '%"></i></span>' : '') +
+    (o.warn ? '<div class="warnline">' + esc(o.warn) + '</div>' : '') +
+    '<div class="status">' + o.status + '</div>' +
+    '<span class="cimgx" data-cimg="' + esc(o.img || '') + '">' + (o.img && IMG[o.img] ? cardImgHtml({}, IMG[o.img]) : TRI('wm')) + '</span></button>';
+}
 function courseTile(h, c) {
-  var pct = c.tests ? Math.round(c.done / c.tests * 100) : 0, fin = c.tests && c.done >= c.tests;
-  return '<button class="htile ctile' + (fin ? ' fin' : '') + '" data-hcourse="' + esc(c.id) + '"><span class="cimg" data-cimg="' + esc(c.img || '') + '">' + (c.img && IMG[c.img] ? '<img alt="" src="' + IMG[c.img] + '">' : TRI('wm')) + '</span>' +
-    '<span class="ctext"><span class="tag">' + tr('Курс') + '</span><b>' + esc(c.title || tr('Курс')) + '</b>' + (c.missing ? '<small class="muted">' + tr('курс уточняется — обратитесь к инструктору') + '</small>' : '') +
-    (c.dates ? '<small>' + esc([h.group, c.dates].filter(Boolean).join(' · ')) + '</small>' : '') +
-    '<small>' + tr('тестов') + ': ' + c.tests + ' · ' + tr('материалов') + ': ' + c.mats + '</small>' +
-    '<span class="pbar"><i style="width:' + pct + '%"></i></span><small>' + tr('пройдено') + ' ' + c.done + ' ' + tr('из') + ' ' + c.tests + '</small>' +
-    (c.next ? '<small class="nx">▶ ' + esc(c.next.title) + (c.next.due ? ' — ' + tr('до') + ' ' + esc(c.next.due) : '') + '</small>' : '') +
-    '<span class="go">' + tr('Открыть курс') + ' →</span></span></button>';
+  var fin = c.tests && c.done >= c.tests;
+  return courseCardX({ attr: 'data-hcourse="' + esc(c.id) + '"', title: c.title, done: fin, img: c.img,
+    meta: [h.group, c.dates].filter(Boolean).join(' · '), warn: c.missing ? tr('курс уточняется — обратитесь к инструктору') : '',
+    nums: esc(tr('тестов') + ': ' + c.tests + ' · ' + tr('материалов') + ': ' + c.mats), pct: c.tests ? Math.round(c.done / c.tests * 100) : 0,
+    status: fin ? '<span class="st-ic">' + CHECK_IC + '</span>' + esc(tr('пройден')) : c.next ? '▶ ' + esc(c.next.title) + (c.next.due ? ' — ' + tr('до') + ' ' + esc(c.next.due) : '') : esc(tr('пройдено') + ' ' + c.done + ' ' + tr('из') + ' ' + c.tests) });
 }
-function matTile(m) {
-  return '<button class="htile mtile" data-matv="' + esc(m.url) + '" data-mt="' + esc(m.title) + '" data-key="' + esc(m.key) + '"' + (m.dl ? ' data-dl="1"' : '') + '><span class="tag">' + esc(m.type || tr('Материал')) + '</span><b>' + esc(m.title) + '</b><span class="go">' + tr('Открыть') + ' →</span></button>';
+/* плашка материала */
+function matCard(m) {
+  return '<button class="card mat" data-matv="' + esc(m.url) + '" data-mt="' + esc(m.title) + '" data-key="' + esc(m.key || '') + '"' + (m.dl ? ' data-dl="1"' : '') + '>' +
+    '<span><span class="tag">' + esc(m.type || tr('Материал')) + '</span></span><div class="title">' + esc(m.title) + '</div>' +
+    '<div class="meta">' + esc(m.dl ? tr('можно скачать') : tr('только читать')) + '</div><div class="status">' + tr('Открыть') + ' →</div>' +
+    '<span class="cimgx" data-cimg="' + esc(m.img || '') + '">' + (m.img && IMG[m.img] ? cardImgHtml({}, IMG[m.img]) : TRI('wm')) + '</span></button>';
 }
+function matTile(m) { return matCard(m); }
 function renderHome(h) {
   S.stab = 'home'; setRoute('s/home');
   var T = h.tiles || { courses: [], tests: h.tests.map(function (t) { return t.id; }), mats: [] }, byId = {}; h.tests.forEach(function (t) { byId[t.id] = t; });
@@ -955,7 +999,7 @@ function renderHome(h) {
     '<div class="repline"><button class="linkbtn" id="hRep">' + tr('Сообщить о проблеме') + '</button></div></div>';
   bindTop(); bindStuNav(); bindCards(h);
   app.querySelectorAll('[data-hcourse]').forEach(function (b) { b.onclick = function () { openStuTab('course', b.dataset.hcourse); }; });
-  app.querySelectorAll('.htile[data-matv]').forEach(function (b) { b.onclick = function () { openViewer({ url: b.dataset.matv, title: b.dataset.mt, key: b.dataset.key, dl: !!b.dataset.dl }); }; });
+  app.querySelectorAll('.card[data-matv]').forEach(function (b) { b.onclick = function () { openViewer({ url: b.dataset.matv, title: b.dataset.mt, key: b.dataset.key, dl: !!b.dataset.dl }); }; });
   var nl = app.querySelector('[data-nextid]'); if (nl) nl.onclick = function () { var c = app.querySelector('.card[data-id="' + nl.dataset.nextid + '"]'); if (c) return c.click(); var t = byId[nl.dataset.nextid]; if (t.state === 'continue' || !t.tries) openTest(t.id); else showResult(t.id); };
   $('#hRep').onclick = function () { reportDialog('', ''); };
   T.courses.forEach(function (c) { if (c.img && IMG[c.img] === undefined) { IMG[c.img] = null; call('getImage', c.img).then(function (d) { IMG[c.img] = d || ''; app.querySelectorAll('[data-cimg="' + c.img + '"]').forEach(function (el) { if (d) el.innerHTML = '<img alt="" src="' + d + '">'; }); }).catch(function () {}); } });
@@ -966,8 +1010,8 @@ function showSurvey(sv) {
   var opt = function (list, cur) { return '<option value="">' + tr('— не выбран —') + '</option>' + list.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (o[0] === cur ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join(''); };
   var m = document.createElement('div'); m.className = 'modal';
   m.innerHTML = '<div class="box pform"><h3>' + tr('Где вы сейчас учитесь?') + '</h3><p class="muted small" style="margin-top:0">' + tr('Это нужно, чтобы показать вам контакты вашего учебного центра и инструктора.') + '</p>' +
-    (sv.centers.length ? '<label><span>' + tr('Учебный центр') + '</span><select id="svC">' + opt(sv.centers, sv.center) + '</select></label>' : '') +
-    (sv.instructors.length ? '<label><span>' + tr('Инструктор (сейчас)') + '</span><select id="svI">' + opt(sv.instructors, sv.instructor) + '</select></label>' : '') +
+    (sv.centers.length && sv.needCenter !== false ? '<label><span>' + tr('Учебный центр') + '</span><select id="svC">' + opt(sv.centers, sv.center) + '</select></label>' : '') +
+    (sv.instructors.length && sv.needInstr !== false ? '<label><span>' + tr('Инструктор (сейчас)') + '</span><select id="svI">' + opt(sv.instructors, sv.instructor) + '</select></label>' : '') +
     '<div class="btns"><button class="btn ghost" id="svSkip">' + tr('Пропустить') + '</button><button class="btn" id="svOk">' + tr('Сохранить') + '</button></div></div>';
   document.body.appendChild(m);
   m.querySelector('#svSkip').onclick = function () { LS.set('survey_' + S.home.id, 1); m.remove(); };
@@ -1014,11 +1058,12 @@ function renderStuTab() {
         return '<div class="ccard"><div class="n">' + esc(i.name) + '</div>' + (i.blocks.length ? '<div class="muted small">' + tr('Ведёт') + ': ' + esc(i.blocks.join(', ')) + '</div>' : '') + (i.phone ? '<a href="tel:' + esc(i.phone.replace(/[^\d+]/g, '')) + '">' + esc(i.phone) + '</a>' : '') + '</div>';
       }).join('') + '</div>' : '') +
       '<h2 class="sh">' + tr('Содержание') + ' <em>' + tr('курса') + '</em></h2>' +
-      (C.items.length ? C.items.map(function (it) {
-        var head = it.module && it.module !== mod ? '<div class="lbl">' + esc(it.module) + '</div>' : ''; mod = it.module || mod;
-        if (it.kind === 'test') { var t = byId[it.id]; return t ? head + '<div class="grid one">' + testCard(h, t) + '</div>' : ''; }
+      (C.items.length ? '<div class="hgrid">' + C.items.map(function (it) {
+        var head = it.module && it.module !== mod ? '<div class="lbl hfull">' + esc(it.module) + '</div>' : ''; mod = it.module || mod;
+        if (it.kind === 'test') { var t = byId[it.id]; return t ? head + testCard(h, t) : ''; }
+        if (it.kind === 'mat') return head + matCard({ url: it.url, title: it.title, key: it.key, dl: it.dl, type: it.type, img: it.img });
         return head + '<button class="mrow" data-matv="' + esc(it.url) + '" data-mt="' + esc(it.title) + '" data-key="' + esc(it.key || '') + '"' + (it.dl ? ' data-dl="1"' : '') + '><span class="mic" data-cimg="' + esc(it.img || '') + '">' + (it.img && IMG[it.img] ? '<img alt="" src="' + IMG[it.img] + '">' : IC.m) + '</span><span><small>' + esc(it.type || tr('Материал')) + '</small><b>' + esc(it.title) + '</b></span><span class="go">' + tr('Открыть') + ' ›</span></button>';
-      }).join('') : '<div class="empty wmbg"><span>' + tr('В курсе пока ничего нет.') + '</span></div>') +
+      }).join('') + '</div>' : '<div class="empty wmbg"><span>' + tr('В курсе пока ничего нет.') + '</span></div>') +
       '<div class="repline"><button class="linkbtn" id="cRep">' + tr('Сообщить о проблеме в курсе') + '</button></div>';
   } else if (tab === 'grades') {
     var p = c.progress, pc = p.total ? Math.round(p.done / p.total * 100) : 0;
@@ -1284,7 +1329,7 @@ function renderTest() {
     '<div style="display:flex;align-items:center;gap:10px"><span class="acnt">' + tr('Отвечено') + ' <b class="num" id="acnt">' + answeredCount() + '</b> ' + tr('из') + ' <span class="num">' + N + '</span></span>' + CONN + '<span class="timer num" id="timer"></span></div></div>' +
     '<div class="prog"><i style="width:' + Math.round(answeredCount() / N * 100) + '%"></i></div></div>' +
     '<div class="wrap">' +
-    '<div class="chips">' + chips + '</div>' +
+    '<div class="chips qchips">' + chips + '</div>' +
     '<div class="q"><div class="qhead">' +
     '<button class="flagbtn' + (S.flags[q.slot] ? ' on' : '') + '" id="flag">' + (S.flags[q.slot] ? tr('● отмечен как непонятный') : tr('? непонятный вопрос')) + '</button>' +
     '<span class="n num">' + (S.cur + 1) + ' / ' + N + '</span></div>' +

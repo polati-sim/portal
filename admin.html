@@ -73,7 +73,11 @@ h1 em{font-style:normal;color:var(--sun)}
 .card.available,.card.continue{background:var(--teal);color:#fff}
 .card.review{background:var(--steel);color:#fff}
 .card.checked{background:var(--blue);color:var(--steel)}
-.card.locked,.card.closed{background:var(--steel);color:#fff;opacity:.45;cursor:default}
+.card.locked,.card.closed{background:#8C8C8C;color:#fff;cursor:default}
+.card.course{background:var(--soft);color:var(--steel)}.card.course.done{background:var(--blue)}.card.course .wm{color:var(--steel);opacity:.12}
+.card.mat{background:#00756F;color:#fff}.card.mat .tag{border-color:rgba(255,255,255,.7);color:#fff}
+.card .cnums{font-size:.8em;position:relative;z-index:1;opacity:.9}.card .pbar{max-width:62%;position:relative;z-index:1;background:rgba(58,58,58,.15)}.card.course .pbar i{background:var(--steel)}
+.card .warnline{font-size:.8em;font-weight:600;color:#B23B00;position:relative;z-index:1}
 .card .title{font-weight:700;font-size:1.08em;line-height:1.25;max-width:70%;position:relative;z-index:1}
 .card .meta{font-size:.8em;opacity:.85;position:relative;z-index:1}
 .card .status{margin-top:auto;font-size:.82em;font-weight:600;position:relative;z-index:1}
@@ -140,8 +144,8 @@ textarea.open:focus{border-color:var(--teal)}
 .rhist{font-size:.82em}.rhist summary{cursor:pointer;color:var(--mute);font-weight:600}.rhist div{padding:4px 0;border-bottom:1px solid var(--line)}
 .tracts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.tracts .chipb{text-decoration:none;display:inline-flex;align-items:center}
 .lgk.sees b{font-weight:500;font-size:.88em}.arw{display:flex;gap:8px;align-items:center}.arw .arow{flex:1}.chipb.sun{border-color:var(--sun);color:var(--sun);font-weight:600;white-space:nowrap}
-.tiles.t5{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.6fr);gap:10px;margin-bottom:12px}.tiles.t5 .tile{padding:10px 12px;gap:2px}.tiles.t5 .tile .num{font-size:1.5em;line-height:1.1}.tiles.t5 .tile b{font-size:.85em}.tiles.t5 .tile small{font-size:.75em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media(max-width:900px){.tiles.t5{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles.t5 .aptile{grid-column:1/-1}}
+.tiles.t5{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}.tiles.t5 .tile{padding:10px 12px;gap:2px}.tiles.t5 .tile .num{font-size:1.5em;line-height:1.1}.tiles.t5 .tile b{font-size:.85em}.tiles.t5 .tile small{font-size:.75em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:900px){.tiles.t5{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .aptile{border-color:var(--teal) !important}.aptile.hot2{background:#EAF7F6}
 .dash3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start;margin-top:6px}.dash3 .dcol{min-width:0;max-height:calc(100vh - 330px);overflow:auto;padding-right:4px}.dash3 .attn{margin:0}.dash3 .ccards{grid-template-columns:1fr !important}
 @media(max-width:1000px){.dash3{grid-template-columns:1fr}.dash3 .dcol{max-height:none}}
@@ -154,6 +158,14 @@ textarea.open:focus{border-color:var(--teal)}
 .vwrap{position:relative;flex:1;display:flex}.vwrap iframe{flex:1}.vcover{position:absolute;top:0;right:0;width:76px;height:64px;background:transparent;z-index:2}
 .modal .box.apbox{max-width:760px;width:94vw;max-height:88vh;overflow:auto}.aprow .linkbtn{align-self:flex-start;text-align:left}.aph{display:flex;justify-content:space-between;align-items:center}.aprow{border-top:1px solid var(--line);padding:10px 0;display:flex;flex-direction:column;gap:4px}.aptop{display:flex;gap:6px;flex-wrap:wrap;align-items:baseline}.aptext{white-space:pre-wrap;font-size:.92em}.apreply{background:#EAF7F6;border-radius:6px;padding:6px 8px;font-size:.88em}.apacts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.apacts input{flex:1;min-width:180px;height:34px;border:1px solid var(--line);border-radius:6px;padding:0 8px;font:inherit;font-size:.88em}
 label.rad{display:flex;gap:8px;align-items:center;margin:6px 0;font-size:.92em}
+.dash2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:6px}.dash2 .dcol{min-width:0}
+@media(max-width:1000px){.dash2{grid-template-columns:1fr}}
+.linkrow{border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}.linkrow:hover{color:var(--sun)}
+.attile{border-color:var(--sun) !important}.attile.hot3{background:#FFF1E8}
+.subsec{margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
+.hfull{grid-column:1/-1;margin:6px 0 0}
+.sees-box{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:12px}
+.card .cimgx{position:absolute;inset:auto 0 0 auto;pointer-events:none}.card .cimgx img{position:absolute}
 .tag.kz{color:#0B7A74;border-color:#0B7A74}.trfix{font-style:italic}
 .pcard.pwarn,.acard.pwarn{border-color:var(--sun);background:#FFF7F1;display:flex;flex-direction:column;gap:4px;align-items:flex-start}.pcard.pwarn .linkbtn{padding:0;text-align:left}
 .matline{display:flex;gap:6px;align-items:center;width:100%;margin:8px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:6px;background:#fff;font:inherit;font-size:.9em;cursor:pointer;text-align:left}.matline span{margin-left:auto;color:var(--sun);font-weight:600}
@@ -505,6 +517,23 @@ button.mrow{width:100%;border:0;font:inherit;text-align:left;cursor:pointer;colo
 
 .lgk{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:baseline;margin-bottom:8px}.lgk small{color:var(--muted,#777);font-size:12px}.lgk b{font-weight:600;word-break:break-word}
 .addw{position:relative;margin-left:auto}.pblk.addb{border-color:var(--sun);color:var(--sun)}.pblk.addb .pic{font-size:22px;font-weight:600;line-height:1}.pblk.addb small{color:var(--steel)}.addpop{right:0;top:56px;min-width:230px}.addpop button{border:0;background:none;text-align:left;padding:8px 6px;font:inherit;font-size:14px;cursor:pointer;border-radius:4px}.addpop button:hover{background:#F2F2F2}.addpop .danger{color:#C0392B}.imw{margin-left:0}.imw .addpop{top:46px}
+
+/* ===== телефон ===== */
+@media(max-width:600px){
+  .wrap,.wrap.wide{padding-left:12px;padding-right:12px}
+  .snav,.dtabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}.snav button,.dtabs button{flex:none;white-space:nowrap}
+  .quick{flex-wrap:nowrap;overflow-x:auto;margin-bottom:14px;padding-bottom:4px}.quick .chipb{flex:none;white-space:nowrap}
+  .qchips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.qchips .chip{flex:none}.qchips .earlyfin{flex:none}
+  .hgrid{grid-template-columns:1fr;gap:10px}
+  .card{min-height:150px}.card img{width:112px !important;right:-22px !important;bottom:-24px !important}.card .title{max-width:74%}.card .pbar{max-width:70%}
+  .tiles.t5 .tile{padding:8px 10px}.tiles.t5 .tile .num{font-size:1.3em}
+  .modal{padding:0;align-items:stretch}.modal .box,.modal .box.apbox{max-width:none !important;width:100% !important;max-height:none;min-height:100%;border-radius:0;overflow:auto;padding:18px 14px 90px}
+  .modal .btns{position:fixed;left:0;right:0;bottom:0;background:#fff;padding:10px 14px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end}.modal .btns .btn{flex:1;min-height:46px}
+  .navrow .btn{min-width:0;flex:1;min-height:48px}
+  .r2col,.rgrade{grid-template-columns:1fr}
+  .lrow{flex-wrap:wrap}
+  h1{font-size:1.45em}
+}
 </style>
 </head>
 <body>
@@ -659,6 +688,9 @@ var KZ = {
 "После завершения изменить ответы будет нельзя.": "Аяқтағаннан кейін жауаптарды өзгерту мүмкін болмайды.",
 "Закончить тест?": "Тестті аяқтайсыз ба?",
 "Завершить досрочно": "Мерзімінен бұрын аяқтау",
+"пройден": "өтті",
+"можно скачать": "жүктеуге болады",
+"только читать": "тек оқу",
 "Материал временно недоступен": "Материал уақытша қолжетімсіз",
 "Мы уже сообщили инструктору. Попробуйте позже.": "Біз нұсқаушыға хабарладық. Кейінірек көріңіз.",
 "Сообщить о проблеме": "Мәселе туралы хабарлау",
@@ -805,13 +837,28 @@ function bindTop() {
   };
 }
 
+var CLOCK_IC = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg>';
 function openStuTab() { goPage('learn'); }
+function cardImgHtml(h, src) {
+  var sz = h.iconSize || 150, out = h.iconOut || 30;
+  return '<img alt="" src="' + src + '" style="width:' + sz + 'px;right:-' + out + 'px;bottom:-' + out + 'px">';
+}
+/* плашка курса — одна и та же у слушателя, инструктора и администратора */
+function courseCardX(o) {
+  return '<button class="card course' + (o.done ? ' done' : '') + '" ' + o.attr + '>' +
+    '<span><span class="tag">' + tr('Курс') + '</span></span>' +
+    '<div class="title">' + esc(o.title || tr('Курс')) + '</div>' + (o.meta ? '<div class="meta">' + esc(o.meta) + '</div>' : '') +
+    (o.nums ? '<div class="cnums">' + o.nums + '</div>' : '') + (o.pct !== undefined ? '<span class="pbar"><i style="width:' + o.pct + '%"></i></span>' : '') +
+    (o.warn ? '<div class="warnline">' + esc(o.warn) + '</div>' : '') +
+    '<div class="status">' + o.status + '</div>' +
+    '<span class="cimgx" data-cimg="' + esc(o.img || '') + '">' + (o.img && IMG[o.img] ? cardImgHtml({}, IMG[o.img]) : TRI('wm')) + '</span></button>';
+}
 function renderHome() { goPage('learn'); }
 /* ===== кабинет инструктора / администратора ===== */
 var R = { tab: 'home', filters: { group: '', q: '', newFirst: false, done: false, tab: 'wait' }, list: [], cur: null };
 
 function staffNav(active, pending) {
-  var items = [['home', 'Обзор'], ['review', 'Проверка' + (pending ? ' · ' + pending : '')], ['people', 'Люди'], ['courses', 'Материалы'], ['analytics', 'Аналитика', 1]];
+  var items = [['home', 'Обзор'], ['review', 'Проверка' + (pending ? ' · ' + pending : '')], ['people', 'Люди'], ['courses', 'Материалы']];
   return '<div class="snav">' + items.map(function (i) {
     return '<button class="' + (i[2] ? 'soon' : (active === i[0] ? 'on' : '')) + '" data-tab="' + i[0] + '"' + (i[2] ? ' disabled title="скоро"' : '') + '>' + esc(i[1]) + (i[2] ? ' <small>скоро</small>' : '') + '</button>';
   }).join('') + '</div>';
@@ -833,15 +880,11 @@ function courseCardsHtml(h) {
   var cc = h.courseCards || [];
   if (!cc.length) return '<div class="dbox muted small">Курсов с группами пока нет. «Материалы» → «Курсы».</div>';
   return cc.map(function (c) {
-    var open = R.homeOpen === c.id;
-    return '<div class="ccard2' + (open ? ' on' : '') + '"><button class="cch" data-hc="' + esc(c.id) + '"><span class="cci" data-cimg="' + esc(c.img || '') + '">' + (c.img && IMG[c.img] ? '<img alt="" src="' + IMG[c.img] + '">' : IC.k) + '</span>' +
-      '<span class="cct"><b>' + esc(c.name) + '</b>' + (c.draft ? ' <span class="badge b-mute">черновик</span>' : '') +
-      '<small>' + [c.live ? '<b class="tl">' + c.live + '</b> идёт' : '', c.open ? c.open + ' набор' : '', c.done ? c.done + ' отучилось' : ''].filter(Boolean).join(' · ') + '</small>' +
-      '<small>' + c.n + ' чел.' + (c.avg !== null && c.avg !== undefined ? ' · средний итог ' + c.avg + '%' : '') + (c.pending ? ' · <span class="lock">' + c.pending + ' ждут проверки</span>' : '') + '</small></span>' +
-      '<span class="chev">' + (open ? '▴' : '▾') + '</span></button>' +
-      (open ? '<div class="ccg">' + c.groups.map(function (g) {
-        return '<button class="orow" data-g="' + esc(g.id) + '"><span class="dot ' + (/ид[её]т/i.test(g.status) ? '' : /набор/i.test(g.status) ? 'o' : 'g') + '"></span><span class="t">' + esc(g.id) + ' <small>· ' + esc(g.status) + '</small><small class="b">' + esc([g.dates, g.n + ' чел.', g.progress ? 'пройдено ' + g.progress + '%' : ''].filter(Boolean).join(' · ')) + (g.pending ? ' · <span class="lock">' + g.pending + ' ждут проверки</span>' : '') + '</small></span><span></span><span class="chev">›</span></button>';
-      }).join('') + '<button class="linkbtn" data-hcopen="' + esc(c.id) + '" style="margin-top:6px;font-size:12px">Открыть курс ›</button></div>' : '') + '</div>';
+    var meta = [c.live ? c.live + ' ' + (c.live === 1 ? 'группа идёт' : 'групп идёт') : '', c.open ? c.open + ' набор' : '', c.done ? c.done + ' отучилось' : ''].filter(Boolean).join(' · ') || 'групп пока нет';
+    return courseCardX({ attr: 'data-ccopen="' + esc(c.id) + '"', title: c.name, img: c.img, meta: meta,
+      nums: esc(c.n + ' чел.' + (c.avg !== null && c.avg !== undefined ? ' · средний итог ' + c.avg + '%' : '')),
+      warn: c.draft ? 'черновик — слушатели не видят' : '',
+      status: c.pending ? '<span class="st-ic">' + CLOCK_IC + '</span>' + c.pending + ' ждут проверки' : 'Открыть курс →' });
   }).join('');
 }
 function renderStaff(h) {
@@ -851,47 +894,67 @@ function renderStaff(h) {
   var apTile = '<button class="tile aptile' + (AP.n ? ' hot2' : '') + '" id="goAppeals"><span class="num">' + AP.n + '</span><b>обращения</b>' + (AP.last.length ? AP.last.map(function (a) { return '<small>' + esc(a.who) + ': ' + esc(a.text) + '</small>'; }).join('') : '<small>' + (AP.open ? 'новых нет · в работе ' + AP.open : 'новых нет') + '</small>') + '</button>';
   var tiles = '<div class="tiles t5">' +
     '<button class="tile hot" id="goReview"><span class="num">' + (h.pending || 0) + '</span><b>ждут проверки</b><small>' + (h.oldest ? 'самый старый с ' + esc(h.oldest) : 'новых нет') + '</small></button>' +
-    '<button class="tile" id="goFlag"><span class="num">' + (h.flagged || 0) + '</span><b>«непонятный вопрос»</b><small>' + (h.flagged ? 'посмотреть, какие вопросы' : 'отметок нет') + '</small></button>' +
-    '<div class="tile"><span class="num">' + ((h.due || []).length) + '</span><b>сроки на неделе</b><small>' + ((h.due || [])[0] ? esc(h.due[0].what) + ' · ' + esc(h.due[0].due) : 'ближайших нет') + '</small></div>' +
-    '<div class="tile"><span class="num">' + (h.live || 0) + '</span><b>проходят сейчас</b><small>тесты в ваших группах</small></div>' + apTile + '</div>';
-  var quick = '<div class="quick">' + (h.canCreateGroup ? '<button class="chipb" data-q="group">+ Группа</button>' : '') + '<button class="chipb" data-q="student">+ Слушатель</button>' + (admin ? '<button class="chipb" data-q="inst">+ Инструктор / администратор</button>' : '') + '<button class="chipb" data-q="assign">Назначить →</button><button class="chipb" data-q="review">Проверить ответы</button></div>';
+    '<div class="tile"><span class="num">' + (h.live || 0) + '</span><b>проходят сейчас</b><small>тесты в ваших группах</small></div>' + apTile +
+    (admin ? '<button class="tile attile' + ((h.attention || []).length ? ' hot3' : '') + '" id="goAtt"><span class="num">' + (h.attention || []).length + '</span><b>требует внимания</b><small>' + ((h.attention || [])[0] ? esc(h.attention[0].text) : 'всё в порядке') + '</small></button>' : '') + '</div>';
+  var quick = '<div class="quick">' + (h.canCreateGroup ? '<button class="chipb" data-q="group">+ Группа</button>' : '') + '<button class="chipb" data-q="student">+ Слушатель</button>' + (admin ? '<button class="chipb" data-q="inst">+ Инструктор / администратор</button>' : '') + '<button class="chipb" data-q="assign">Назначить →</button></div>';
   var gc = (h.groupCards || []).map(function (g) {
     return '<button class="gcard" data-g="' + esc(g.id) + '"><div class="gtop"><b>' + esc(g.id) + '</b>' + (g.pending ? '<span class="pend">' + g.pending + ' ждут проверки</span>' : '') + '</div>' +
       '<div class="gcourse">' + esc(g.course) + '</div><div class="muted small">' + esc([g.dates, g.n + ' чел.', g.status].filter(Boolean).join(' · ')) + '</div>' +
       '<div class="muted small">' + (g.inst ? 'Ведут: ' + esc(g.inst) : '<span class="lock">нет инструктора</span>') + '</div>' +
       '<div class="pbar" style="margin-top:auto"><i style="width:' + g.progress + '%"></i></div><small class="muted">пройдено ' + g.progress + '%</small></button>';
   }).join('') || '<div class="empty wmbg"><span>Групп пока нет.' + (h.canCreateGroup ? ' Создайте первую: «+ Группа».' : '') + '</span></div>';
-  var due = (h.due || []).length ? '<div class="dbox"><ul class="tri">' + h.due.map(function (x) { return '<li><b class="num">' + esc(x.due) + '</b> · ' + esc(x.what) + ' <span class="muted">— ' + esc(x.to) + '</span></li>'; }).join('') + '</ul></div>' : '<div class="dbox muted small">На ближайшую неделю сроков нет.</div>';
-  var feed = (h.feed || []).length ? '<div class="feed">' + h.feed.map(function (f) { return '<div><span class="muted small num">' + esc(f.when) + '</span> ' + esc(f.text) + '</div>'; }).join('') + '</div>' : '<div class="dbox muted small">Пока тихо.</div>';
+  var due = (h.due || []).length ? '<div class="dbox"><ul class="tri">' + h.due.map(function (x, i) { return '<li><button class="linkrow" data-due="' + i + '"><b class="num">' + esc(x.due) + '</b> · ' + esc(x.what) + ' <span class="muted">— ' + esc(x.to) + '</span></button></li>'; }).join('') + '</ul></div>' : '<div class="dbox muted small">На ближайшую неделю сроков нет.</div>';
+  var feed = (h.feed || []).length ? '<div class="feed">' + h.feed.map(function (f, i) { return '<div>' + (f.key ? '<button class="linkrow" data-feed="' + i + '">' : '') + '<span class="muted small num">' + esc(f.when) + '</span> ' + esc(f.text) + (f.key ? '</button>' : '') + '</div>'; }).join('') + '</div>' : '<div class="dbox muted small">Пока тихо.</div>';
   var att = admin ? '<div class="attn"><h2 class="sh">Требует <em>внимания</em></h2>' + ((h.attention || []).length ? '' : '<div class="dbox muted small">Всё в порядке.</div>') + (h.attention || []).map(function (a, i) { return '<div class="arw"><button class="arow" data-att="' + i + '"><span>' + esc(a.text) + '</span>' + (a.kind ? '<b>исправить ›</b>' : '') + '</button>' + (a.fixTo ? '<button class="chipb sun" data-attfix="' + i + '" title="Старое название запомнится у курса, все листы исправятся">Это курс «' + esc(a.fixName) + '»</button>' : '') + '</div>'; }).join('') + '</div>' : '';
   app.innerHTML = topBar(h.name, admin ? 'Администратор' : 'Инструктор') + staffNav('home', h.pending) +
     '<div class="wrap wide"><h1>Кабинет <em>' + (admin ? 'администратора' : 'инструктора') + '</em></h1>' +
     tiles + quick +
-    '<div class="dash3">' + (att ? '<div class="dcol">' + att + '</div>' : '') +
-    '<div class="dcol">' + (admin && h.courseCards ? '<h2 class="sh">Курсы</h2><div class="ccards">' + courseCardsHtml(h) + '</div>' : '<h2 class="sh">Мои <em>группы</em></h2><div class="gcards">' + gc + '</div>') + '</div>' +
+    '<div class="dash2">' +
+    '<div class="dcol"><h2 class="sh">' + (admin ? 'Курсы' : 'Мои <em>курсы</em>') + '</h2>' + ((h.courseCards || []).length ? '<div class="hgrid">' + courseCardsHtml(h) + '</div>' : '<div class="gcards">' + gc + '</div>') + '</div>' +
     '<div class="dcol"><h2 class="sh">Сроки на <em>неделе</em></h2>' + due + '<h2 class="sh" style="margin-top:16px">Лента <em>событий</em></h2>' + feed + '</div></div></div>';
+  R.attHtml = att;
   bindTop(); bindNav();
   $('#goReview').onclick = function () { R.filters.group = ''; openReview(); };
   $('#goAppeals').onclick = openAppeals;
   app.querySelectorAll('[data-hc]').forEach(function (b) { b.onclick = function () { R.homeOpen = R.homeOpen === b.dataset.hc ? '' : b.dataset.hc; renderStaff(R.home); }; });
   app.querySelectorAll('[data-hcopen]').forEach(function (b) { b.onclick = function () { P.last.courses = 'k'; P.kind = 'k'; openItem('k', 'course:' + b.dataset.hcopen); }; });
   (h.courseCards || []).forEach(function (c) { if (c.img && IMG[c.img] === undefined) { IMG[c.img] = null; call('getImage', c.img).then(function (d) { IMG[c.img] = d || ''; app.querySelectorAll('[data-cimg="' + c.img + '"]').forEach(function (el) { if (d) el.innerHTML = '<img alt="" src="' + d + '">'; }); }).catch(function () {}); } });
-  $('#goFlag').onclick = function () {
+  var ga = $('#goAtt'); if (ga) ga.onclick = function () { openAttention(h); };
+  app.querySelectorAll('[data-due]').forEach(function (b) { b.onclick = function () { goKey((h.due[+b.dataset.due] || {}).key); }; });
+  app.querySelectorAll('[data-feed]').forEach(function (b) { b.onclick = function () { goKey((h.feed[+b.dataset.feed] || {}).key); }; });
+  app.querySelectorAll('.card[data-ccopen]').forEach(function (b) { b.onclick = function () { P.last.courses = 'k'; P.kind = 'k'; openItem('k', 'course:' + b.dataset.ccopen); }; });
+  if (false) $('#goFlag').onclick = function () {
     var l = h.flaggedList || [];
     modal('Вопросы, отмеченные «непонятный»', l.length ? l.map(function (q) { return q.n + ' × ' + q.id + ' — ' + q.text; }).join('\n\n') + '\n\nЭто сигнал поправить формулировку в банке вопросов.' : 'Отметок пока нет.', [['Понятно', '', null]]);
   };
   app.querySelectorAll('.gcard, .ccg [data-g]').forEach(function (b) { b.onclick = function () { openItem('g', b.dataset.g); }; });
-  app.querySelectorAll('[data-att]').forEach(function (b) { b.onclick = function () { var a = h.attention[+b.dataset.att]; if (a.kind) openItem(a.kind, a.id); }; });
-  app.querySelectorAll('[data-attfix]').forEach(function (b) { b.onclick = function () { var a = h.attention[+b.dataset.attfix];
-    modal('Это курс «' + a.fixName + '»?', '«' + a.oldCourse + '» запомнится как прежнее название курса «' + a.fixName + '». Везде, где оно записано (группы, тесты, материалы, слушатели), портал поставит «' + a.fixName + '».', [['Отмена', 'ghost', null], ['Да, исправить', 'sun', function () { busy(true); call('fixOrphanCourse', S.token, a.oldCourse, a.fixTo).then(function () { busy(false); toast('Исправлено'); DCACHE = {}; P.data = {}; loadHome(); }).catch(handle); }]]); }; });
+  bindAttention(app, h);
   app.querySelectorAll('[data-q]').forEach(function (b) { b.onclick = function () {
     var q = b.dataset.q;
-    if (q === 'review') return openReview();
     if (q === 'assign') return openAssign({});
     var k = q === 'group' ? 'g' : q === 'inst' ? 'i' : 's';
     busy(true); P.kind = k; P.open = null;
     call('getPeople', S.token, k).then(function (d) { busy(false); P.data[k] = d; renderPeople(); if (k === 'g') addGroupForm(); else addPersonForm(); }).catch(handle);
   }; });
+}
+/* переход по ключу из «Сроков», «Ленты», «Обращений» */
+function goKey(k) {
+  k = String(k || ''); if (!k) return;
+  if (k.indexOf('res:') === 0) { var a = k.slice(4).split('|'); P.backTo = null; openItem('s', a[0]); P.sub = 'res:' + a[1]; return renderPeople(); }
+  var kind = k.indexOf('test:') === 0 ? 't' : k.indexOf('course:') === 0 ? 'k' : k.indexOf('mat:') === 0 ? 'm' : k.indexOf('bank:') === 0 ? 'b' : k.indexOf('student:') === 0 ? 's' : k.indexOf('group:') === 0 ? 'g' : '';
+  if (kind) openItem(kind, kind === 's' ? k.slice(8) : kind === 'g' ? k.slice(6) : k);
+}
+function openAttention(h) {
+  var m = document.createElement('div'); m.className = 'modal apm';
+  m.innerHTML = '<div class="box apbox"><div class="aph"><h3>Требует внимания</h3><button class="btn ghost" data-x>Закрыть</button></div>' + (R.attHtml || '').replace('<h2 class="sh">Требует <em>внимания</em></h2>', '') + '</div>';
+  document.body.appendChild(m);
+  m.querySelector('[data-x]').onclick = function () { m.remove(); };
+  bindAttention(m, h, function () { m.remove(); });
+}
+function bindAttention(root, h, close) {
+  root.querySelectorAll('[data-att]').forEach(function (b) { b.onclick = function () { var a = h.attention[+b.dataset.att]; if (close) close(); if (a.kind) openItem(a.kind, a.id); }; });
+  root.querySelectorAll('[data-attfix]').forEach(function (b) { b.onclick = function () { var a = h.attention[+b.dataset.attfix]; if (close) close();
+    modal('Это курс «' + a.fixName + '»?', '«' + a.oldCourse + '» запомнится как прежнее название курса «' + a.fixName + '». Везде, где оно записано (группы, тесты, материалы, слушатели), портал поставит «' + a.fixName + '».', [['Отмена', 'ghost', null], ['Да, исправить', 'sun', function () { busy(true); call('fixOrphanCourse', S.token, a.oldCourse, a.fixTo).then(function () { busy(false); toast('Исправлено'); DCACHE = {}; P.data = {}; loadHome(); }).catch(handle); }]]); }; });
 }
 
 /* ===== Обращения (окно со списком) ===== */
@@ -1178,10 +1241,10 @@ function doAdd(i) {
   createForm(P.kind);
 }
 function blocksHtml(sec) {
-  return P_KINDS.filter(function (k) { return k[2] === sec; }).map(function (k) {
+  return P_KINDS.filter(function (k) { return k[2] === sec && (k[0] !== 'b' || P.kind === 'b'); }).map(function (k) {
     var x = P.data[k[0]];
     return '<button class="pblk' + (P.kind === k[0] ? ' on' : '') + '" data-k="' + k[0] + '"><span class="pic">' + IC[k[0]] + '</span><span><b>' + k[1] + '</b><small class="cnt">' + (x ? x.rows.length : '…') + '</small></span></button>';
-  }).join('') + (sec === 'people' ? '<button class="pblk soon" disabled><span class="pic">↗</span><span><b>Задачи</b><small>в разработке</small></span></button>' : '');
+  }).join('');
 }
 
 function renderPeople() {
@@ -1336,11 +1399,11 @@ function itemTitle() {
 }
 function itemTabs() {
   return {
-    k: [['overview', 'Обзор'], ['items', 'Содержание'], ['people', 'Люди'], ['leads', 'Кто проверяет'], ['history', 'История']],
-    t: [['overview', 'Обзор'], ['recipe', 'Правила сборки'], ['history', 'Кто проходил'], ['where', 'Доступ'], ['journal', 'История']],
+    k: [['overview', 'Обзор'], ['items', 'Содержание'], ['people', 'Люди'], ['history', 'История']],
+    t: [['overview', 'Обзор'], ['recipe', 'Вопросы'], ['history', 'Кто проходил'], ['where', 'Доступ'], ['journal', 'История']],
     m: [['overview', 'Обзор'], ['where', 'Доступ'], ['journal', 'История']],
     b: [['overview', 'Обзор'], ['journal', 'История']],
-    g: [['overview', 'Обзор'], ['leads', 'Кто проверяет'], ['assigned', 'Что открыто'], ['access', 'Слушатели'], ['history', 'История']],
+    g: [['overview', 'Обзор'], ['access', 'Слушатели'], ['assigned', 'Что открыто'], ['history', 'История']],
     s: [['overview', 'Обзор'], ['progress', 'Успеваемость'], ['access', 'Доступы'], ['history', 'История']],
     i: [['overview', 'Обзор'], ['courses', 'Курсы и доступ'], ['history', 'История']]
   }[P.kind];
@@ -1585,17 +1648,17 @@ function renderDetail(D, d) {
   } else if (/^res:/.test(P.sub || '')) {
     html = renderStudentTest();
   } else if (P.sub === 'people') {
-    html = renderCoursePeople(D);
+    html = renderCoursePeople(D) + '<div class="subsec">' + renderLeads(D) + '</div>';
   } else if (P.sub === 'where') {
     html = renderWhere(D);
   } else if (P.sub === 'access' && P.kind === 's') {
     html = renderStudentAccess(D);
-  } else if (P.sub === 'leads') {
-    html = renderLeads(D);
+  } else if (P.sub === 'leads') {   // старая ссылка
+    P.sub = P.kind === 'g' ? 'assigned' : 'people'; return renderItemPage();
   } else if (P.sub === 'recipe') {
     html = renderRecipe();
   } else if (P.sub === 'assigned' && P.kind === 'g') {
-    html = renderGroupOpen(D);
+    html = renderGroupOpen(D) + '<div class="subsec">' + renderLeads(D) + '</div>';
   } else if (P.sub === 'access' && P.kind === 'g') {
     html = '<div class="oadd" style="margin:0 0 10px"><button class="btn" id="gAddSt">+ Слушатели</button><span class="small muted">одного или списком — сразу в эту группу</span></div>' +
       (D.access.length ? '<div class="llist">' + D.access.map(function (a) { return lrowHtml(esc(a.name), '', [], '<span class="badge ' + badgeCls(a.from) + '">' + esc(a.from || '') + '</span>', ' data-gostudent="' + esc(a.student) + '"'); }).join('') + '</div>' : '<div class="nil small">В группе пока никого.</div>');
@@ -1706,7 +1769,7 @@ function renderOverview(D, d) {
       '<small>Входил(а)</small><b>' + (LG.last ? 'последний раз ' + esc(LG.last) : '<span class="nil">ещё не входил(а)</span>') + '</b></div>' +
       (LG.blocked ? '<div class="warnbox">Статус «' + esc((D.fields.filter(function (f) { return f.k === 'Статус'; })[0] || {}).v || '') + '» — войти не сможет.</div>' : LG.note ? '<div class="warnbox">' + esc(LG.note) + '</div>' : '') +
       (LG.code ? '<button class="chipb" id="lgCopy">⧉ Скопировать для отправки</button>' : ''));
-    var SW = D.sees, swBox = SW ? ob('Что видит слушатель', '', (SW.problem ? '<div class="warnbox">' + esc(SW.problem) + '</div>' : '') +
+    var SW = null, swBox = SW ? ob('Что видит слушатель', '', (SW.problem ? '<div class="warnbox">' + esc(SW.problem) + '</div>' : '') +
       '<div class="lgk sees"><small>Курс</small><b>' + (SW.courseId ? '<button class="linkbtn" data-goitem="course:' + esc(SW.courseId) + '">' + esc(SW.course) + ' ›</button>' : '<span class="nil">не определён</span>') + '</b>' +
       ((SW.extra || []).length ? '<small>Ещё курсы</small><b>' + esc(SW.extra.join(', ')) + ' <span class="muted">(открыты через «Назначить»)</span></b>' : '') +
       '<small>Тесты</small><b>' + (SW.tests.length ? SW.tests.map(function (t) { return esc(t[1]); }).join(', ') : '<span class="nil">нет</span>') + '</b>' +
@@ -1820,7 +1883,18 @@ function renderGroupOpen(D) {
   return add + c + o;
 }
 /* ===== Доступы слушателя: что открыто, откуда, действия ===== */
+function seesBoxHtml(D) {
+  var SW = D.sees; if (!SW) return '';
+  return '<div class="sees-box"><div class="lbl">Что видит слушатель</div>' + (SW.problem ? '<div class="warnbox">' + esc(SW.problem) + '</div>' : '') +
+    '<div class="lgk sees"><small>Курс</small><b>' + (SW.courseId ? '<button class="linkbtn" data-goitem="course:' + esc(SW.courseId) + '">' + esc(SW.course) + ' ›</button>' : '<span class="nil">не определён</span>') + '</b>' +
+    ((SW.extra || []).length ? '<small>Ещё курсы</small><b>' + esc(SW.extra.join(', ')) + ' <span class="muted">(открыты через «Назначить»)</span></b>' : '') +
+    '<small>Тесты</small><b>' + (SW.tests.length ? SW.tests.map(function (t) { return esc(t[1]); }).join(', ') : '<span class="nil">нет</span>') + '</b>' +
+    '<small>Материалы</small><b>' + (SW.mats.length ? SW.mats.map(function (t) { return esc(t[1]); }).join(', ') : '<span class="nil">нет</span>') + '</b></div></div>';
+}
 function renderStudentAccess(D) {
+  return seesBoxHtml(D) + renderStudentAccess0(D);
+}
+function renderStudentAccess0(D) {
   var add = D.canAccess ? '<div class="oadd" style="margin:0 0 10px"><button class="btn" data-assignto="student:' + esc(P.open) + '">+ Открыть доступ</button><span class="small muted">тест, материал или курс — лично этому человеку</span></div>' : '';
   var rows = (D.access || []).map(function (a) {
     var st = a.open ? '<span class="badge b-ok">открыт</span>' : '<span class="badge b-mute">' + esc(a.state === 'locked' ? 'по условию' : a.state === 'checked' ? 'сдан' : a.state === 'review' ? 'на проверке' : 'закрыт') + '</span>';
@@ -2842,7 +2916,7 @@ function renderTest() {
     '<div style="display:flex;align-items:center;gap:10px"><span class="acnt">' + tr('Отвечено') + ' <b class="num" id="acnt">' + answeredCount() + '</b> ' + tr('из') + ' <span class="num">' + N + '</span></span>' + CONN + '<span class="timer num" id="timer"></span></div></div>' +
     '<div class="prog"><i style="width:' + Math.round(answeredCount() / N * 100) + '%"></i></div></div>' +
     '<div class="wrap">' +
-    '<div class="chips">' + chips + '</div>' +
+    '<div class="chips qchips">' + chips + '</div>' +
     '<div class="q"><div class="qhead">' +
     '<button class="flagbtn' + (S.flags[q.slot] ? ' on' : '') + '" id="flag">' + (S.flags[q.slot] ? tr('● отмечен как непонятный') : tr('? непонятный вопрос')) + '</button>' +
     '<span class="n num">' + (S.cur + 1) + ' / ' + N + '</span></div>' +

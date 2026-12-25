@@ -140,6 +140,20 @@ textarea.open:focus{border-color:var(--teal)}
 .rhist{font-size:.82em}.rhist summary{cursor:pointer;color:var(--mute);font-weight:600}.rhist div{padding:4px 0;border-bottom:1px solid var(--line)}
 .tracts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.tracts .chipb{text-decoration:none;display:inline-flex;align-items:center}
 .lgk.sees b{font-weight:500;font-size:.88em}.arw{display:flex;gap:8px;align-items:center}.arw .arow{flex:1}.chipb.sun{border-color:var(--sun);color:var(--sun);font-weight:600;white-space:nowrap}
+.tiles.t5{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.6fr);gap:10px;margin-bottom:12px}.tiles.t5 .tile{padding:10px 12px;gap:2px}.tiles.t5 .tile .num{font-size:1.5em;line-height:1.1}.tiles.t5 .tile b{font-size:.85em}.tiles.t5 .tile small{font-size:.75em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:900px){.tiles.t5{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles.t5 .aptile{grid-column:1/-1}}
+.aptile{border-color:var(--teal) !important}.aptile.hot2{background:#EAF7F6}
+.dash3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start;margin-top:6px}.dash3 .dcol{min-width:0;max-height:calc(100vh - 330px);overflow:auto;padding-right:4px}.dash3 .attn{margin:0}.dash3 .ccards{grid-template-columns:1fr !important}
+@media(max-width:1000px){.dash3{grid-template-columns:1fr}.dash3 .dcol{max-height:none}}
+.hgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:8px}@media(max-width:700px){.hgrid{grid-template-columns:1fr}}
+.hgrid .card{width:100%;margin:0}.htile{position:relative;display:flex;gap:12px;align-items:flex-start;text-align:left;border:1px solid var(--line);border-radius:8px;background:#fff;padding:14px;font:inherit;color:inherit;cursor:pointer;min-height:150px;overflow:hidden}
+.htile.fin{opacity:.6}.ctile .cimg{width:64px;height:64px;flex:none}.ctile .cimg img{width:100%;height:100%;object-fit:contain}.ctile .ctext{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}.ctile .ctext b{font-size:1.05em}.ctile small{color:var(--mute)}.ctile .nx{color:var(--steel);font-weight:600}.htile .go{margin-top:auto;color:var(--sun);font-weight:600;font-size:.9em}
+.mtile{flex-direction:column}.mtile b{font-size:1em}
+.nextline{display:flex;gap:6px;align-items:center;flex-wrap:wrap;width:100%;padding:10px 14px;border:1px solid var(--line);border-left:3px solid var(--sun);border-radius:6px;background:#fff;font:inherit;font-size:.9em;cursor:pointer;text-align:left}.nextline .go{margin-left:auto;color:var(--sun);font-weight:600}
+.repline{margin:18px 0 6px;text-align:center}
+.vwrap{position:relative;flex:1;display:flex}.vwrap iframe{flex:1}.vcover{position:absolute;top:0;right:0;width:76px;height:64px;background:transparent;z-index:2}
+.modal .box.apbox{max-width:760px;width:94vw;max-height:88vh;overflow:auto}.aprow .linkbtn{align-self:flex-start;text-align:left}.aph{display:flex;justify-content:space-between;align-items:center}.aprow{border-top:1px solid var(--line);padding:10px 0;display:flex;flex-direction:column;gap:4px}.aptop{display:flex;gap:6px;flex-wrap:wrap;align-items:baseline}.aptext{white-space:pre-wrap;font-size:.92em}.apreply{background:#EAF7F6;border-radius:6px;padding:6px 8px;font-size:.88em}.apacts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.apacts input{flex:1;min-width:180px;height:34px;border:1px solid var(--line);border-radius:6px;padding:0 8px;font:inherit;font-size:.88em}
+label.rad{display:flex;gap:8px;align-items:center;margin:6px 0;font-size:.92em}
 .tag.kz{color:#0B7A74;border-color:#0B7A74}.trfix{font-style:italic}
 .pcard.pwarn,.acard.pwarn{border-color:var(--sun);background:#FFF7F1;display:flex;flex-direction:column;gap:4px;align-items:flex-start}.pcard.pwarn .linkbtn{padding:0;text-align:left}
 .matline{display:flex;gap:6px;align-items:center;width:100%;margin:8px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:6px;background:#fff;font:inherit;font-size:.9em;cursor:pointer;text-align:left}.matline span{margin-left:auto;color:var(--sun);font-weight:600}
@@ -645,6 +659,30 @@ var KZ = {
 "После завершения изменить ответы будет нельзя.": "Аяқтағаннан кейін жауаптарды өзгерту мүмкін болмайды.",
 "Закончить тест?": "Тестті аяқтайсыз ба?",
 "Завершить досрочно": "Мерзімінен бұрын аяқтау",
+"Материал временно недоступен": "Материал уақытша қолжетімсіз",
+"Мы уже сообщили инструктору. Попробуйте позже.": "Біз нұсқаушыға хабарладық. Кейінірек көріңіз.",
+"Сообщить о проблеме": "Мәселе туралы хабарлау",
+"Сообщить о проблеме в курсе": "Курстағы мәселе туралы хабарлау",
+"Ошибка в вопросе или ответе": "Сұрақта не жауапта қате",
+"Не открывается файл или видео": "Файл не бейне ашылмайды",
+"Другое": "Басқа",
+"Что случилось": "Не болды",
+"Подробнее": "Толығырақ",
+"Опишите коротко, что не так": "Не дұрыс емес екенін қысқаша жазыңыз",
+"Отправить": "Жіберу",
+"Отмена": "Болдырмау",
+"Напишите, что не так": "Не дұрыс емес екенін жазыңыз",
+"Отправлено. Инструктор увидит сообщение": "Жіберілді. Нұсқаушы хабарламаны көреді",
+"обращения": "өтініштер",
+"Обращений пока нет.": "Өтініштер әзірге жоқ.",
+"Новое": "Жаңа",
+"В работе": "Жұмыста",
+"Решено": "Шешілді",
+"Ближайшее": "Жақын арада",
+"начать": "бастау",
+"до": "дейін",
+"тестов": "тесттер",
+"материалов": "материалдар",
 "Материал пока недоступен": "Материал әзірге қолжетімсіз",
 "Сообщите инструктору — ссылка на материал указана неверно.": "Нұсқаушыға хабарлаңыз — материалға сілтеме қате көрсетілген.",
 "Понятно": "Түсінікті",

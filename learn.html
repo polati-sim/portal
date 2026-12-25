@@ -140,6 +140,20 @@ textarea.open:focus{border-color:var(--teal)}
 .rhist{font-size:.82em}.rhist summary{cursor:pointer;color:var(--mute);font-weight:600}.rhist div{padding:4px 0;border-bottom:1px solid var(--line)}
 .tracts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.tracts .chipb{text-decoration:none;display:inline-flex;align-items:center}
 .lgk.sees b{font-weight:500;font-size:.88em}.arw{display:flex;gap:8px;align-items:center}.arw .arow{flex:1}.chipb.sun{border-color:var(--sun);color:var(--sun);font-weight:600;white-space:nowrap}
+.tiles.t5{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.6fr);gap:10px;margin-bottom:12px}.tiles.t5 .tile{padding:10px 12px;gap:2px}.tiles.t5 .tile .num{font-size:1.5em;line-height:1.1}.tiles.t5 .tile b{font-size:.85em}.tiles.t5 .tile small{font-size:.75em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:900px){.tiles.t5{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles.t5 .aptile{grid-column:1/-1}}
+.aptile{border-color:var(--teal) !important}.aptile.hot2{background:#EAF7F6}
+.dash3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start;margin-top:6px}.dash3 .dcol{min-width:0;max-height:calc(100vh - 330px);overflow:auto;padding-right:4px}.dash3 .attn{margin:0}.dash3 .ccards{grid-template-columns:1fr !important}
+@media(max-width:1000px){.dash3{grid-template-columns:1fr}.dash3 .dcol{max-height:none}}
+.hgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:8px}@media(max-width:700px){.hgrid{grid-template-columns:1fr}}
+.hgrid .card{width:100%;margin:0}.htile{position:relative;display:flex;gap:12px;align-items:flex-start;text-align:left;border:1px solid var(--line);border-radius:8px;background:#fff;padding:14px;font:inherit;color:inherit;cursor:pointer;min-height:150px;overflow:hidden}
+.htile.fin{opacity:.6}.ctile .cimg{width:64px;height:64px;flex:none}.ctile .cimg img{width:100%;height:100%;object-fit:contain}.ctile .ctext{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}.ctile .ctext b{font-size:1.05em}.ctile small{color:var(--mute)}.ctile .nx{color:var(--steel);font-weight:600}.htile .go{margin-top:auto;color:var(--sun);font-weight:600;font-size:.9em}
+.mtile{flex-direction:column}.mtile b{font-size:1em}
+.nextline{display:flex;gap:6px;align-items:center;flex-wrap:wrap;width:100%;padding:10px 14px;border:1px solid var(--line);border-left:3px solid var(--sun);border-radius:6px;background:#fff;font:inherit;font-size:.9em;cursor:pointer;text-align:left}.nextline .go{margin-left:auto;color:var(--sun);font-weight:600}
+.repline{margin:18px 0 6px;text-align:center}
+.vwrap{position:relative;flex:1;display:flex}.vwrap iframe{flex:1}.vcover{position:absolute;top:0;right:0;width:76px;height:64px;background:transparent;z-index:2}
+.modal .box.apbox{max-width:760px;width:94vw;max-height:88vh;overflow:auto}.aprow .linkbtn{align-self:flex-start;text-align:left}.aph{display:flex;justify-content:space-between;align-items:center}.aprow{border-top:1px solid var(--line);padding:10px 0;display:flex;flex-direction:column;gap:4px}.aptop{display:flex;gap:6px;flex-wrap:wrap;align-items:baseline}.aptext{white-space:pre-wrap;font-size:.92em}.apreply{background:#EAF7F6;border-radius:6px;padding:6px 8px;font-size:.88em}.apacts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.apacts input{flex:1;min-width:180px;height:34px;border:1px solid var(--line);border-radius:6px;padding:0 8px;font:inherit;font-size:.88em}
+label.rad{display:flex;gap:8px;align-items:center;margin:6px 0;font-size:.92em}
 .tag.kz{color:#0B7A74;border-color:#0B7A74}.trfix{font-style:italic}
 .pcard.pwarn,.acard.pwarn{border-color:var(--sun);background:#FFF7F1;display:flex;flex-direction:column;gap:4px;align-items:flex-start}.pcard.pwarn .linkbtn{padding:0;text-align:left}
 .matline{display:flex;gap:6px;align-items:center;width:100%;margin:8px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:6px;background:#fff;font:inherit;font-size:.9em;cursor:pointer;text-align:left}.matline span{margin-left:auto;color:var(--sun);font-weight:600}
@@ -645,6 +659,30 @@ var KZ = {
 "После завершения изменить ответы будет нельзя.": "Аяқтағаннан кейін жауаптарды өзгерту мүмкін болмайды.",
 "Закончить тест?": "Тестті аяқтайсыз ба?",
 "Завершить досрочно": "Мерзімінен бұрын аяқтау",
+"Материал временно недоступен": "Материал уақытша қолжетімсіз",
+"Мы уже сообщили инструктору. Попробуйте позже.": "Біз нұсқаушыға хабарладық. Кейінірек көріңіз.",
+"Сообщить о проблеме": "Мәселе туралы хабарлау",
+"Сообщить о проблеме в курсе": "Курстағы мәселе туралы хабарлау",
+"Ошибка в вопросе или ответе": "Сұрақта не жауапта қате",
+"Не открывается файл или видео": "Файл не бейне ашылмайды",
+"Другое": "Басқа",
+"Что случилось": "Не болды",
+"Подробнее": "Толығырақ",
+"Опишите коротко, что не так": "Не дұрыс емес екенін қысқаша жазыңыз",
+"Отправить": "Жіберу",
+"Отмена": "Болдырмау",
+"Напишите, что не так": "Не дұрыс емес екенін жазыңыз",
+"Отправлено. Инструктор увидит сообщение": "Жіберілді. Нұсқаушы хабарламаны көреді",
+"обращения": "өтініштер",
+"Обращений пока нет.": "Өтініштер әзірге жоқ.",
+"Новое": "Жаңа",
+"В работе": "Жұмыста",
+"Решено": "Шешілді",
+"Ближайшее": "Жақын арада",
+"начать": "бастау",
+"до": "дейін",
+"тестов": "тесттер",
+"материалов": "материалдар",
 "Материал пока недоступен": "Материал әзірге қолжетімсіз",
 "Сообщите инструктору — ссылка на материал указана неверно.": "Нұсқаушыға хабарлаңыз — материалға сілтеме қате көрсетілген.",
 "Понятно": "Түсінікті",
@@ -785,12 +823,16 @@ function stuNav(active) {
 function bindStuNav() {
   app.querySelectorAll('[data-stab]').forEach(function (b) { b.onclick = function () { openStuTab(b.dataset.stab); }; });
 }
-function openStuTab(tab) {
+function openStuTab(tab, cid) {
   S.stab = tab;
   if (tab === 'home') return renderHome(S.home);
-  if (S.cab) return renderStuTab();
+  if (tab === 'course' && cid !== undefined) S.ccid = cid;
+  var key = tab === 'course' ? (S.ccid || '') : '';
+  S.cabs = S.cabs || {};
+  if (!S.cab) S.cabs = {};
+  if (S.cab && S.cabs[key]) { S.cab = S.cabs[key]; return renderStuTab(); }
   busy(true);
-  call('getStudentCabinet', S.token).then(function (c) { busy(false); S.cab = c; renderStuTab(); }).catch(handle);
+  call('getStudentCabinet', S.token, key).then(function (c) { busy(false); S.cabs[key] = c; S.cab = c; renderStuTab(); }).catch(handle);
 }
 function cardImgHtml(h, src) {
   var sz = h.iconSize || 150, out = h.iconOut || 30;
@@ -883,27 +925,40 @@ function showReason(t) {
   };
   if ((r.kind === 'until' || r.kind === 'group') && !S.cab) call('getStudentCabinet', S.token).then(function (c) { S.cab = c; if (document.body.contains(m)) { m.remove(); showReason(t); } }).catch(function () {});
 }
-function courseCardHtml(h) {
-  var c = h.course || {}, pct = c.total ? Math.round(c.done / c.total * 100) : 0;
-  return '<button class="ccourse" id="openCourse"><span class="cimg" data-cimg="' + esc(c.img || '') + '">' + (c.img && IMG[c.img] ? '<img alt="" src="' + IMG[c.img] + '">' : TRI('wm')) + '</span>' +
-    '<span class="ctext"><span class="tag">' + tr('Курс') + '</span><b>' + esc(c.title || h.courseTitle || '') + '</b>' + (c.missing ? '<small class="muted">' + tr('курс уточняется — обратитесь к инструктору') + '</small>' : '') +
-    '<small>' + esc([h.group, c.from && c.to ? c.from + '–' + c.to : ''].filter(Boolean).join(' · ')) + '</small>' +
-    '<span class="pbar"><i style="width:' + pct + '%"></i></span><small>' + tr('пройдено') + ' ' + (c.done || 0) + ' ' + tr('из') + ' ' + (c.total || 0) + '</small>' +
+function courseTile(h, c) {
+  var pct = c.tests ? Math.round(c.done / c.tests * 100) : 0, fin = c.tests && c.done >= c.tests;
+  return '<button class="htile ctile' + (fin ? ' fin' : '') + '" data-hcourse="' + esc(c.id) + '"><span class="cimg" data-cimg="' + esc(c.img || '') + '">' + (c.img && IMG[c.img] ? '<img alt="" src="' + IMG[c.img] + '">' : TRI('wm')) + '</span>' +
+    '<span class="ctext"><span class="tag">' + tr('Курс') + '</span><b>' + esc(c.title || tr('Курс')) + '</b>' + (c.missing ? '<small class="muted">' + tr('курс уточняется — обратитесь к инструктору') + '</small>' : '') +
+    (c.dates ? '<small>' + esc([h.group, c.dates].filter(Boolean).join(' · ')) + '</small>' : '') +
+    '<small>' + tr('тестов') + ': ' + c.tests + ' · ' + tr('материалов') + ': ' + c.mats + '</small>' +
+    '<span class="pbar"><i style="width:' + pct + '%"></i></span><small>' + tr('пройдено') + ' ' + c.done + ' ' + tr('из') + ' ' + c.tests + '</small>' +
+    (c.next ? '<small class="nx">▶ ' + esc(c.next.title) + (c.next.due ? ' — ' + tr('до') + ' ' + esc(c.next.due) : '') + '</small>' : '') +
     '<span class="go">' + tr('Открыть курс') + ' →</span></span></button>';
+}
+function matTile(m) {
+  return '<button class="htile mtile" data-matv="' + esc(m.url) + '" data-mt="' + esc(m.title) + '" data-key="' + esc(m.key) + '"' + (m.dl ? ' data-dl="1"' : '') + '><span class="tag">' + esc(m.type || tr('Материал')) + '</span><b>' + esc(m.title) + '</b><span class="go">' + tr('Открыть') + ' →</span></button>';
 }
 function renderHome(h) {
   S.stab = 'home'; setRoute('s/home');
-  var now = h.tests.filter(function (t) { return t.state === 'continue' || t.state === 'available'; }).slice(0, 3);
+  var T = h.tiles || { courses: [], tests: h.tests.map(function (t) { return t.id; }), mats: [] }, byId = {}; h.tests.forEach(function (t) { byId[t.id] = t; });
+  var active = function (t) { return t && (t.state === 'continue' || t.state === 'available'); };
+  var next = h.tests.filter(active).sort(function (a, b) { return (toIso(a.due) || '9').localeCompare(toIso(b.due) || '9'); })[0];
+  var solo = T.tests.map(function (id) { return byId[id]; }).filter(Boolean);
+  var tiles = T.courses.map(function (c) { return { w: (c.next ? 0 : 1) + (c.tests && c.done >= c.tests ? 2 : 0), html: courseTile(h, c) }; })
+    .concat(solo.map(function (t) { return { w: active(t) ? 0 : t.state === 'checked' ? 3 : 1, html: testCard(h, t) }; }))
+    .concat(T.mats.map(function (m) { return { w: 1, html: matTile(m) }; }))
+    .sort(function (a, b) { return a.w - b.w; });
   app.innerHTML = topBar(h.name, [h.group, h.courseTitle].filter(Boolean).join(' · ')) + stuNav('home') +
-    '<div class="wrap"><h1>' + tr('Моё') + ' <em>' + tr('обучение') + '</em></h1>' + courseCardHtml(h) +
-    ((h.course || {}).mats ? '<button class="matline" id="openMats">📄 ' + tr('Материалы курса') + ': <b class="num">' + h.course.mats + '</b> <span>' + tr('открыть') + ' →</span></button>' : '') +
-    '<h2 class="sh">' + tr('Сейчас нужно') + ' <em>' + tr('сделать') + '</em></h2>' +
-    (now.length ? '<div class="grid">' + now.map(function (t) { return testCard(h, t); }).join('') + '</div>'
-      : '<div class="empty wmbg"><span>' + (h.tests.length ? tr('Всё сдано или ещё не открыто. Все тесты — на странице курса.') : t('Тестов пока нет. Инструктор откроет их, когда придёт время.')) + '</span></div>') +
-    '</div>';
+    '<div class="wrap"><h1>' + tr('Моё') + ' <em>' + tr('обучение') + '</em></h1>' +
+    (next ? '<button class="nextline" data-nextid="' + esc(next.id) + '"><span class="muted">' + tr('Ближайшее') + ':</span> <b>' + esc(next.title) + '</b>' + (next.due ? ' — ' + tr('до') + ' ' + esc(next.due) : '') + ' <span class="go">' + tr('начать') + ' →</span></button>' : '') +
+    (tiles.length ? '<div class="hgrid">' + tiles.map(function (x) { return x.html; }).join('') + '</div>' : '<div class="empty wmbg"><span>' + tr('Тестов пока нет. Инструктор откроет их, когда придёт время.') + '</span></div>') +
+    '<div class="repline"><button class="linkbtn" id="hRep">' + tr('Сообщить о проблеме') + '</button></div></div>';
   bindTop(); bindStuNav(); bindCards(h);
-  $('#openCourse').onclick = function () { openStuTab('course'); };
-  var om = $('#openMats'); if (om) om.onclick = function () { openStuTab('course'); };
+  app.querySelectorAll('[data-hcourse]').forEach(function (b) { b.onclick = function () { openStuTab('course', b.dataset.hcourse); }; });
+  app.querySelectorAll('.htile[data-matv]').forEach(function (b) { b.onclick = function () { openViewer({ url: b.dataset.matv, title: b.dataset.mt, key: b.dataset.key, dl: !!b.dataset.dl }); }; });
+  var nl = app.querySelector('[data-nextid]'); if (nl) nl.onclick = function () { var c = app.querySelector('.card[data-id="' + nl.dataset.nextid + '"]'); if (c) return c.click(); var t = byId[nl.dataset.nextid]; if (t.state === 'continue' || !t.tries) openTest(t.id); else showResult(t.id); };
+  $('#hRep').onclick = function () { reportDialog('', ''); };
+  T.courses.forEach(function (c) { if (c.img && IMG[c.img] === undefined) { IMG[c.img] = null; call('getImage', c.img).then(function (d) { IMG[c.img] = d || ''; app.querySelectorAll('[data-cimg="' + c.img + '"]').forEach(function (el) { if (d) el.innerHTML = '<img alt="" src="' + d + '">'; }); }).catch(function () {}); } });
   if (h.survey && !LS.get('survey_' + h.id)) showSurvey(h.survey);
 }
 
@@ -963,7 +1018,8 @@ function renderStuTab() {
         var head = it.module && it.module !== mod ? '<div class="lbl">' + esc(it.module) + '</div>' : ''; mod = it.module || mod;
         if (it.kind === 'test') { var t = byId[it.id]; return t ? head + '<div class="grid one">' + testCard(h, t) + '</div>' : ''; }
         return head + '<button class="mrow" data-matv="' + esc(it.url) + '" data-mt="' + esc(it.title) + '" data-key="' + esc(it.key || '') + '"' + (it.dl ? ' data-dl="1"' : '') + '><span class="mic" data-cimg="' + esc(it.img || '') + '">' + (it.img && IMG[it.img] ? '<img alt="" src="' + IMG[it.img] + '">' : IC.m) + '</span><span><small>' + esc(it.type || tr('Материал')) + '</small><b>' + esc(it.title) + '</b></span><span class="go">' + tr('Открыть') + ' ›</span></button>';
-      }).join('') : '<div class="empty wmbg"><span>' + tr('В курсе пока ничего нет.') + '</span></div>');
+      }).join('') : '<div class="empty wmbg"><span>' + tr('В курсе пока ничего нет.') + '</span></div>') +
+      '<div class="repline"><button class="linkbtn" id="cRep">' + tr('Сообщить о проблеме в курсе') + '</button></div>';
   } else if (tab === 'grades') {
     var p = c.progress, pc = p.total ? Math.round(p.done / p.total * 100) : 0;
     body = '<h1>' + tr('Мои') + ' <em>' + tr('оценки') + '</em></h1>' +
@@ -979,7 +1035,8 @@ function renderStuTab() {
         (x.addr ? '<div>' + esc(x.addr) + '</div>' : '') + (x.who ? '<div class="muted small">' + tr('Ответственный') + ': ' + esc(x.who) + '</div>' : '') +
         '<div class="cacts">' + (x.phone ? '<a href="tel:' + esc(x.phone.replace(/[^\d+]/g, '')) + '">' + esc(x.phone) + '</a>' : '') +
         (x.map ? '<a class="mapbtn" href="' + esc(x.map) + '" target="_blank" rel="noopener">' + tr('Открыть на карте') + ' ↗</a>' : '') + '</div>' + filesHtml(x.files) + '</div>';
-    }).join('') : '<div class="empty wmbg"><span>' + tr('Контактов пока нет. Спросите у инструктора.') + '</span></div>');
+    }).join('') : '<div class="empty wmbg"><span>' + tr('Контактов пока нет. Спросите у инструктора.') + '</span></div>') +
+      '<h2 class="sh">' + tr('Мои') + ' <em>' + tr('обращения') + '</em></h2><div id="myAp" class="muted small">…</div><div class="repline"><button class="linkbtn" id="kRep">' + tr('Сообщить о проблеме') + '</button></div>';
   } else {
     var pr = c.profile;
     var opt = function (list, cur) { return '<option value="">' + tr('— не выбран —') + '</option>' + list.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (o[0] === cur ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join(''); };
@@ -996,6 +1053,9 @@ function renderStuTab() {
   }
   app.innerHTML = topBar(h.name, [h.group, h.courseTitle].filter(Boolean).join(' · ')) + stuNav(tab) + '<div class="wrap">' + body + '</div>';
   bindTop(); bindStuNav(); if (tab === 'contacts') bindFiles();
+  var crp = $('#cRep'); if (crp) crp.onclick = function () { reportDialog(c.course.id ? 'course:' + c.course.id : '', c.course.title); };
+  var krp = $('#kRep'); if (krp) krp.onclick = function () { reportDialog('', ''); };
+  if (tab === 'contacts') call('myAppeals', S.token).then(function (L) { var el = $('#myAp'); if (!el) return; el.className = ''; el.innerHTML = L.length ? L.map(function (a) { return '<div class="ccard"><div class="k">' + esc(a.when) + ' · ' + esc(tr(a.status)) + '</div><div>' + esc(a.text || a.type) + (a.what ? ' <span class="muted small">(' + esc(a.what) + ')</span>' : '') + '</div>' + (a.reply ? '<div class="apreply"><b>' + esc(a.by) + ':</b> ' + esc(a.reply) + '</div>' : '') + '</div>'; }).join('') : '<div class="muted small">' + tr('Обращений пока нет.') + '</div>'; }).catch(function () {});
   app.querySelectorAll('[data-matv]').forEach(function (b) { b.onclick = function () { openViewer({ url: b.dataset.matv, title: b.dataset.mt, key: b.dataset.key, dl: !!b.dataset.dl }); }; });
   if (tab === 'course') { bindCards(h); $('#toHome').onclick = function () { openStuTab('home'); };
     c.course.items.forEach(function (it) { if (it.img && IMG[it.img] === undefined) { IMG[it.img] = null; call('getImage', it.img).then(function (d) { IMG[it.img] = d || ''; app.querySelectorAll('[data-cimg="' + it.img + '"]').forEach(function (el) { if (d) el.innerHTML = '<img alt="" src="' + d + '">'; }); }).catch(function () {}); } });
@@ -1055,17 +1115,41 @@ function linkKind(u) {
 }
 function openViewer(o) {
   var bad = linkKind(o.url), staff = S.role !== 'student' || S.preview;
-  if (bad) return modal(staff ? 'Материал не откроется' : tr('Материал пока недоступен'), staff ? 'Слушатели не увидят этот материал: ' + bad + '.' : tr('Сообщите инструктору — ссылка на материал указана неверно.'), [[tr('Понятно'), 'sun', null]]);
+  if (bad) { if (!staff && o.key) call('markOpened', S.token, o.key).catch(function () {});
+    return modal(staff ? 'Материал не откроется' : tr('Материал временно недоступен'), staff ? 'Слушатели не увидят этот материал: ' + bad + '.' : tr('Мы уже сообщили инструктору. Попробуйте позже.'), [[tr('Понятно'), 'sun', null]]); }
   var src = embedOf(o.url);
-  if (o.key && S.role === 'student' && !S.preview) call('markOpened', S.token, o.key).catch(function () {});
+  if (o.key && S.role === 'student' && !S.preview) call('markOpened', S.token, o.key).then(function (r) {
+    if (r && r.problem) { var v = document.querySelector('.viewer'); if (v) v.remove(); modal(tr('Материал временно недоступен'), tr('Мы уже сообщили инструктору. Попробуйте позже.'), [[tr('Понятно'), 'sun', null]]); }
+  }).catch(function () {});
   if (!src) return modal(tr('Материал откроется в новой вкладке'), staff ? 'Эту ссылку нельзя показать внутри портала (это не файл Google Диска, не PDF и не YouTube). Слушатель увидит такое же окно и откроет её в новой вкладке.' : tr('Материал находится на другом сайте.'), [[tr('Отмена'), 'ghost', null], [tr('Открыть'), 'sun', function () { window.open(o.url, '_blank', 'noopener'); }]]);
   var m = document.createElement('div'); m.className = 'viewer';
   m.innerHTML = '<div class="vbar"><button class="btn ghost" id="vX">← ' + tr('Назад') + '</button><b>' + esc(o.title || '') + '</b>' +
-    (o.dl ? '<a class="btn ghost" href="' + esc(o.url) + '" target="_blank" rel="noopener">' + tr('Скачать') + ' ↓</a>' : '<span></span>') + '</div>' +
-    '<iframe src="' + esc(src) + '" allow="autoplay; fullscreen" allowfullscreen></iframe>';
+    (o.dl ? '<a class="btn ghost" href="' + esc(dlUrl(o.url)) + '" target="_blank" rel="noopener">' + tr('Скачать') + ' ↓</a>' : '<span></span>') +
+    (S.role === 'student' && !S.preview && o.key ? '<button class="btn ghost" id="vRep" title="' + tr('Сообщить о проблеме') + '">!</button>' : '') + '</div>' +
+    '<div class="vwrap"><iframe src="' + esc(src) + '" allow="autoplay; fullscreen" allowfullscreen></iframe>' + (/drive\.google\.com\/file/.test(src) ? '<div class="vcover" title=""></div>' : '') + '</div>';
   document.body.appendChild(m);
   m.querySelector('#vX').onclick = function () { m.remove(); };
+  var vr = m.querySelector('#vRep'); if (vr) vr.onclick = function () { reportDialog(o.key, o.title); };
 }
+/* «Сообщить о проблеме» — слушатель; «Предложить правку» — сотрудник */
+function reportDialog(where, title) {
+  var staff = S.role !== 'student';
+  var types = staff ? [['правка', 'Поправить содержание'], ['ошибка', 'Ошибка на сайте'], ['другое', 'Другое']] : [['ошибка в вопросе', tr('Ошибка в вопросе или ответе')], ['не открывается', tr('Не открывается файл или видео')], ['другое', tr('Другое')]];
+  var m = document.createElement('div'); m.className = 'modal';
+  m.innerHTML = '<div class="box pform"><h3>' + (staff ? 'Предложить правку' : tr('Сообщить о проблеме')) + '</h3>' + (title ? '<p class="muted small" style="margin-top:0">' + esc(title) + '</p>' : '') +
+    '<label><span>' + tr('Что случилось') + '</span><select id="rpT">' + types.map(function (t) { return '<option value="' + esc(t[0]) + '">' + esc(t[1]) + '</option>'; }).join('') + '</select></label>' +
+    '<label><span>' + tr('Подробнее') + '</span><textarea class="open" id="rpX" placeholder="' + (staff ? 'Например: в пункте 4.2 устаревшая норма' : tr('Опишите коротко, что не так')) + '"></textarea></label>' +
+    '<div class="btns"><button class="btn ghost" data-x>' + tr('Отмена') + '</button><button class="btn" id="rpOk">' + tr('Отправить') + '</button></div></div>';
+  document.body.appendChild(m);
+  m.querySelector('[data-x]').onclick = function () { m.remove(); };
+  m.querySelector('#rpOk').onclick = function () {
+    var t = m.querySelector('#rpT').value, x = m.querySelector('#rpX').value.trim();
+    if (!x && t !== 'не открывается') return toast(tr('Напишите, что не так'));
+    busy(true); call('reportProblem', S.token, where || '', t, x).then(function () { busy(false); m.remove(); toast(staff ? 'Отправлено в «Обращения»' : tr('Отправлено. Инструктор увидит сообщение')); }).catch(handle);
+  };
+}
+/* прямая ссылка «скачать» для файла Google Диска */
+function dlUrl(u) { var d = String(u || '').match(/\/d\/([\w-]{20,})|[?&]id=([\w-]{20,})/); return d && /drive\.google\.com/.test(u) ? 'https://drive.google.com/uc?export=download&id=' + (d[1] || d[2]) : u; }
 
 /* ===== Глазами пользователя ===== */
 function previewBanner() {
@@ -1122,6 +1206,9 @@ call = function (fn) {
   }
   return call1.apply(null, arguments);
 };
+
+/* дата из таблицы (14.12.2026) → для календарика (2026-12-14) */
+function toIso(v) { var m = String(v || '').match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/); return m ? m[3] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[1]).slice(-2) : ''; }
 
 /* ===== мастер «Назначить» ===== */
 var A = null;

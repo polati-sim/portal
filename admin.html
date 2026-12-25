@@ -140,6 +140,20 @@ textarea.open:focus{border-color:var(--teal)}
 .rhist{font-size:.82em}.rhist summary{cursor:pointer;color:var(--mute);font-weight:600}.rhist div{padding:4px 0;border-bottom:1px solid var(--line)}
 .tracts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.tracts .chipb{text-decoration:none;display:inline-flex;align-items:center}
 .lgk.sees b{font-weight:500;font-size:.88em}.arw{display:flex;gap:8px;align-items:center}.arw .arow{flex:1}.chipb.sun{border-color:var(--sun);color:var(--sun);font-weight:600;white-space:nowrap}
+.tiles.t5{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.6fr);gap:10px;margin-bottom:12px}.tiles.t5 .tile{padding:10px 12px;gap:2px}.tiles.t5 .tile .num{font-size:1.5em;line-height:1.1}.tiles.t5 .tile b{font-size:.85em}.tiles.t5 .tile small{font-size:.75em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:900px){.tiles.t5{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles.t5 .aptile{grid-column:1/-1}}
+.aptile{border-color:var(--teal) !important}.aptile.hot2{background:#EAF7F6}
+.dash3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start;margin-top:6px}.dash3 .dcol{min-width:0;max-height:calc(100vh - 330px);overflow:auto;padding-right:4px}.dash3 .attn{margin:0}.dash3 .ccards{grid-template-columns:1fr !important}
+@media(max-width:1000px){.dash3{grid-template-columns:1fr}.dash3 .dcol{max-height:none}}
+.hgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:8px}@media(max-width:700px){.hgrid{grid-template-columns:1fr}}
+.hgrid .card{width:100%;margin:0}.htile{position:relative;display:flex;gap:12px;align-items:flex-start;text-align:left;border:1px solid var(--line);border-radius:8px;background:#fff;padding:14px;font:inherit;color:inherit;cursor:pointer;min-height:150px;overflow:hidden}
+.htile.fin{opacity:.6}.ctile .cimg{width:64px;height:64px;flex:none}.ctile .cimg img{width:100%;height:100%;object-fit:contain}.ctile .ctext{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}.ctile .ctext b{font-size:1.05em}.ctile small{color:var(--mute)}.ctile .nx{color:var(--steel);font-weight:600}.htile .go{margin-top:auto;color:var(--sun);font-weight:600;font-size:.9em}
+.mtile{flex-direction:column}.mtile b{font-size:1em}
+.nextline{display:flex;gap:6px;align-items:center;flex-wrap:wrap;width:100%;padding:10px 14px;border:1px solid var(--line);border-left:3px solid var(--sun);border-radius:6px;background:#fff;font:inherit;font-size:.9em;cursor:pointer;text-align:left}.nextline .go{margin-left:auto;color:var(--sun);font-weight:600}
+.repline{margin:18px 0 6px;text-align:center}
+.vwrap{position:relative;flex:1;display:flex}.vwrap iframe{flex:1}.vcover{position:absolute;top:0;right:0;width:76px;height:64px;background:transparent;z-index:2}
+.modal .box.apbox{max-width:760px;width:94vw;max-height:88vh;overflow:auto}.aprow .linkbtn{align-self:flex-start;text-align:left}.aph{display:flex;justify-content:space-between;align-items:center}.aprow{border-top:1px solid var(--line);padding:10px 0;display:flex;flex-direction:column;gap:4px}.aptop{display:flex;gap:6px;flex-wrap:wrap;align-items:baseline}.aptext{white-space:pre-wrap;font-size:.92em}.apreply{background:#EAF7F6;border-radius:6px;padding:6px 8px;font-size:.88em}.apacts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.apacts input{flex:1;min-width:180px;height:34px;border:1px solid var(--line);border-radius:6px;padding:0 8px;font:inherit;font-size:.88em}
+label.rad{display:flex;gap:8px;align-items:center;margin:6px 0;font-size:.92em}
 .tag.kz{color:#0B7A74;border-color:#0B7A74}.trfix{font-style:italic}
 .pcard.pwarn,.acard.pwarn{border-color:var(--sun);background:#FFF7F1;display:flex;flex-direction:column;gap:4px;align-items:flex-start}.pcard.pwarn .linkbtn{padding:0;text-align:left}
 .matline{display:flex;gap:6px;align-items:center;width:100%;margin:8px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:6px;background:#fff;font:inherit;font-size:.9em;cursor:pointer;text-align:left}.matline span{margin-left:auto;color:var(--sun);font-weight:600}
@@ -645,6 +659,30 @@ var KZ = {
 "После завершения изменить ответы будет нельзя.": "Аяқтағаннан кейін жауаптарды өзгерту мүмкін болмайды.",
 "Закончить тест?": "Тестті аяқтайсыз ба?",
 "Завершить досрочно": "Мерзімінен бұрын аяқтау",
+"Материал временно недоступен": "Материал уақытша қолжетімсіз",
+"Мы уже сообщили инструктору. Попробуйте позже.": "Біз нұсқаушыға хабарладық. Кейінірек көріңіз.",
+"Сообщить о проблеме": "Мәселе туралы хабарлау",
+"Сообщить о проблеме в курсе": "Курстағы мәселе туралы хабарлау",
+"Ошибка в вопросе или ответе": "Сұрақта не жауапта қате",
+"Не открывается файл или видео": "Файл не бейне ашылмайды",
+"Другое": "Басқа",
+"Что случилось": "Не болды",
+"Подробнее": "Толығырақ",
+"Опишите коротко, что не так": "Не дұрыс емес екенін қысқаша жазыңыз",
+"Отправить": "Жіберу",
+"Отмена": "Болдырмау",
+"Напишите, что не так": "Не дұрыс емес екенін жазыңыз",
+"Отправлено. Инструктор увидит сообщение": "Жіберілді. Нұсқаушы хабарламаны көреді",
+"обращения": "өтініштер",
+"Обращений пока нет.": "Өтініштер әзірге жоқ.",
+"Новое": "Жаңа",
+"В работе": "Жұмыста",
+"Решено": "Шешілді",
+"Ближайшее": "Жақын арада",
+"начать": "бастау",
+"до": "дейін",
+"тестов": "тесттер",
+"материалов": "материалдар",
 "Материал пока недоступен": "Материал әзірге қолжетімсіз",
 "Сообщите инструктору — ссылка на материал указана неверно.": "Нұсқаушыға хабарлаңыз — материалға сілтеме қате көрсетілген.",
 "Понятно": "Түсінікті",
@@ -809,11 +847,13 @@ function courseCardsHtml(h) {
 function renderStaff(h) {
   R.home = h; setRoute('home');
   var admin = h.role === 'admin';
-  var tiles = '<div class="tiles t4">' +
+  var AP = h.appeals || { n: 0, last: [] };
+  var apTile = '<button class="tile aptile' + (AP.n ? ' hot2' : '') + '" id="goAppeals"><span class="num">' + AP.n + '</span><b>обращения</b>' + (AP.last.length ? AP.last.map(function (a) { return '<small>' + esc(a.who) + ': ' + esc(a.text) + '</small>'; }).join('') : '<small>' + (AP.open ? 'новых нет · в работе ' + AP.open : 'новых нет') + '</small>') + '</button>';
+  var tiles = '<div class="tiles t5">' +
     '<button class="tile hot" id="goReview"><span class="num">' + (h.pending || 0) + '</span><b>ждут проверки</b><small>' + (h.oldest ? 'самый старый с ' + esc(h.oldest) : 'новых нет') + '</small></button>' +
     '<button class="tile" id="goFlag"><span class="num">' + (h.flagged || 0) + '</span><b>«непонятный вопрос»</b><small>' + (h.flagged ? 'посмотреть, какие вопросы' : 'отметок нет') + '</small></button>' +
     '<div class="tile"><span class="num">' + ((h.due || []).length) + '</span><b>сроки на неделе</b><small>' + ((h.due || [])[0] ? esc(h.due[0].what) + ' · ' + esc(h.due[0].due) : 'ближайших нет') + '</small></div>' +
-    '<div class="tile"><span class="num">' + (h.live || 0) + '</span><b>проходят сейчас</b><small>тесты в ваших группах</small></div></div>';
+    '<div class="tile"><span class="num">' + (h.live || 0) + '</span><b>проходят сейчас</b><small>тесты в ваших группах</small></div>' + apTile + '</div>';
   var quick = '<div class="quick">' + (h.canCreateGroup ? '<button class="chipb" data-q="group">+ Группа</button>' : '') + '<button class="chipb" data-q="student">+ Слушатель</button>' + (admin ? '<button class="chipb" data-q="inst">+ Инструктор / администратор</button>' : '') + '<button class="chipb" data-q="assign">Назначить →</button><button class="chipb" data-q="review">Проверить ответы</button></div>';
   var gc = (h.groupCards || []).map(function (g) {
     return '<button class="gcard" data-g="' + esc(g.id) + '"><div class="gtop"><b>' + esc(g.id) + '</b>' + (g.pending ? '<span class="pend">' + g.pending + ' ждут проверки</span>' : '') + '</div>' +
@@ -823,14 +863,16 @@ function renderStaff(h) {
   }).join('') || '<div class="empty wmbg"><span>Групп пока нет.' + (h.canCreateGroup ? ' Создайте первую: «+ Группа».' : '') + '</span></div>';
   var due = (h.due || []).length ? '<div class="dbox"><ul class="tri">' + h.due.map(function (x) { return '<li><b class="num">' + esc(x.due) + '</b> · ' + esc(x.what) + ' <span class="muted">— ' + esc(x.to) + '</span></li>'; }).join('') + '</ul></div>' : '<div class="dbox muted small">На ближайшую неделю сроков нет.</div>';
   var feed = (h.feed || []).length ? '<div class="feed">' + h.feed.map(function (f) { return '<div><span class="muted small num">' + esc(f.when) + '</span> ' + esc(f.text) + '</div>'; }).join('') + '</div>' : '<div class="dbox muted small">Пока тихо.</div>';
-  var att = admin && (h.attention || []).length ? '<div class="attn"><h2 class="sh">Требует <em>внимания</em></h2>' + h.attention.map(function (a, i) { return '<div class="arw"><button class="arow" data-att="' + i + '"><span>' + esc(a.text) + '</span>' + (a.kind ? '<b>исправить ›</b>' : '') + '</button>' + (a.fixTo ? '<button class="chipb sun" data-attfix="' + i + '" title="Старое название запомнится у курса, все листы исправятся">Это курс «' + esc(a.fixName) + '»</button>' : '') + '</div>'; }).join('') + '</div>' : '';
+  var att = admin ? '<div class="attn"><h2 class="sh">Требует <em>внимания</em></h2>' + ((h.attention || []).length ? '' : '<div class="dbox muted small">Всё в порядке.</div>') + (h.attention || []).map(function (a, i) { return '<div class="arw"><button class="arow" data-att="' + i + '"><span>' + esc(a.text) + '</span>' + (a.kind ? '<b>исправить ›</b>' : '') + '</button>' + (a.fixTo ? '<button class="chipb sun" data-attfix="' + i + '" title="Старое название запомнится у курса, все листы исправятся">Это курс «' + esc(a.fixName) + '»</button>' : '') + '</div>'; }).join('') + '</div>' : '';
   app.innerHTML = topBar(h.name, admin ? 'Администратор' : 'Инструктор') + staffNav('home', h.pending) +
     '<div class="wrap wide"><h1>Кабинет <em>' + (admin ? 'администратора' : 'инструктора') + '</em></h1>' +
-    '<h2 class="sh">Сделать <em>сейчас</em></h2>' + tiles + quick + att +
-    '<div class="dash"><div>' + (admin && h.courseCards ? '<h2 class="sh">Курсы</h2><div class="ccards">' + courseCardsHtml(h) + '</div>' : '<h2 class="sh">Мои <em>группы</em></h2><div class="gcards">' + gc + '</div>') + '</div>' +
-    '<div><h2 class="sh">Сроки на <em>неделе</em></h2>' + due + '<h2 class="sh" style="margin-top:20px">Лента <em>событий</em></h2>' + feed + '</div></div></div>';
+    tiles + quick +
+    '<div class="dash3">' + (att ? '<div class="dcol">' + att + '</div>' : '') +
+    '<div class="dcol">' + (admin && h.courseCards ? '<h2 class="sh">Курсы</h2><div class="ccards">' + courseCardsHtml(h) + '</div>' : '<h2 class="sh">Мои <em>группы</em></h2><div class="gcards">' + gc + '</div>') + '</div>' +
+    '<div class="dcol"><h2 class="sh">Сроки на <em>неделе</em></h2>' + due + '<h2 class="sh" style="margin-top:16px">Лента <em>событий</em></h2>' + feed + '</div></div></div>';
   bindTop(); bindNav();
   $('#goReview').onclick = function () { R.filters.group = ''; openReview(); };
+  $('#goAppeals').onclick = openAppeals;
   app.querySelectorAll('[data-hc]').forEach(function (b) { b.onclick = function () { R.homeOpen = R.homeOpen === b.dataset.hc ? '' : b.dataset.hc; renderStaff(R.home); }; });
   app.querySelectorAll('[data-hcopen]').forEach(function (b) { b.onclick = function () { P.last.courses = 'k'; P.kind = 'k'; openItem('k', 'course:' + b.dataset.hcopen); }; });
   (h.courseCards || []).forEach(function (c) { if (c.img && IMG[c.img] === undefined) { IMG[c.img] = null; call('getImage', c.img).then(function (d) { IMG[c.img] = d || ''; app.querySelectorAll('[data-cimg="' + c.img + '"]').forEach(function (el) { if (d) el.innerHTML = '<img alt="" src="' + d + '">'; }); }).catch(function () {}); } });
@@ -852,6 +894,38 @@ function renderStaff(h) {
   }; });
 }
 
+/* ===== Обращения (окно со списком) ===== */
+function openAppeals() {
+  busy(true);
+  call('getAppeals', S.token).then(function (L) { busy(false); R.apF = R.apF || 'open'; renderAppeals(L); }).catch(handle);
+}
+function renderAppeals(L) {
+  var f = R.apF, cnt = { open: 0, 'Новое': 0, 'В работе': 0, 'Решено': 0 };
+  L.forEach(function (a) { cnt[a.status] = (cnt[a.status] || 0) + 1; if (a.status !== 'Решено') cnt.open++; });
+  var rows = L.filter(function (a) { return f === 'all' || (f === 'open' ? a.status !== 'Решено' : a.status === f); });
+  var old = document.querySelector('.modal.apm'); if (old) old.remove();
+  var m = document.createElement('div'); m.className = 'modal apm';
+  m.innerHTML = '<div class="box apbox"><div class="aph"><h3>Обращения</h3><button class="btn ghost" data-x>Закрыть</button></div>' +
+    '<div class="rtabs">' + [['open', 'Открытые'], ['Новое', 'Новые'], ['В работе', 'В работе'], ['Решено', 'Решённые'], ['all', 'Все']].map(function (t) { return '<button data-apf="' + t[0] + '" class="' + (f === t[0] ? 'on' : '') + '">' + t[1] + (cnt[t[0]] !== undefined ? ' <b class="num">' + cnt[t[0]] + '</b>' : '') + '</button>'; }).join('') + '</div>' +
+    (rows.length ? rows.map(function (a) {
+      return '<div class="aprow"><div class="aptop"><b>' + esc(a.who) + '</b> <span class="muted small">' + esc(a.role) + ' · ' + esc(a.when) + '</span> <span class="tag' + (a.status === 'Новое' ? ' warn' : '') + '">' + esc(a.status) + '</span> <span class="tag">' + esc(a.type) + '</span></div>' +
+        (a.what || a.where ? '<button class="linkbtn small" data-apgo="' + esc(a.where) + '">' + esc(a.what || a.where) + ' ›</button>' : '') +
+        '<div class="aptext">' + esc(a.text) + '</div>' + (a.reply ? '<div class="apreply"><b>' + esc(a.by) + ':</b> ' + esc(a.reply) + '</div>' : '') +
+        '<div class="apacts"><input data-aprep="' + esc(a.id) + '" placeholder="Ответ автору (необязательно)">' +
+        (a.status !== 'В работе' && a.status !== 'Решено' ? '<button class="chipb" data-apst="' + esc(a.id) + '|В работе">В работу</button>' : '') +
+        (a.status !== 'Решено' ? '<button class="chipb sun" data-apst="' + esc(a.id) + '|Решено">Решено ✓</button>' : '<button class="chipb" data-apst="' + esc(a.id) + '|Новое">Открыть снова</button>') + '</div></div>';
+    }).join('') : '<div class="nil small" style="padding:12px 0">Обращений нет.</div>') + '</div>';
+  document.body.appendChild(m);
+  m.querySelector('[data-x]').onclick = function () { m.remove(); };
+  m.querySelectorAll('[data-apf]').forEach(function (b) { b.onclick = function () { R.apF = b.dataset.apf; renderAppeals(L); }; });
+  m.querySelectorAll('[data-apgo]').forEach(function (b) { b.onclick = function () { var k = b.dataset.apgo; if (!k) return; m.remove();
+    var kind = k.indexOf('test:') === 0 ? 't' : k.indexOf('course:') === 0 ? 'k' : k.indexOf('mat:') === 0 ? 'm' : k.indexOf('bank:') === 0 ? 'b' : k.indexOf('student:') === 0 ? 's' : k.indexOf('group:') === 0 ? 'g' : '';
+    if (kind) openItem(kind, kind === 's' ? k.slice(8) : kind === 'g' ? k.slice(6) : k); }; });
+  m.querySelectorAll('[data-apst]').forEach(function (b) { b.onclick = function () {
+    var p = b.dataset.apst.split('|'), inp = m.querySelector('[data-aprep="' + p[0] + '"]');
+    busy(true); call('setAppeal', S.token, p[0], p[1], inp ? inp.value : '').then(function () { busy(false); toast('Сохранено'); L.forEach(function (a) { if (a.id === p[0]) { a.status = p[1]; if (inp && inp.value.trim()) { a.reply = inp.value.trim(); a.by = 'вы'; } } }); if (R.home && R.home.appeals) loadHome(); renderAppeals(L); }).catch(handle);
+  }; });
+}
 function openReview() {
   setRoute('review');
   if (R.home && !R.home.canReview) { toast('Нет права «Проверка теории» — включите его в листе «Инструкторы»'); return; }
@@ -1319,13 +1393,14 @@ function itemMenuHtml(D) {
   if (!D || D.id !== P.open) return '';
   var admin = (R.home || {}).role === 'admin', arch = isArch(D);
   var canA = P.kind !== 'i' && (admin || D.canSet || (P.kind === 's' || P.kind === 'g') && D.fields.some(function (f) { return f.edit; }));
-  var items = (canA ? ['<button data-imenu="arch">' + (arch ? '↩ Вернуть из архива' : '🗄 В архив') + '</button>'] : []).concat(admin ? ['<button data-imenu="del" class="danger">🗑 Удалить…</button>'] : []);
+  var items = ['<button data-imenu="fix">✉ Предложить правку</button>'].concat(canA ? ['<button data-imenu="arch">' + (arch ? '↩ Вернуть из архива' : '🗄 В архив') + '</button>'] : []).concat(admin ? ['<button data-imenu="del" class="danger">🗑 Удалить…</button>'] : []);
   if (!items.length) return '';
   return '<span class="addw imw"><button class="btn ghost" id="imenu" aria-label="Ещё действия" title="Ещё действия">⋯</button>' + (P.pop === 'imenu' ? '<div class="pop addpop">' + items.join('') + '</div>' : '') + '</span>';
 }
 function itemMenuAct(a) {
   var D = P.detail, T = itemTitle(), arch = isArch(D), id = P.open, kind = P.kind;
   var nm = '«' + T.title + '»';
+  if (a === 'fix') return reportDialog(id, T.title);
   var done = function (msg) { busy(false); toast(msg); DCACHE = {}; P.data[kind] = null; };
   if (a === 'arch') {
     var what = { k: 'Курс пропадёт из списков, назначений и у слушателей. Группы и результаты сохранятся.', t: 'Тест пропадёт у слушателей и из назначений. Все результаты сохранятся.', m: 'Материал пропадёт у слушателей. Файл останется на Диске.', b: 'Банк пропадёт из списков. Вопросы в таблице останутся.', g: 'Слушатели группы больше не смогут войти по коду группы. Результаты сохранятся.', s: 'Слушатель не сможет войти на сайт. Результаты останутся в выгрузках.' }[kind];
@@ -1402,6 +1477,10 @@ function bindItemExtras() {
   var wc = $('#wAddCourse'); if (wc) wc.onclick = addToCourseDialog;
   var cag = $('#cpAddGroup'); if (cag) cag.onclick = courseGroupDialog;
   var cai = $('#cpAddInst'); if (cai) cai.onclick = courseInstDialog;
+  app.querySelectorAll('[data-rmcourse]').forEach(function (b) { b.onclick = function () {
+    var cid = b.dataset.rmcourse, cn = ((P.detail.where || {}).courses || []).filter(function (c) { return c.id === cid; })[0] || {};
+    modal('Убрать из курса «' + (cn.name || cid) + '»?', 'Слушатели этого курса перестанут его видеть. Сам элемент никуда не денется.', [['Отмена', 'ghost', null], ['Убрать', 'sun', function () { busy(true); call('removeFromCourse', S.token, cid, P.open).then(function () { busy(false); toast('Убрано из курса'); DCACHE = {}; loadDetail(P.open); }).catch(handle); }]]);
+  }; });
   app.querySelectorAll('[data-giveacc]').forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); busy(true); call('setCourseInstructor', S.token, P.open.replace(/^course:/, ''), b.dataset.giveacc, true).then(function () { busy(false); toast('Доступ к курсу выдан — инструктору нужно выйти и войти заново'); DCACHE = {}; loadDetail(P.open); }).catch(handle); }; });
   var cas = $('#cpAddSt'); if (cas) cas.onclick = function () { addListForm(cas.dataset.course, ''); };
   var matUrl = (fOf(D, 'Ссылка') || {}).v || '';
@@ -1654,7 +1733,7 @@ function renderOverview(D, d) {
         W.assigns.map(function (a) { return '<div class="orow s"><span class="oi">○</span><span class="t">' + esc(a.name) + ' <small>· открыто ' + (a.kind === 'group' ? 'группе' : 'лично') + '</small></span><span></span></div>'; }).join('') +
         (W.courses.length || W.assigns.length ? '' : '<div class="nil small">Пока никому не открыт. Добавьте в курс или откройте группе.</div>') +
         '<div class="oadd"><button class="chipb" data-sub="where">+ В курс / группе / человеку</button></div>') +
-      slBlock(D, 'О файле', ['Название', 'Тип', 'Ссылка', 'Можно скачивать', 'Курс', 'Статус', ['Картинка карточки', 'Картинка']], { rest: true });
+      slBlock(D, 'О файле', ['Название', 'Тип', 'Ссылка', 'Можно скачивать', 'Статус', ['Картинка карточки', 'Картинка'], 'Защита на Диске'], { rest: true, skip: ['Курс'] });
   } else if (k === 'i') {
     cols = ob('Курсы и доступ', '<button class="linkbtn" data-sub="courses">настроить ›</button>', '<div class="small muted">Какие курсы ведёт и что может в каждом — во вкладке «Курсы и доступ».</div>') +
       ob('Группы', '', (D.assigned || []).map(function (a) { return '<button class="orow" data-gogroup="' + esc(a.name) + '">' + dot(a.status) + '<span class="t">' + esc(a.name) + ' <small>· ' + esc(a.type || '') + '</small></span><span class="chev">›</span></button>'; }).join('') || '<div class="nil small">Групп нет.</div>') +
@@ -1821,7 +1900,7 @@ function renderWhere(D) {
   var W = D.where || { courses: [], assigns: [], courseOpts: [] };
   var key = P.open;
   var cs = W.courses.map(function (c) {
-    return '<div class="pcourse"><div class="pch"><b>' + esc(c.name) + '</b> <small class="muted">курс' + (c.draft ? ' · черновик — пользователи не видят' : '') + ' · всем группам курса</small> <button class="linkbtn small" data-gocourse="' + esc(c.id) + '">курс ›</button></div>' +
+    return '<div class="pcourse"><div class="pch"><b>' + esc(c.name) + '</b> <small class="muted">курс' + (c.draft ? ' · черновик — пользователи не видят' : '') + ' · всем группам курса</small>' + (D.canSet ? ' <button class="linkbtn small" data-rmcourse="' + esc(c.id) + '" title="Убрать из курса — сам элемент останется">✕ убрать из курса</button>' : '') + ' <button class="linkbtn small" data-gocourse="' + esc(c.id) + '">курс ›</button></div>' +
       (c.groups.length ? '<div class="llist">' + c.groups.map(function (g) { return lrowHtml(esc(g.id), esc(g.dates), [['Слушателей', String(g.n)]], '<span class="badge ' + badgeCls(g.status) + '">' + esc(g.status || '') + '</span>', ' data-gogroup="' + esc(g.id) + '"'); }).join('') + '</div>' : '<div class="nil small">В курсе пока нет групп.</div>') + '</div>';
   }).join('');
   var as = W.assigns.map(function (a) {
@@ -1853,17 +1932,41 @@ function linkKind(u) {
 }
 function openViewer(o) {
   var bad = linkKind(o.url), staff = S.role !== 'student' || S.preview;
-  if (bad) return modal(staff ? 'Материал не откроется' : tr('Материал пока недоступен'), staff ? 'Слушатели не увидят этот материал: ' + bad + '.' : tr('Сообщите инструктору — ссылка на материал указана неверно.'), [[tr('Понятно'), 'sun', null]]);
+  if (bad) { if (!staff && o.key) call('markOpened', S.token, o.key).catch(function () {});
+    return modal(staff ? 'Материал не откроется' : tr('Материал временно недоступен'), staff ? 'Слушатели не увидят этот материал: ' + bad + '.' : tr('Мы уже сообщили инструктору. Попробуйте позже.'), [[tr('Понятно'), 'sun', null]]); }
   var src = embedOf(o.url);
-  if (o.key && S.role === 'student' && !S.preview) call('markOpened', S.token, o.key).catch(function () {});
+  if (o.key && S.role === 'student' && !S.preview) call('markOpened', S.token, o.key).then(function (r) {
+    if (r && r.problem) { var v = document.querySelector('.viewer'); if (v) v.remove(); modal(tr('Материал временно недоступен'), tr('Мы уже сообщили инструктору. Попробуйте позже.'), [[tr('Понятно'), 'sun', null]]); }
+  }).catch(function () {});
   if (!src) return modal(tr('Материал откроется в новой вкладке'), staff ? 'Эту ссылку нельзя показать внутри портала (это не файл Google Диска, не PDF и не YouTube). Слушатель увидит такое же окно и откроет её в новой вкладке.' : tr('Материал находится на другом сайте.'), [[tr('Отмена'), 'ghost', null], [tr('Открыть'), 'sun', function () { window.open(o.url, '_blank', 'noopener'); }]]);
   var m = document.createElement('div'); m.className = 'viewer';
   m.innerHTML = '<div class="vbar"><button class="btn ghost" id="vX">← ' + tr('Назад') + '</button><b>' + esc(o.title || '') + '</b>' +
-    (o.dl ? '<a class="btn ghost" href="' + esc(o.url) + '" target="_blank" rel="noopener">' + tr('Скачать') + ' ↓</a>' : '<span></span>') + '</div>' +
-    '<iframe src="' + esc(src) + '" allow="autoplay; fullscreen" allowfullscreen></iframe>';
+    (o.dl ? '<a class="btn ghost" href="' + esc(dlUrl(o.url)) + '" target="_blank" rel="noopener">' + tr('Скачать') + ' ↓</a>' : '<span></span>') +
+    (S.role === 'student' && !S.preview && o.key ? '<button class="btn ghost" id="vRep" title="' + tr('Сообщить о проблеме') + '">!</button>' : '') + '</div>' +
+    '<div class="vwrap"><iframe src="' + esc(src) + '" allow="autoplay; fullscreen" allowfullscreen></iframe>' + (/drive\.google\.com\/file/.test(src) ? '<div class="vcover" title=""></div>' : '') + '</div>';
   document.body.appendChild(m);
   m.querySelector('#vX').onclick = function () { m.remove(); };
+  var vr = m.querySelector('#vRep'); if (vr) vr.onclick = function () { reportDialog(o.key, o.title); };
 }
+/* «Сообщить о проблеме» — слушатель; «Предложить правку» — сотрудник */
+function reportDialog(where, title) {
+  var staff = S.role !== 'student';
+  var types = staff ? [['правка', 'Поправить содержание'], ['ошибка', 'Ошибка на сайте'], ['другое', 'Другое']] : [['ошибка в вопросе', tr('Ошибка в вопросе или ответе')], ['не открывается', tr('Не открывается файл или видео')], ['другое', tr('Другое')]];
+  var m = document.createElement('div'); m.className = 'modal';
+  m.innerHTML = '<div class="box pform"><h3>' + (staff ? 'Предложить правку' : tr('Сообщить о проблеме')) + '</h3>' + (title ? '<p class="muted small" style="margin-top:0">' + esc(title) + '</p>' : '') +
+    '<label><span>' + tr('Что случилось') + '</span><select id="rpT">' + types.map(function (t) { return '<option value="' + esc(t[0]) + '">' + esc(t[1]) + '</option>'; }).join('') + '</select></label>' +
+    '<label><span>' + tr('Подробнее') + '</span><textarea class="open" id="rpX" placeholder="' + (staff ? 'Например: в пункте 4.2 устаревшая норма' : tr('Опишите коротко, что не так')) + '"></textarea></label>' +
+    '<div class="btns"><button class="btn ghost" data-x>' + tr('Отмена') + '</button><button class="btn" id="rpOk">' + tr('Отправить') + '</button></div></div>';
+  document.body.appendChild(m);
+  m.querySelector('[data-x]').onclick = function () { m.remove(); };
+  m.querySelector('#rpOk').onclick = function () {
+    var t = m.querySelector('#rpT').value, x = m.querySelector('#rpX').value.trim();
+    if (!x && t !== 'не открывается') return toast(tr('Напишите, что не так'));
+    busy(true); call('reportProblem', S.token, where || '', t, x).then(function () { busy(false); m.remove(); toast(staff ? 'Отправлено в «Обращения»' : tr('Отправлено. Инструктор увидит сообщение')); }).catch(handle);
+  };
+}
+/* прямая ссылка «скачать» для файла Google Диска */
+function dlUrl(u) { var d = String(u || '').match(/\/d\/([\w-]{20,})|[?&]id=([\w-]{20,})/); return d && /drive\.google\.com/.test(u) ? 'https://drive.google.com/uc?export=download&id=' + (d[1] || d[2]) : u; }
 
 /* ===== Загрузка файла с компьютера на Диск (папки «Материалы» / «Видео») ===== */
 function pickAndUpload(matId, done) {
@@ -2039,6 +2142,35 @@ function renderTestHistory(D) {
 /* дата из таблицы (14.12.2026) → для календарика (2026-12-14) */
 function toIso(v) { var m = String(v || '').match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/); return m ? m[3] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[1]).slice(-2) : ''; }
 
+/* скачивание материала в курсе: «да» / «нет» / «G12:да; *:нет» / пусто = как в материале */
+function dlSummary(rule, base) {
+  rule = String(rule || '').trim();
+  if (!rule) return 'скачивание: ' + (base ? 'да' : 'нет') + ' (как в материале)';
+  if (/^да$/i.test(rule)) return 'скачивание: всем да';
+  if (/^нет$/i.test(rule)) return 'скачивание: всем нет';
+  return 'скачивание: ' + rule.split(/;\s*/).map(function (p) { var kv = p.split(':'); return (kv[0] === '*' ? 'остальные' : kv[0]) + ' — ' + (kv[1] || '').trim(); }).join(', ');
+}
+function courseDlDialog(x) {
+  if (!x) return;
+  if (P.items && P.items.dirty) return toast('Сначала сохраните содержание курса');
+  var groups = (P.detail || {}).courseGroups || [], rule = String(x.cdl || '').trim(), map = {}, mode = !rule ? 'base' : /^да$/i.test(rule) ? 'yes' : /^нет$/i.test(rule) ? 'no' : 'groups';
+  if (mode === 'groups') rule.split(/;\s*/).forEach(function (p) { var kv = p.split(':'); map[kv[0].trim()] = /да/i.test(kv[1] || ''); });
+  var m = document.createElement('div'); m.className = 'modal';
+  m.innerHTML = '<div class="box pform"><h3>Скачивание: «' + esc(x.name) + '»</h3><p class="muted small" style="margin-top:0">Только для этого курса. В настройках материала: ' + (x.dl ? 'можно скачивать' : 'только читать') + '.</p>' +
+    [['base', 'Как в настройках материала'], ['yes', 'Всем группам курса можно скачивать'], ['no', 'Всем группам курса — только читать'], ['groups', 'По группам']].map(function (o) { return '<label class="rad"><input type="radio" name="dlm" value="' + o[0] + '"' + (mode === o[0] ? ' checked' : '') + '> ' + o[1] + '</label>'; }).join('') +
+    '<div id="dlG" style="margin:6px 0 0 24px' + (mode === 'groups' ? '' : ';display:none') + '">' + (groups.length ? groups.map(function (g) { return '<label class="rad"><input type="checkbox" data-g="' + esc(g) + '"' + (map[g] ? ' checked' : '') + '> ' + esc(g) + ' — можно скачивать</label>'; }).join('') + '<div class="muted small">Остальным (и слушателям без группы) — только читать.</div>' : '<div class="muted small">У курса пока нет групп.</div>') + '</div>' +
+    '<div class="btns"><button class="btn ghost" data-x>Отмена</button><button class="btn" id="dlOk">Сохранить</button></div></div>';
+  document.body.appendChild(m);
+  m.querySelectorAll('[name=dlm]').forEach(function (r) { r.onchange = function () { m.querySelector('#dlG').style.display = r.value === 'groups' && r.checked ? '' : 'none'; }; });
+  m.querySelector('[data-x]').onclick = function () { m.remove(); };
+  m.querySelector('#dlOk').onclick = function () {
+    var v = (m.querySelector('[name=dlm]:checked') || {}).value, out = '';
+    if (v === 'yes') out = 'да'; else if (v === 'no') out = 'нет';
+    else if (v === 'groups') { var parts = []; m.querySelectorAll('[data-g]').forEach(function (c) { parts.push(c.dataset.g + ':' + (c.checked ? 'да' : 'нет')); }); parts.push('*:нет'); out = parts.join('; '); }
+    m.remove(); busy(true);
+    call('setCourseDl', S.token, P.open.replace(/^course:/, ''), x.key, out).then(function () { busy(false); toast('Сохранено'); x.cdl = out; DCACHE = {}; renderPeople(); }).catch(handle);
+  };
+}
 /* состав курса: элементы по порядку, ↑↓, убрать, добавить */
 function renderItems(D, d) {
   var can = d.canCourse;
@@ -2046,10 +2178,10 @@ function renderItems(D, d) {
   var L = P.items.list;
   var rows = L.map(function (x, i) {
     return '<div class="citem"><span class="num idx">' + (i + 1) + '</span><span class="badge ' + (x.type === 'Материал' ? 'b-mute' : 'b-ok') + '">' + esc(x.type) + '</span><span class="nm"><button class="linkbtn nmb" data-goitem="' + esc(x.key) + '">' + esc(x.name) + '</button>' +
-      (x.course && !x.own ? ' <small>· из курса «' + esc(x.course) + '»</small>' : '') + (x.own ? ' <small>· ' + (x.type === 'Материал' ? 'привязан к курсу' : 'свой тест курса') + '</small>' : '') + (x.hid ? ' <span class="tag warn" title="Слушатели этот элемент не видят">слушатели не видят: ' + esc(x.hid) + '</span>' : '') + '</span>' +
+      (x.course && !x.own ? ' <small>· из курса «' + esc(x.course) + '»</small>' : '') + (x.own ? ' <small>· ' + (x.type === 'Материал' ? 'добавлен из карточки материала' : 'тест этого курса') + '</small>' : '') + (x.type === 'Материал' && can ? ' <button class="linkbtn small" data-cdl="' + i + '" title="Можно ли скачивать этот материал слушателям этого курса">⬇ ' + esc(dlSummary(x.cdl, x.dl)) + '</button>' : '') + (x.hid ? ' <span class="tag warn" title="Слушатели этот элемент не видят">слушатели не видят: ' + esc(x.hid) + '</span>' : '') + '</span>' +
       '<button class="linkbtn" data-goitem="' + esc(x.key) + '">открыть ›</button>' +
       (can ? '<button data-mv="' + i + ':-1"' + (i ? '' : ' disabled') + ' aria-label="Выше">↑</button><button data-mv="' + i + ':1"' + (i < L.length - 1 ? '' : ' disabled') + ' aria-label="Ниже">↓</button>' +
-        '<button data-rm="' + i + '"' + (x.own ? ' disabled title="Этот тест привязан к курсу в листе «Тесты» → «Курс». Чтобы убрать — поменяйте там курс."' : '') + ' aria-label="Убрать">✕</button>' : '') + '</div>';
+        '<button data-rm="' + i + '" title="' + (x.type === 'Материал' ? 'Убрать материал из курса (сам материал останется в «Файлах и видео»)' : 'Убрать тест из курса (сам тест останется в «Тестах»)') + '" aria-label="Убрать">✕</button>' : '') + '</div>';
   }).join('') || '<div class="muted small" style="padding:8px 0">В курсе пока нет элементов.</div>';
   var add = '';
   if (can && P.items.adding) {
@@ -2281,7 +2413,12 @@ function bindPeople(rows) {
   // состав курса
   var PI = P.items;
   app.querySelectorAll('[data-mv]').forEach(function (b) { b.onclick = function () { var a = b.dataset.mv.split(':'), i = +a[0], j = i + (+a[1]), L = PI.list, x = L[i]; L[i] = L[j]; L[j] = x; PI.dirty = true; renderPeople(); }; });
-  app.querySelectorAll('[data-rm]').forEach(function (b) { b.onclick = function () { PI.list.splice(+b.dataset.rm, 1); PI.dirty = true; renderPeople(); }; });
+  app.querySelectorAll('[data-rm]').forEach(function (b) { b.onclick = function () {
+    var x = PI.list[+b.dataset.rm], go = function () { PI.list.splice(+b.dataset.rm, 1); PI.dirty = true; renderPeople(); };
+    if (x && x.own && x.type !== 'Материал') return modal('Убрать тест «' + x.name + '» из курса?', 'Это тест этого курса. После сохранения он останется без курса — его можно будет добавить в любой курс заново. Результаты слушателей сохранятся.', [['Отмена', 'ghost', null], ['Убрать', 'sun', go]]);
+    go();
+  }; });
+  app.querySelectorAll('[data-cdl]').forEach(function (b) { b.onclick = function () { courseDlDialog(PI.list[+b.dataset.cdl]); }; });
   app.querySelectorAll('[data-goitem]').forEach(function (b) { b.onclick = function () { P.backTo = { kind: P.kind, id: P.open, title: itemTitle().title }; var k = b.dataset.goitem; openItem(k.indexOf('test:') === 0 ? 't' : k.indexOf('course:') === 0 ? 'k' : k.indexOf('bank:') === 0 ? 'b' : 'm', k); }; });
   app.querySelectorAll('[data-gogroup]').forEach(function (b) { b.onclick = function () { P.last.people = 'g'; openItem('g', b.dataset.gogroup); }; });
   var ca = $('#ciAdd'); if (ca) ca.onclick = function () { PI.adding = true; renderPeople(); var q = $('#ciq'); if (q) q.focus(); };
@@ -2294,7 +2431,7 @@ function bindPeople(rows) {
   var cc2 = $('#ciCancel'); if (cc2) cc2.onclick = function () { P.items = null; renderPeople(); };
   var cs = $('#ciSave'); if (cs) cs.onclick = function () {
     busy(true);
-    call('saveCourseItems', S.token, P.open.replace(/^course:/, ''), PI.list.map(function (x) { return { key: x.key, module: x.module || '' }; })).then(function () {
+    call('saveCourseItems', S.token, P.open.replace(/^course:/, ''), PI.list.map(function (x) { return { key: x.key, module: x.module || '', dl: x.cdl || '' }; })).then(function () {
       busy(false); toast('Состав курса сохранён'); P.items = null; P.sub = 'items'; reloadPeopleKeep(P.open);
     }).catch(handle);
   };
